@@ -117,6 +117,10 @@ npm run lint && npm run typecheck && npm test && npm run build
 
 ## Screenshots
 
+![AURA landing page](docs/screenshots/landing.png)
+
+See also the [launch checklist](docs/LAUNCH_CHECKLIST.md) and [changelog](CHANGELOG.md).
+
 | Accessibility | Mobile |
 |---|---|
 | ![Accessibility findings](docs/screenshots/accessibility.png) | <img src="docs/screenshots/mobile.png" width="260" alt="Mobile layout"> |

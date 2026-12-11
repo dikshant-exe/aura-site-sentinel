@@ -1,0 +1,6 @@
+body{margin:0;background:#090b11;color:#e9ebf3;font:16px/1.7 system-ui,sans-serif;padding:32px 16px}
+main,nav,footer{max-width:680px;margin:0 auto}
+h1{line-height:1.2}
+a{color:#a99cff}
+a:focus-visible{outline:2px solid #a99cff;outline-offset:2px}
+footer{margin-top:40px;color:#a2abc0;font-size:.85rem}

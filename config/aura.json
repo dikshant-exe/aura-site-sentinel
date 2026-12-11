@@ -17,7 +17,7 @@
       "url_env": "AURA_SELF_URL",
       "authorized": true,
       "wait_until_deployed": true,
-      "max_pages": 1,
+      "max_pages": 5,
       "exclude_paths": ["demo-site/", "data/"],
       "mask_selectors": ["[data-aura-dynamic]"]
     }

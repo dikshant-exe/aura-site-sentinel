@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Badge, Card, Empty } from './components';
 import { defaultTarget, formatTime, loadDataset, NoData } from './data';
+import { Landing } from './Landing';
 import { Accessibility, Activity, Architecture, Diagnostics, Health, Overview, Performance, Reports, Visual } from './pages';
 import type { Dataset } from './types';
 
@@ -18,7 +19,7 @@ const SECTIONS = [
 
 type Load = { kind: 'loading' } | { kind: 'empty' } | { kind: 'error'; message: string } | { kind: 'ready'; data: Dataset };
 
-const route = () => window.location.hash.replace(/^#\/?/, '') || 'overview';
+const route = () => window.location.hash.replace(/^#\/?/, '') || 'home';
 
 export function App() {
   const [state, setState] = useState<Load>({ kind: 'loading' });
@@ -48,6 +49,8 @@ export function App() {
   const targets = data?.run.targets ?? [];
   const target = targets.find((t) => t.id === (targetId || defaultTarget(targets)));
 
+  if (section === 'home') return <Landing />;
+
   let body;
   if (!found) body = <Card><Empty title="Page not found">There is no section called “{section}”. <a href="#/overview">Go to the overview</a>.</Empty></Card>;
   else if (id === 'architecture') body = <Architecture />;
@@ -66,10 +69,11 @@ export function App() {
     <div className="shell">
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>Skip to content</a>
       <aside>
-        <a className="brand" href="#/overview"><img src="./icon.svg" alt="" width="34" height="34" /><span>AURA<small>Web quality &amp; repair intelligence</small></span></a>
+        <a className="brand" href="#/"><img src="./icon.svg" alt="" width="34" height="34" /><span>AURA<small>Web quality &amp; repair intelligence</small></span></a>
         <nav aria-label="Sections">
           {SECTIONS.map(([key, name]) => <a key={key} href={`#/${key}`} aria-current={key === id ? 'page' : undefined}>{name}</a>)}
         </nav>
+        <p className="legal"><a href="./privacy.html">Privacy</a> <a href="./terms.html">Terms</a> <a href="./accessibility.html">Accessibility</a></p>
       </aside>
       <main id="main" tabIndex={-1}>
         <header className="top">
