@@ -1,34 +1,34 @@
-# AURA report 20261211T115950134Z
+# AURA report 20261211T121005910Z
 
-Trigger: `push` · Finished: 2026-12-11T12:00:13Z · AI diagnosis: **unavailable** (ZAI_API_KEY is not configured)
+Trigger: `workflow_dispatch` · Finished: 2026-12-11T12:11:22Z · AI diagnosis: **unavailable** (AI service unavailable: HTTP 429 {"error":{"code":"1305","message":"The service may be temporarily overloaded, please try again later"}})
 
 ## Demo lab (deliberately faulty fixtures) (demonstration)
 
-4 page(s) tested · 18 open finding(s) · 18 new · 0 resolved
+4 page(s) tested · 18 open finding(s) · 0 new · 0 resolved
 
 - Lighthouse `/`: performance 100, accessibility 100, best-practices 100, seo 100
 - Lighthouse `/accessibility.html`: performance 100, accessibility 61, best-practices 100, seo 82
 
 | Severity | Status | Page | Finding |
 |---|---|---|---|
-| critical | new | /accessibility.html | ARIA roles used must conform to valid values |
-| critical | new | /accessibility.html | ARIA attributes must conform to valid names |
-| critical | new | /accessibility.html | Buttons must have discernible text |
-| critical | new | /accessibility.html | Images must have alternative text |
-| critical | new | /accessibility.html | Form elements must have labels |
-| serious | new | / | Broken internal link to /missing-page.html |
-| serious | new | /accessibility.html | Elements must meet minimum color contrast ratio thresholds |
-| serious | new | /accessibility.html | Elements should not have tabindex greater than zero |
-| serious | new | /accessibility.html | Clickable elements cannot be reached by keyboard |
-| serious | new | /errors.html | Uncaught JavaScript exception on /errors.html |
-| serious | new | /errors.html | Resource failed to load: missing-photo.png |
-| serious | new | /errors.html | Resource failed to load: missing-theme.css |
-| serious | new | /errors.html | Broken images on /errors.html |
-| serious | new | /mobile.html | No mobile viewport meta tag on /mobile.html |
-| serious | new | /mobile.html | Page /mobile.html overflows on a phone screen |
-| moderate | new | /accessibility.html | Heading levels should only increase by one |
-| moderate | new | /accessibility.html | Focused elements show no visible indicator |
-| moderate | new | /errors.html | JavaScript console error on /errors.html |
+| critical | persistent | /accessibility.html | ARIA roles used must conform to valid values |
+| critical | persistent | /accessibility.html | ARIA attributes must conform to valid names |
+| critical | persistent | /accessibility.html | Buttons must have discernible text |
+| critical | persistent | /accessibility.html | Images must have alternative text |
+| critical | persistent | /accessibility.html | Form elements must have labels |
+| serious | persistent | / | Broken internal link to /missing-page.html |
+| serious | persistent | /accessibility.html | Elements must meet minimum color contrast ratio thresholds |
+| serious | persistent | /accessibility.html | Elements should not have tabindex greater than zero |
+| serious | persistent | /accessibility.html | Clickable elements cannot be reached by keyboard |
+| serious | persistent | /errors.html | Uncaught JavaScript exception on /errors.html |
+| serious | persistent | /errors.html | Resource failed to load: missing-theme.css |
+| serious | persistent | /errors.html | Resource failed to load: missing-photo.png |
+| serious | persistent | /errors.html | Broken images on /errors.html |
+| serious | persistent | /mobile.html | No mobile viewport meta tag on /mobile.html |
+| serious | persistent | /mobile.html | Page /mobile.html overflows on a phone screen |
+| moderate | persistent | /accessibility.html | Heading levels should only increase by one |
+| moderate | persistent | /accessibility.html | Focused elements show no visible indicator |
+| moderate | persistent | /errors.html | JavaScript console error on /errors.html |
 
 ## AURA public dashboard
 
