@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo: accessibility faults</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<main>
+<h1>Accessibility faults (deliberate)</h1>
+<h4>This heading skips two levels</h4>
+<img src="icon.svg" width="64" height="64">
+<p class="faint">This sentence has very low colour contrast.</p>
+<form>
+  <input type="email" name="email">
+  <button type="button"></button>
+</form>
+<div role="slidr" aria-labelled="x">Invalid ARIA role and attribute</div>
+<div class="fake-button" id="save" onclick="this.textContent='Saved'">Mouse-only save</div>
+<p><a href="index.html" class="no-focus">Link without a focus indicator</a></p>
+<button type="button" tabindex="5">Positive tabindex</button>
+</main>
+</body>
+</html>

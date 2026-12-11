@@ -1,0 +1,312 @@
+{
+  "$defs": {
+    "Diagnosis": {
+      "additionalProperties": false,
+      "description": "AI-generated interpretation. Never a measurement.",
+      "properties": {
+        "affected_functionality": {
+          "default": "",
+          "title": "Affected Functionality",
+          "type": "string"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Confidence"
+        },
+        "evidence_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "generated_at": {
+          "default": "",
+          "title": "Generated At",
+          "type": "string"
+        },
+        "likely_cause": {
+          "default": "",
+          "title": "Likely Cause",
+          "type": "string"
+        },
+        "model": {
+          "default": "",
+          "title": "Model",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "title": "Reason",
+          "type": "string"
+        },
+        "repairs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Repairs",
+          "type": "array"
+        },
+        "severity": {
+          "anyOf": [
+            {
+              "enum": [
+                "critical",
+                "serious",
+                "moderate",
+                "minor"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Severity"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "unavailable"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "summary": {
+          "default": "",
+          "title": "Summary",
+          "type": "string"
+        },
+        "verification": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Verification",
+          "type": "array"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "Diagnosis",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "detail"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "Finding": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "enum": [
+            "health",
+            "accessibility",
+            "performance",
+            "security"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "diagnosis": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Diagnosis"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "evidence": {
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "first_seen": {
+          "default": "",
+          "title": "First Seen",
+          "type": "string"
+        },
+        "help_url": {
+          "default": "",
+          "title": "Help Url",
+          "type": "string"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "issue_number": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Issue Number"
+        },
+        "last_seen": {
+          "default": "",
+          "title": "Last Seen",
+          "type": "string"
+        },
+        "occurrences": {
+          "default": 1,
+          "title": "Occurrences",
+          "type": "integer"
+        },
+        "page": {
+          "title": "Page",
+          "type": "string"
+        },
+        "remediation": {
+          "title": "Remediation",
+          "type": "string"
+        },
+        "resolved_at": {
+          "default": "",
+          "title": "Resolved At",
+          "type": "string"
+        },
+        "rule": {
+          "title": "Rule",
+          "type": "string"
+        },
+        "selector": {
+          "default": "",
+          "title": "Selector",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "critical",
+            "serious",
+            "moderate",
+            "minor"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "status": {
+          "default": "new",
+          "enum": [
+            "new",
+            "persistent",
+            "recurring",
+            "resolved"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "verified": {
+          "default": false,
+          "title": "Verified",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "category",
+        "rule",
+        "title",
+        "severity",
+        "page",
+        "url",
+        "evidence",
+        "remediation"
+      ],
+      "title": "Finding",
+      "type": "object"
+    },
+    "Record": {
+      "additionalProperties": false,
+      "description": "Long-term memory for one finding.",
+      "properties": {
+        "evidence_hash": {
+          "default": "",
+          "title": "Evidence Hash",
+          "type": "string"
+        },
+        "finding": {
+          "$ref": "#/$defs/Finding"
+        },
+        "open": {
+          "default": true,
+          "title": "Open",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "finding"
+      ],
+      "title": "Record",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "targets": {
+      "additionalProperties": {
+        "additionalProperties": {
+          "$ref": "#/$defs/Record"
+        },
+        "type": "object"
+      },
+      "title": "Targets",
+      "type": "object"
+    }
+  },
+  "title": "State",
+  "type": "object"
+}

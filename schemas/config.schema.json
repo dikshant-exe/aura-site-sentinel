@@ -1,0 +1,208 @@
+{
+  "$defs": {
+    "AIConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "base_url": {
+          "default": "https://api.z.ai/api/paas/v4",
+          "title": "Base Url",
+          "type": "string"
+        },
+        "enabled": {
+          "default": true,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "max_calls_per_run": {
+          "default": 12,
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Max Calls Per Run",
+          "type": "integer"
+        },
+        "max_retries": {
+          "default": 2,
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Max Retries",
+          "type": "integer"
+        },
+        "min_interval_seconds": {
+          "default": 3.0,
+          "minimum": 0,
+          "title": "Min Interval Seconds",
+          "type": "number"
+        },
+        "model": {
+          "default": "glm-4.7-flash",
+          "title": "Model",
+          "type": "string"
+        },
+        "timeout_seconds": {
+          "default": 90.0,
+          "exclusiveMinimum": 0,
+          "title": "Timeout Seconds",
+          "type": "number"
+        }
+      },
+      "title": "AIConfig",
+      "type": "object"
+    },
+    "Target": {
+      "additionalProperties": false,
+      "properties": {
+        "authorized": {
+          "default": false,
+          "title": "Authorized",
+          "type": "boolean"
+        },
+        "create_issues": {
+          "default": true,
+          "title": "Create Issues",
+          "type": "boolean"
+        },
+        "exclude_paths": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Exclude Paths",
+          "type": "array"
+        },
+        "fixture_dir": {
+          "default": "",
+          "title": "Fixture Dir",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-z0-9][a-z0-9-]{0,40}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "default": "live",
+          "enum": [
+            "demo",
+            "live"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "lighthouse_pages": {
+          "default": 1,
+          "maximum": 5,
+          "minimum": 0,
+          "title": "Lighthouse Pages",
+          "type": "integer"
+        },
+        "mask_selectors": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Mask Selectors",
+          "type": "array"
+        },
+        "max_pages": {
+          "default": 6,
+          "maximum": 30,
+          "minimum": 1,
+          "title": "Max Pages",
+          "type": "integer"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "url": {
+          "default": "",
+          "title": "Url",
+          "type": "string"
+        },
+        "url_env": {
+          "default": "",
+          "title": "Url Env",
+          "type": "string"
+        },
+        "wait_until_deployed": {
+          "default": false,
+          "title": "Wait Until Deployed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "title": "Target",
+      "type": "object"
+    },
+    "Thresholds": {
+      "additionalProperties": false,
+      "properties": {
+        "cls": {
+          "default": 0.25,
+          "title": "Cls",
+          "type": "number"
+        },
+        "lcp_ms": {
+          "default": 4000,
+          "title": "Lcp Ms",
+          "type": "integer"
+        },
+        "performance_drop": {
+          "default": 10,
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Performance Drop",
+          "type": "integer"
+        },
+        "tbt_ms": {
+          "default": 600,
+          "title": "Tbt Ms",
+          "type": "integer"
+        },
+        "tls_expiry_days": {
+          "default": 14,
+          "title": "Tls Expiry Days",
+          "type": "integer"
+        },
+        "visual_change_ratio": {
+          "default": 0.02,
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Visual Change Ratio",
+          "type": "number"
+        }
+      },
+      "title": "Thresholds",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "ai": {
+      "$ref": "#/$defs/AIConfig"
+    },
+    "history_limit": {
+      "default": 90,
+      "maximum": 1000,
+      "minimum": 2,
+      "title": "History Limit",
+      "type": "integer"
+    },
+    "targets": {
+      "items": {
+        "$ref": "#/$defs/Target"
+      },
+      "title": "Targets",
+      "type": "array"
+    },
+    "thresholds": {
+      "$ref": "#/$defs/Thresholds"
+    }
+  },
+  "required": [
+    "targets"
+  ],
+  "title": "Config",
+  "type": "object"
+}

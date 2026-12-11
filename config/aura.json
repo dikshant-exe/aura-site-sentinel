@@ -1,0 +1,24 @@
+{
+  "targets": [
+    {
+      "id": "demo-lab",
+      "name": "Demo lab (deliberately faulty fixtures)",
+      "kind": "demo",
+      "fixture_dir": "fixtures/site",
+      "max_pages": 5,
+      "lighthouse_pages": 2,
+      "mask_selectors": ["[data-aura-dynamic]"]
+    },
+    {
+      "id": "aura-dashboard",
+      "name": "AURA public dashboard",
+      "kind": "live",
+      "url_env": "AURA_SELF_URL",
+      "authorized": true,
+      "wait_until_deployed": true,
+      "max_pages": 1,
+      "exclude_paths": ["demo-site/", "data/"],
+      "mask_selectors": ["[data-aura-dynamic]"]
+    }
+  ]
+}

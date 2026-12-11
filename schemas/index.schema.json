@@ -1,0 +1,173 @@
+{
+  "$defs": {
+    "IndexEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "ai_status": {
+          "title": "Ai Status",
+          "type": "string"
+        },
+        "commit": {
+          "title": "Commit",
+          "type": "string"
+        },
+        "finished_at": {
+          "title": "Finished At",
+          "type": "string"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "run_url": {
+          "title": "Run Url",
+          "type": "string"
+        },
+        "targets": {
+          "items": {
+            "$ref": "#/$defs/TargetSummary"
+          },
+          "title": "Targets",
+          "type": "array"
+        },
+        "trigger": {
+          "title": "Trigger",
+          "type": "string"
+        }
+      },
+      "required": [
+        "run_id",
+        "finished_at",
+        "trigger",
+        "commit",
+        "run_url",
+        "ai_status",
+        "targets"
+      ],
+      "title": "IndexEntry",
+      "type": "object"
+    },
+    "TargetSummary": {
+      "additionalProperties": false,
+      "properties": {
+        "available": {
+          "title": "Available",
+          "type": "boolean"
+        },
+        "by_category": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "By Category",
+          "type": "object"
+        },
+        "counts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Counts",
+          "type": "object"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "demo",
+            "live"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "metrics": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Metrics",
+          "type": "object"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "new": {
+          "title": "New",
+          "type": "integer"
+        },
+        "page_scores": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Page Scores",
+          "type": "object"
+        },
+        "resolved": {
+          "title": "Resolved",
+          "type": "integer"
+        },
+        "scores": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "title": "Scores",
+          "type": "object"
+        },
+        "state": {
+          "enum": [
+            "scanned",
+            "skipped"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "state",
+        "available",
+        "counts",
+        "by_category",
+        "new",
+        "resolved",
+        "scores",
+        "metrics"
+      ],
+      "title": "TargetSummary",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "runs": {
+      "items": {
+        "$ref": "#/$defs/IndexEntry"
+      },
+      "title": "Runs",
+      "type": "array"
+    },
+    "schema_version": {
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    }
+  },
+  "title": "Index",
+  "type": "object"
+}

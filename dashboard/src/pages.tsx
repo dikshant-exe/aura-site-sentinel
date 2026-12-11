@@ -1,0 +1,286 @@
+import { LineChart, Ring } from './charts';
+import { Badge, Card, Empty, FindingItem, FindingList, Stat } from './components';
+import { bySeverity, formatTime, imagePath, safeExternal, SEVERITIES } from './data';
+import type { Dataset, IndexEntry, TargetRun, TargetSummary } from './types';
+
+export interface PageProps { data: Dataset; target: TargetRun }
+
+const COLORS = ['#a99cff', '#4fd6c0', '#ff9f5a', '#8fb4ff'];
+const CATEGORIES = ['performance', 'accessibility', 'best-practices', 'seo'];
+
+function series(history: IndexEntry[], id: string) {
+  const points = history.flatMap((e) => {
+    const t = e.targets.find((x) => x.id === id && x.state === 'scanned');
+    return t ? [{ entry: e, t }] : [];
+  });
+  return {
+    labels: points.map((p) => formatTime(p.entry.finished_at).slice(0, 6)),
+    pick: (fn: (t: TargetSummary) => number | null) => points.map((p) => fn(p.t)),
+  };
+}
+
+export function Overview({ data, target }: PageProps) {
+  const h = series(data.history, target.id);
+  const count = (s: string) => target.findings.filter((f) => f.status === s).length;
+  return (
+    <>
+      <dl className="stats">
+        <Stat label="Open findings" value={target.findings.length} />
+        <Stat label="Critical" value={target.findings.filter((f) => f.severity === 'critical').length} />
+        <Stat label="New this run" value={count('new')} />
+        <Stat label="Resolved this run" value={target.resolved.length} />
+        <Stat label="Pages responding" value={`${target.pages.filter((p) => p.ok).length}/${target.pages.length}`} />
+      </dl>
+      <div className="split">
+        <Card title="Open findings over time">
+          <LineChart title="Open findings by severity" labels={h.labels}
+            series={SEVERITIES.map((s, i) => ({ name: s, color: ['#ff6b81', '#ff9f5a', '#f2cc60', '#8fb4ff'][i] ?? '#8fb4ff',
+              values: h.pick((t) => t.counts[s]) }))} />
+        </Card>
+        <Card title="Latest run">
+          <dl className="facts" data-aura-dynamic>
+            <dt>Finished</dt><dd>{formatTime(data.run.finished_at)}</dd>
+            <dt>Trigger</dt><dd>{data.run.trigger}</dd>
+            <dt>Commit</dt><dd>{data.run.commit || '—'}</dd>
+            <dt>AI diagnosis</dt><dd>{data.run.ai.status}{data.run.ai.reason ? ` — ${data.run.ai.reason}` : ''}</dd>
+            <dt>Target</dt><dd>{target.base_url}</dd>
+          </dl>
+          {safeExternal(data.run.run_url) && <a href={data.run.run_url}>View workflow run</a>}
+        </Card>
+      </div>
+      <Card title="Most urgent">
+        {target.findings.length
+          ? bySeverity(target.findings).slice(0, 5).map((f) => <FindingItem key={f.id} finding={f} />)
+          : <Empty title="No open findings">All checks that ran came back clean.</Empty>}
+      </Card>
+    </>
+  );
+}
+
+export function Health({ target }: PageProps) {
+  const tls = target.tls;
+  return (
+    <>
+      <Card title="Pages">
+        <div className="scroll" tabIndex={0} role="region" aria-label="Tested pages">
+          <table>
+            <thead><tr><th>Page</th><th>Result</th><th>HTTP</th><th>Load</th><th>Links checked</th></tr></thead>
+            <tbody data-aura-dynamic>
+              {target.pages.map((p) => (
+                <tr key={p.path}>
+                  <td>{p.path}<small>{p.title || p.error}</small></td>
+                  <td><Badge tone={p.ok ? 'good' : 'critical'}>{p.ok ? 'loaded' : 'failed'}</Badge></td>
+                  <td>{p.http_status ?? '—'}</td>
+                  <td>{p.load_ms === null ? '—' : `${p.load_ms} ms`}</td>
+                  <td>{p.links_checked}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </Card>
+      <Card title="TLS certificate">
+        {!tls.applicable ? <p className="muted">Not applicable: this target is not served over HTTPS.</p>
+          : tls.valid === null ? <p>Could not be determined ({tls.error}).</p>
+          : tls.valid ? <p data-aura-dynamic><Badge tone="good">valid</Badge> {tls.host} · {tls.issuer} · expires {formatTime(tls.expires_at)} ({tls.days_remaining} days)</p>
+          : <p><Badge tone="critical">invalid</Badge> {tls.error}</p>}
+      </Card>
+      <Card title="Health and security findings">
+        <FindingList findings={target.findings.filter((f) => f.category === 'health' || f.category === 'security')}
+          empty="No availability, console, network, link, rendering or certificate problems were observed." />
+      </Card>
+      {target.errors.length > 0 && (
+        <Card title="Checks that could not run"><ul>{target.errors.map((e, i) => <li key={i}>{e}</li>)}</ul></Card>
+      )}
+    </>
+  );
+}
+
+export function Accessibility({ data, target }: PageProps) {
+  const found = target.findings.filter((f) => f.category === 'accessibility');
+  const h = series(data.history, target.id);
+  return (
+    <>
+      <dl className="stats">
+        {SEVERITIES.map((s) => <Stat key={s} label={`${s} rules failing`} value={found.filter((f) => f.severity === s).length} />)}
+      </dl>
+      <Card title="Accessibility findings over time">
+        <LineChart title="Accessibility findings" labels={h.labels}
+          series={[{ name: 'open findings', color: '#4fd6c0', values: h.pick((t) => t.by_category.accessibility) }]} />
+        <p className="muted">axe-core plus keyboard traversal. Automated testing finds only part of all accessibility barriers.</p>
+      </Card>
+      <Card title="Violations">
+        <FindingList findings={found} empty="axe-core and keyboard checks reported no violations." />
+      </Card>
+    </>
+  );
+}
+
+export function Performance({ data, target }: PageProps) {
+  const h = series(data.history, target.id);
+  return (
+    <>
+      {target.lighthouse.length === 0 && <Card><Empty title="No Lighthouse measurement in this run" /></Card>}
+      {target.lighthouse.map((r) => (
+        <Card key={r.page} title={`Lighthouse ${r.page}`} aside={<small>mobile · v{r.version}</small>}>
+          {r.error ? <p>Measurement failed: {r.error}</p> : (
+            <div data-aura-dynamic>
+              <div className="rings">{CATEGORIES.map((c) => <Ring key={c} label={c} value={r.scores[c]} />)}</div>
+              <dl className="stats">
+                {([['LCP', 'lcp_ms', ' ms'], ['CLS', 'cls', ''], ['TBT', 'tbt_ms', ' ms'], ['FCP', 'fcp_ms', ' ms']] as const).map(([name, key, unit]) => {
+                  const v = r.metrics[key];
+                  return <Stat key={key} label={name} value={v == null ? '—' : `${key === 'cls' ? v : Math.round(v)}${unit}`} />;
+                })}
+              </dl>
+            </div>
+          )}
+        </Card>
+      ))}
+      <Card title="Score history (average of measured pages)">
+        <LineChart title="Lighthouse scores" max={100} labels={h.labels}
+          series={CATEGORIES.map((c, i) => ({ name: c, color: COLORS[i] ?? '#a99cff', values: h.pick((t) => t.scores[c] ?? null) }))} />
+        <p className="muted">Lab measurements on a CI runner vary between runs. A regression needs a drop of 10 or more points against the recent median.</p>
+      </Card>
+      <Card title="Performance findings">
+        <FindingList findings={target.findings.filter((f) => f.category === 'performance')}
+          empty="No metric crossed its threshold and no score regression was detected." />
+      </Card>
+    </>
+  );
+}
+
+export function Visual({ target }: PageProps) {
+  if (!target.visual.length) return <Card><Empty title="No screenshots in this run" /></Card>;
+  return (
+    <>
+      <p className="muted">Each screenshot is compared with the previous run. Differences are observations to review, not confirmed defects.</p>
+      <div className="gallery">
+        {target.visual.map((v) => (
+          <Card key={`${v.page}-${v.viewport}`} title={`${v.page} · ${v.viewport}`}
+            aside={<Badge tone={v.status === 'changed' ? 'moderate' : v.status === 'error' ? 'critical' : 'plain'}>{v.status}</Badge>}>
+            {v.diff_ratio !== null && <p>{(v.diff_ratio * 100).toFixed(2)}% of pixels differ</p>}
+            {v.note && <p className="muted">{v.note}</p>}
+            <div className="shots" data-aura-dynamic>
+              {([['Previous', v.previous], ['Current', v.current], ['Difference', v.diff]] as const).map(([name, path]) => {
+                const src = imagePath(path);
+                return src ? (
+                  <a key={name} href={src}><img src={src} loading="lazy" alt={`${name} ${v.viewport} screenshot of ${v.page}`} /><span>{name}</span></a>
+                ) : null;
+              })}
+            </div>
+          </Card>
+        ))}
+      </div>
+    </>
+  );
+}
+
+export function Diagnostics({ data, target }: PageProps) {
+  const diagnosed = bySeverity(target.findings).filter((f) => f.diagnosis?.status === 'ok');
+  const ai = data.run.ai;
+  return (
+    <>
+      <Card title="Z.ai GLM diagnosis" aside={<Badge tone={ai.status === 'ok' ? 'good' : 'moderate'}>{ai.status}</Badge>}>
+        <p data-aura-dynamic>
+          {ai.status === 'ok' || ai.status === 'partial'
+            ? `Model ${ai.model}: ${ai.calls} call(s), ${ai.diagnosed} new diagnosis(es), ${ai.cached} reused.`
+            : 'AI diagnosis did not run. All test measurements are unaffected.'}
+        </p>
+        {ai.reason && <p className="muted" data-aura-dynamic>{ai.reason}</p>}
+        <p className="muted">The model only sees recorded evidence, must cite it, and its text is always shown separately from measurements.</p>
+      </Card>
+      <Card title="Diagnosed findings">
+        {diagnosed.length ? diagnosed.map((f, i) => <FindingItem key={f.id} finding={f} open={i === 0} />)
+          : <Empty title="No AI diagnoses yet">Set the ZAI_API_KEY repository secret to enable them. Rule-based repair advice is on every finding.</Empty>}
+      </Card>
+    </>
+  );
+}
+
+export function Reports({ data, target }: PageProps) {
+  const rows = [...data.history].reverse().flatMap((e) => {
+    const t = e.targets.find((x) => x.id === target.id);
+    return t ? [{ e, t }] : [];
+  });
+  if (!rows.length) return <Card><Empty title="No history for this target" /></Card>;
+  return (
+    <Card title="Stored runs">
+      <div className="scroll" tabIndex={0} role="region" aria-label="Stored runs">
+        <table>
+          <thead><tr><th>Run</th><th>Open</th><th>Critical</th><th>New</th><th>Resolved</th><th>Perf.</th><th>AI</th><th>Report</th></tr></thead>
+          <tbody data-aura-dynamic>
+            {rows.map(({ e, t }) => (
+              <tr key={e.run_id}>
+                <td>{formatTime(e.finished_at)}<small>{e.trigger} {e.commit}</small></td>
+                {t.state === 'skipped' ? <td colSpan={5}>skipped</td> : (
+                  <>
+                    <td>{Object.values(t.counts).reduce((a, b) => a + b, 0)}</td><td>{t.counts.critical}</td>
+                    <td>{t.new}</td><td>{t.resolved}</td><td>{t.scores.performance ?? '—'}</td>
+                  </>
+                )}
+                <td>{e.ai_status}</td>
+                <td><a href={`./data/runs/${encodeURIComponent(e.run_id)}.json`}>JSON</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </Card>
+  );
+}
+
+export function Activity({ data, target }: PageProps) {
+  const events = data.events.filter((e) => e.target === target.id);
+  return (
+    <Card title="Activity timeline">
+      {events.length ? (
+        <ol className="timeline" data-aura-dynamic>
+          {events.slice(0, 100).map((e, i) => (
+            <li key={`${e.run_id}-${e.finding_id}-${i}`} className={e.type}>
+              <time dateTime={e.at}>{formatTime(e.at)}</time>
+              <Badge tone={e.type === 'resolved' ? 'good' : e.severity ?? 'plain'}>{e.type}</Badge>
+              <span>{e.title}</span>
+            </li>
+          ))}
+        </ol>
+      ) : <Empty title="No activity recorded">Events appear when findings are discovered, resolved or recur.</Empty>}
+    </Card>
+  );
+}
+
+const PIPELINE = [
+  ['Trigger', 'Push, daily schedule (07:15 Asia/Kathmandu) or manual run'],
+  ['Test', 'Playwright, axe-core, keyboard traversal, Lighthouse, TLS, screenshots'],
+  ['Remember', 'Fingerprints classify findings as new, persistent, recurring or resolved'],
+  ['Diagnose', 'Z.ai GLM interprets recorded evidence; optional and isolated'],
+  ['Publish', 'Validated JSON to the aura-data branch, issues, GitHub Pages'],
+] as const;
+
+export function Architecture() {
+  return (
+    <>
+      <Card title="How a run works">
+        <ol className="flow">{PIPELINE.map(([name, text]) => <li key={name}><strong>{name}</strong><span>{text}</span></li>)}</ol>
+      </Card>
+      <Card title="Monitor your own website">
+        <p>Fork the repository, then add a target to <code>config/aura.json</code>. Only test sites you own or have permission to test.</p>
+        <pre tabIndex={0}>{`{
+  "id": "my-site",
+  "name": "My website",
+  "url": "https://example.com/",
+  "authorized": true,
+  "max_pages": 6
+}`}</pre>
+        <p><a href="https://github.com/dikshant-exe/aura-site-sentinel#readme">Full documentation on GitHub</a></p>
+      </Card>
+      <Card title="Principles and limits">
+        <ul>
+          <li>Measurements come only from test tools; missing data is shown as missing.</li>
+          <li>AI output is labelled, must cite evidence, and never changes code.</li>
+          <li>Automated checks cannot prove a site is accessible, secure or bug-free.</li>
+          <li><a href="./demo-site/">Browse the demonstration fixtures</a> that the demo target tests.</li>
+        </ul>
+      </Card>
+    </>
+  );
+}

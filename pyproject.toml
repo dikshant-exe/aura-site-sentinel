@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aura-engine"
+version = "1.0.0"
+description = "AURA - Autonomous Web Quality & Repair Intelligence engine"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = ["playwright==1.63.0", "pydantic==2.13.5", "pillow>=12,<14"]
+
+[project.optional-dependencies]
+dev = ["pytest==9.1.1", "ruff==0.17.7", "mypy==2.3.1"]
+
+[project.scripts]
+aura = "aura.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["engine"]
+
+[tool.pytest.ini_options]
+testpaths = ["engine/tests"]
+pythonpath = ["engine"]
+markers = ["browser: needs Chromium and node_modules"]
+
+[tool.ruff]
+line-length = 110
+src = ["engine"]
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.mypy]
+files = ["engine/aura"]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
