@@ -1,0 +1,84 @@
+{
+ "schema_version": 1,
+ "runs": [
+  {
+   "run_id": "20261211T115950134Z",
+   "finished_at": "2026-12-11T12:00:13Z",
+   "trigger": "push",
+   "commit": "a4334966c1cb",
+   "run_url": "https://github.com/dikshant-exe/aura-site-sentinel/actions/runs/48777762853",
+   "ai_status": "unavailable",
+   "targets": [
+    {
+     "id": "demo-lab",
+     "name": "Demo lab (deliberately faulty fixtures)",
+     "kind": "demo",
+     "state": "scanned",
+     "available": true,
+     "counts": {
+      "critical": 5,
+      "serious": 10,
+      "moderate": 3,
+      "minor": 0
+     },
+     "by_category": {
+      "health": 8,
+      "accessibility": 10,
+      "performance": 0,
+      "security": 0
+     },
+     "new": 18,
+     "resolved": 0,
+     "scores": {
+      "performance": 100,
+      "accessibility": 80,
+      "best-practices": 100,
+      "seo": 91
+     },
+     "metrics": {
+      "lcp_ms": 750.895,
+      "cls": 0.0,
+      "tbt_ms": 0.0
+     },
+     "page_scores": {
+      "/": 100,
+      "/accessibility.html": 100
+     }
+    },
+    {
+     "id": "aura-dashboard",
+     "name": "AURA public dashboard",
+     "kind": "live",
+     "state": "skipped",
+     "available": false,
+     "counts": {
+      "critical": 0,
+      "serious": 0,
+      "moderate": 0,
+      "minor": 0
+     },
+     "by_category": {
+      "health": 0,
+      "accessibility": 0,
+      "performance": 0,
+      "security": 0
+     },
+     "new": 0,
+     "resolved": 0,
+     "scores": {
+      "performance": null,
+      "accessibility": null,
+      "best-practices": null,
+      "seo": null
+     },
+     "metrics": {
+      "lcp_ms": null,
+      "cls": null,
+      "tbt_ms": null
+     },
+     "page_scores": {}
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,864 @@
+{
+ "schema_version": 1,
+ "targets": {
+  "demo-lab": {
+   "2cd08602d8018ebd": {
+    "finding": {
+     "id": "2cd08602d8018ebd",
+     "category": "health",
+     "rule": "broken-link",
+     "title": "Broken internal link to /missing-page.html",
+     "severity": "serious",
+     "page": "/",
+     "url": "demo://fixtures/",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "link",
+       "detail": "demo://fixtures/missing-page.html -> HTTP 404"
+      },
+      {
+       "id": "E2",
+       "kind": "source",
+       "detail": "Linked from /"
+      }
+     ],
+     "remediation": "Update the href, restore the page, or add a redirect.",
+     "help_url": "",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-11T12:00:13Z",
+     "last_seen": "2026-12-11T12:00:13Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "diagnosis": {
+      "status": "unavailable",
+      "reason": "ZAI_API_KEY is not configured",
+      "model": "",
+      "generated_at": "2026-12-11T12:00:13Z",
+      "summary": "",
+      "likely_cause": "",
+      "affected_functionality": "",
+      "severity": null,
+      "confidence": null,
+      "repairs": [],
+      "verification": [],
+      "evidence_ids": []
+     }
+    },
+    "open": true,
+    "evidence_hash": "331fde28e6e5c5dc"
+   },
+   "09321125165ab146": {
+    "finding": {
+     "id": "09321125165ab146",
+     "category": "accessibility",
+     "rule": "aria-roles",
+     "title": "ARIA roles used must conform to valid values",
+     "severity": "critical",
+     "page": "/accessibility.html",
+     "url": "demo://fixtures/accessibility.html",
+     "selector": "div[role=\"slidr\"]",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "axe",
+       "detail": "div[role=\"slidr\"] | <div role=\"slidr\" aria-labelled=\"x\">Invalid ARIA role and attribute</div> | Fix all of the following: Role must be one of the valid ARIA roles: slidr"
+      },
+      {
+       "id": "E2",
+       "kind": "count",
+       "detail": "1 affected element(s) for rule aria-roles"
+      }
+     ],
+     "remediation": "Ensure all elements with a role attribute use a valid value",
+     "help_url": "https://dequeuniversity.com/rules/axe/4.14/aria-roles?application=axeAPI",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-11T12:00:13Z",
+     "last_seen": "2026-12-11T12:00:13Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "diagnosis": {
+      "status": "unavailable",
+      "reason": "ZAI_API_KEY is not configured",
+      "model": "",
+      "generated_at": "2026-12-11T12:00:13Z",
+      "summary": "",
+      "likely_cause": "",
+      "affected_functionality": "",
+      "severity": null,
+      "confidence": null,
+      "repairs": [],
+      "verification": [],
+      "evidence_ids": []
+     }
+    },
+    "open": true,
+    "evidence_hash": "4984b9a3b17b2c3c"
+   },
+   "f8d5c0d4807d45a0": {
+    "finding": {
+     "id": "f8d5c0d4807d45a0",
+     "category": "accessibility",
+     "rule": "aria-valid-attr",
+     "title": "ARIA attributes must conform to valid names",
+     "severity": "critical",
+     "page": "/accessibility.html",
+     "url": "demo://fixtures/accessibility.html",
+     "selector": "div[role=\"slidr\"]",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "axe",
+       "detail": "div[role=\"slidr\"] | <div role=\"slidr\" aria-labelled=\"x\">Invalid ARIA role and attribute</div> | Fix any of the following: Invalid ARIA attribute name: aria-labelled"
+      },
+      {
+       "id": "E2",
+       "kind": "count",
+       "detail": "1 affected element(s) for rule aria-valid-attr"
+      }
+     ],
+     "remediation": "Ensure attributes that begin with aria- are valid ARIA attributes",
+     "help_url": "https://dequeuniversity.com/rules/axe/4.14/aria-valid-attr?application=axeAPI",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-11T12:00:13Z",
+     "last_seen": "2026-12-11T12:00:13Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "diagnosis": {
+      "status": "unavailable",
+      "reason": "ZAI_API_KEY is not configured",
+      "model": "",
+      "generated_at": "2026-12-11T12:00:13Z",
+      "summary": "",
+      "likely_cause": "",
+      "affected_functionality": "",
+      "severity": null,
+      "confidence": null,
+      "repairs": [],
+      "verification": [],
+      "evidence_ids": []
+     }
+    },
+    "open": true,
+    "evidence_hash": "c4a7a518b2cdf87b"
+   },
+   "f0db83264e58cb5f": {
+    "finding": {
+     "id": "f0db83264e58cb5f",
+     "category": "accessibility",
+     "rule": "button-name",
+     "title": "Buttons must have discernible text",
+     "severity": "critical",
+     "page": "/accessibility.html",
+     "url": "demo://fixtures/accessibility.html",
+     "selector": "form > button",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "axe",
+       "detail": "form > button | <button type=\"button\"></button> | Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element does not have an implicit (wrapped) <label> Element does not have an explicit <label> Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+      },
+      {
+       "id": "E2",
+       "kind": "count",
+       "detail": "1 affected element(s) for rule button-name"
+      }
+     ],
+     "remediation": "Ensure buttons have discernible text",
+     "help_url": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-11T12:00:13Z",
+     "last_seen": "2026-12-11T12:00:13Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "diagnosis": {
+      "status": "unavailable",
+      "reason": "ZAI_API_KEY is not configured",
+      "model": "",
+      "generated_at": "2026-12-11T12:00:13Z",
+      "summary": "",
+      "likely_cause": "",
+      "affected_functionality": "",
+      "severity": null,
+      "confidence": null,
+      "repairs": [],
+      "verification": [],
+      "evidence_ids": []
+     }
+    },
+    "open": true,
+    "evidence_hash": "46425dfc211bd9e6"
+   },
+   "3465f2f4b57a2cb8": {
+    "finding": {
+     "id": "3465f2f4b57a2cb8",
+     "category": "accessibility",
+     "rule": "color-contrast",
+     "title": "Elements must meet minimum color contrast ratio thresholds",
+     "severity": "serious",
+     "page": "/accessibility.html",
+     "url": "demo://fixtures/accessibility.html",
+     "selector": ".faint",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "axe",
+       "detail": ".faint | <p class=\"faint\">This sentence has very low colour contrast.</p> | Fix any of the following: Element has insufficient color contrast of 1.69 (foreground color: #c4c7cf, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+       "id": "E2",
+       "kind": "count",
+       "detail": "1 affected element(s) for rule color-contrast"
+      }
+     ],
+     "remediation": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+     "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-11T12:00:13Z",
+     "last_seen": "2026-12-11T12:00:13Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "diagnosis": {
+      "status": "unavailable",
+      "reason": "ZAI_API_KEY is not configured",
+      "model": "",
+      "generated_at": "2026-12-11T12:00:13Z",
+      "summary": "",
+      "likely_cause": "",
+      "affected_functionality": "",
+      "severity": null,
+      "confidence": null,
+      "repairs": [],
+      "verification": [],
+      "evidence_ids": []
+     }
+    },
+    "open": true,
+    "evidence_hash": "75781c650c8b77f1"
+   },
+   "54297126af070d7c": {
+    "finding": {
+     "id": "54297126af070d7c",
+     "category": "accessibility",
+     "rule": "heading-order",
+     "title": "Heading levels should only increase by one",
+     "severity": "moderate",
+     "page": "/accessibility.html",
+     "url": "demo://fixtures/accessibility.html",
+     "selector": "h4",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "axe",
+       "detail": "h4 | <h4>This heading skips two levels</h4> | Fix any of the following: Heading order invalid"
+      },
+      {
+       "id": "E2",
+       "kind": "count",
+       "detail": "1 affected element(s) for rule heading-order"
+      }
+     ],
+     "remediation": "Ensure the order of headings is semantically correct",
+     "help_url": "https://dequeuniversity.com/rules/axe/4.14/heading-order?application=axeAPI",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-11T12:00:13Z",
+     "last_seen": "2026-12-11T12:00:13Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "diagnosis": {
+      "status": "unavailable",
+      "reason": "ZAI_API_KEY is not configured",
+      "model": "",
+      "generated_at": "2026-12-11T12:00:13Z",
+      "summary": "",
+      "likely_cause": "",
+      "affected_functionality": "",
+      "severity": null,
+      "confidence": null,
+      "repairs": [],
+      "verification": [],
+      "evidence_ids": []
+     }
+    },
+    "open": true,
+    "evidence_hash": "8bcd499be1eb7b8d"
+   },
+   "d3f245d3c8a196f5": {
+    "finding": {
+     "id": "d3f245d3c8a196f5",
+     "category": "accessibility",
+     "rule": "image-alt",
+     "title": "Images must have alternative text",
+     "severity": "critical",
+     "page": "/accessibility.html",
+     "url": "demo://fixtures/accessibility.html",
+     "selector": "img",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "axe",
+       "detail": "img | <img src=\"icon.svg\" width=\"64\" height=\"64\"> | Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+      },
+      {
+       "id": "E2",
+       "kind": "count",
+       "detail": "1 affected element(s) for rule image-alt"
+      }
+     ],
+     "remediation": "Ensure <img> elements have alternative text or a role of none or presentation",
+     "help_url": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-11T12:00:13Z",
+     "last_seen": "2026-12-11T12:00:13Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "diagnosis": {
+      "status": "unavailable",
+      "reason": "ZAI_API_KEY is not configured",
+      "model": "",
+      "generated_at": "2026-12-11T12:00:13Z",
+      "summary": "",
+      "likely_cause": "",
+      "affected_functionality": "",
+      "severity": null,
+      "confidence": null,
+      "repairs": [],
+      "verification": [],
+      "evidence_ids": []
+     }
+    },
+    "open": true,
+    "evidence_hash": "5d07d61f703c8f7d"
+   },
+   "a57629c1d22c1692": {
+    "finding": {
+     "id": "a57629c1d22c1692",
+     "category": "accessibility",
+     "rule": "label",
+     "title": "Form elements must have labels",
+     "severity": "critical",
+     "page": "/accessibility.html",
+     "url": "demo://fixtures/accessibility.html",
+     "selector": "input",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "axe",
+       "detail": "input | <input type=\"email\" name=\"email\"> | Fix any of the following: Element does not have an implicit (wrapped) <label> Element does not have an explicit <label> aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element has no placeholder attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+      },
+      {
+       "id": "E2",
+       "kind": "count",
+       "detail": "1 affected element(s) for rule label"
+      }
+     ],
+     "remediation": "Ensure every form element has a label",
+     "help_url": "https://dequeuniversity.com/rules/axe/4.14/label?application=axeAPI",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-11T12:00:13Z",
+     "last_seen": "2026-12-11T12:00:13Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "diagnosis": {
+      "status": "unavailable",
+      "reason": "ZAI_API_KEY is not configured",
+      "model": "",
+      "generated_at": "2026-12-11T12:00:13Z",
+      "summary": "",
+      "likely_cause": "",
+      "affected_functionality": "",
+      "severity": null,
+      "confidence": null,
+      "repairs": [],
+      "verification": [],
+      "evidence_ids": []
+     }
+    },
+    "open": true,
+    "evidence_hash": "77f604a7899a4eab"
+   },
+   "25b02b50260a975b": {
+    "finding": {
+     "id": "25b02b50260a975b",
+     "category": "accessibility",
+     "rule": "tabindex",
+     "title": "Elements should not have tabindex greater than zero",
+     "severity": "serious",
+     "page": "/accessibility.html",
+     "url": "demo://fixtures/accessibility.html",
+     "selector": "main > button",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "axe",
+       "detail": "main > button | <button type=\"button\" tabindex=\"5\">Positive tabindex</button> | Fix any of the following: Element has a tabindex greater than 0"
+      },
+      {
+       "id": "E2",
+       "kind": "count",
+       "detail": "1 affected element(s) for rule tabindex"
+      }
+     ],
+     "remediation": "Ensure tabindex attribute values are not greater than 0",
+     "help_url": "https://dequeuniversity.com/rules/axe/4.14/tabindex?application=axeAPI",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-11T12:00:13Z",
+     "last_seen": "2026-12-11T12:00:13Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "diagnosis": {
+      "status": "unavailable",
+      "reason": "ZAI_API_KEY is not configured",
+      "model": "",
+      "generated_at": "2026-12-11T12:00:13Z",
+      "summary": "",
+      "likely_cause": "",
+      "affected_functionality": "",
+      "severity": null,
+      "confidence": null,
+      "repairs": [],
+      "verification": [],
+      "evidence_ids": []
+     }
+    },
+    "open": true,
+    "evidence_hash": "56e6ab8fdd4ef58c"
+   },
+   "9cc245ac80f45938": {
+    "finding": {
+     "id": "9cc245ac80f45938",
+     "category": "accessibility",
+     "rule": "keyboard-unreachable",
+     "title": "Clickable elements cannot be reached by keyboard",
+     "severity": "serious",
+     "page": "/accessibility.html",
+     "url": "demo://fixtures/accessibility.html",
+     "selector": "#save",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "dom",
+       "detail": "#save has an onclick handler but is not focusable"
+      }
+     ],
+     "remediation": "Use a <button> or <a href>, or add tabindex=\"0\" with key handling and a role.",
+     "help_url": "",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-11T12:00:13Z",
+     "last_seen": "2026-12-11T12:00:13Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "diagnosis": {
+      "status": "unavailable",
+      "reason": "ZAI_API_KEY is not configured",
+      "model": "",
+      "generated_at": "2026-12-11T12:00:13Z",
+      "summary": "",
+      "likely_cause": "",
+      "affected_functionality": "",
+      "severity": null,
+      "confidence": null,
+      "repairs": [],
+      "verification": [],
+      "evidence_ids": []
+     }
+    },
+    "open": true,
+    "evidence_hash": "4d74996ed784cd72"
+   },
+   "a3d4a27b92599ccc": {
+    "finding": {
+     "id": "a3d4a27b92599ccc",
+     "category": "accessibility",
+     "rule": "focus-not-visible",
+     "title": "Focused elements show no visible indicator",
+     "severity": "moderate",
+     "page": "/accessibility.html",
+     "url": "demo://fixtures/accessibility.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "keyboard",
+       "detail": "a had no outline or box-shadow while focused"
+      }
+     ],
+     "remediation": "Add a clear :focus-visible style. This is a heuristic; confirm by hand.",
+     "help_url": "",
+     "verified": false,
+     "status": "new",
+     "first_seen": "2026-12-11T12:00:13Z",
+     "last_seen": "2026-12-11T12:00:13Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "diagnosis": {
+      "status": "unavailable",
+      "reason": "ZAI_API_KEY is not configured",
+      "model": "",
+      "generated_at": "2026-12-11T12:00:13Z",
+      "summary": "",
+      "likely_cause": "",
+      "affected_functionality": "",
+      "severity": null,
+      "confidence": null,
+      "repairs": [],
+      "verification": [],
+      "evidence_ids": []
+     }
+    },
+    "open": true,
+    "evidence_hash": "4829ef1a04ed494d"
+   },
+   "028512db2b2f40d8": {
+    "finding": {
+     "id": "028512db2b2f40d8",
+     "category": "health",
+     "rule": "js-exception",
+     "title": "Uncaught JavaScript exception on /errors.html",
+     "severity": "serious",
+     "page": "/errors.html",
+     "url": "demo://fixtures/errors.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "exception",
+       "detail": "Cannot read properties of undefined (reading 'total')"
+      }
+     ],
+     "remediation": "Reproduce in browser developer tools and fix the failing script path.",
+     "help_url": "",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-11T12:00:13Z",
+     "last_seen": "2026-12-11T12:00:13Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "diagnosis": {
+      "status": "unavailable",
+      "reason": "ZAI_API_KEY is not configured",
+      "model": "",
+      "generated_at": "2026-12-11T12:00:13Z",
+      "summary": "",
+      "likely_cause": "",
+      "affected_functionality": "",
+      "severity": null,
+      "confidence": null,
+      "repairs": [],
+      "verification": [],
+      "evidence_ids": []
+     }
+    },
+    "open": true,
+    "evidence_hash": "f69b60e80372507a"
+   },
+   "9e81881b303c4c03": {
+    "finding": {
+     "id": "9e81881b303c4c03",
+     "category": "health",
+     "rule": "console-error",
+     "title": "JavaScript console error on /errors.html",
+     "severity": "moderate",
+     "page": "/errors.html",
+     "url": "demo://fixtures/errors.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "console",
+       "detail": "Demo: checkout configuration could not be loaded"
+      }
+     ],
+     "remediation": "Reproduce in browser developer tools and fix the failing script path.",
+     "help_url": "",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-11T12:00:13Z",
+     "last_seen": "2026-12-11T12:00:13Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "diagnosis": {
+      "status": "unavailable",
+      "reason": "ZAI_API_KEY is not configured",
+      "model": "",
+      "generated_at": "2026-12-11T12:00:13Z",
+      "summary": "",
+      "likely_cause": "",
+      "affected_functionality": "",
+      "severity": null,
+      "confidence": null,
+      "repairs": [],
+      "verification": [],
+      "evidence_ids": []
+     }
+    },
+    "open": true,
+    "evidence_hash": "9ffbc5d3f12956ec"
+   },
+   "661a2794c3c3416c": {
+    "finding": {
+     "id": "661a2794c3c3416c",
+     "category": "health",
+     "rule": "failed-resource",
+     "title": "Resource failed to load: missing-photo.png",
+     "severity": "serious",
+     "page": "/errors.html",
+     "url": "demo://fixtures/errors.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "network",
+       "detail": "demo://fixtures/missing-photo.png -> HTTP 404"
+      }
+     ],
+     "remediation": "Restore the file, correct its URL, or remove the reference.",
+     "help_url": "",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-11T12:00:13Z",
+     "last_seen": "2026-12-11T12:00:13Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "diagnosis": {
+      "status": "unavailable",
+      "reason": "ZAI_API_KEY is not configured",
+      "model": "",
+      "generated_at": "2026-12-11T12:00:13Z",
+      "summary": "",
+      "likely_cause": "",
+      "affected_functionality": "",
+      "severity": null,
+      "confidence": null,
+      "repairs": [],
+      "verification": [],
+      "evidence_ids": []
+     }
+    },
+    "open": true,
+    "evidence_hash": "83920f2b402713f9"
+   },
+   "03acf9e4ed83ff8a": {
+    "finding": {
+     "id": "03acf9e4ed83ff8a",
+     "category": "health",
+     "rule": "failed-resource",
+     "title": "Resource failed to load: missing-theme.css",
+     "severity": "serious",
+     "page": "/errors.html",
+     "url": "demo://fixtures/errors.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "network",
+       "detail": "demo://fixtures/missing-theme.css -> HTTP 404"
+      }
+     ],
+     "remediation": "Restore the file, correct its URL, or remove the reference.",
+     "help_url": "",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-11T12:00:13Z",
+     "last_seen": "2026-12-11T12:00:13Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "diagnosis": {
+      "status": "unavailable",
+      "reason": "ZAI_API_KEY is not configured",
+      "model": "",
+      "generated_at": "2026-12-11T12:00:13Z",
+      "summary": "",
+      "likely_cause": "",
+      "affected_functionality": "",
+      "severity": null,
+      "confidence": null,
+      "repairs": [],
+      "verification": [],
+      "evidence_ids": []
+     }
+    },
+    "open": true,
+    "evidence_hash": "f99950f55bb920a5"
+   },
+   "86c59e6693db54c1": {
+    "finding": {
+     "id": "86c59e6693db54c1",
+     "category": "health",
+     "rule": "broken-image",
+     "title": "Broken images on /errors.html",
+     "severity": "serious",
+     "page": "/errors.html",
+     "url": "demo://fixtures/errors.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "dom",
+       "detail": "<img src=\"missing-photo.png\"> did not decode"
+      }
+     ],
+     "remediation": "Fix the image path or replace the corrupt file.",
+     "help_url": "",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-11T12:00:13Z",
+     "last_seen": "2026-12-11T12:00:13Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "diagnosis": {
+      "status": "unavailable",
+      "reason": "ZAI_API_KEY is not configured",
+      "model": "",
+      "generated_at": "2026-12-11T12:00:13Z",
+      "summary": "",
+      "likely_cause": "",
+      "affected_functionality": "",
+      "severity": null,
+      "confidence": null,
+      "repairs": [],
+      "verification": [],
+      "evidence_ids": []
+     }
+    },
+    "open": true,
+    "evidence_hash": "3618c319c70725c9"
+   },
+   "9339f30728d17a65": {
+    "finding": {
+     "id": "9339f30728d17a65",
+     "category": "health",
+     "rule": "missing-viewport",
+     "title": "No mobile viewport meta tag on /mobile.html",
+     "severity": "serious",
+     "page": "/mobile.html",
+     "url": "demo://fixtures/mobile.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "dom",
+       "detail": "meta[name=viewport] is absent"
+      }
+     ],
+     "remediation": "Add <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">.",
+     "help_url": "",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-11T12:00:13Z",
+     "last_seen": "2026-12-11T12:00:13Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "diagnosis": {
+      "status": "unavailable",
+      "reason": "ZAI_API_KEY is not configured",
+      "model": "",
+      "generated_at": "2026-12-11T12:00:13Z",
+      "summary": "",
+      "likely_cause": "",
+      "affected_functionality": "",
+      "severity": null,
+      "confidence": null,
+      "repairs": [],
+      "verification": [],
+      "evidence_ids": []
+     }
+    },
+    "open": true,
+    "evidence_hash": "b097dc5007baff45"
+   },
+   "b5ffbc7e8da85d6f": {
+    "finding": {
+     "id": "b5ffbc7e8da85d6f",
+     "category": "health",
+     "rule": "horizontal-overflow",
+     "title": "Page /mobile.html overflows on a phone screen",
+     "severity": "serious",
+     "page": "/mobile.html",
+     "url": "demo://fixtures/mobile.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "layout",
+       "detail": "Document is 1395px wide on a 390px screen"
+      },
+      {
+       "id": "E2",
+       "kind": "element",
+       "detail": "main right edge 810px"
+      },
+      {
+       "id": "E3",
+       "kind": "element",
+       "detail": "h1 right edge 810px"
+      },
+      {
+       "id": "E4",
+       "kind": "element",
+       "detail": "div right edge 1394px"
+      },
+      {
+       "id": "E5",
+       "kind": "element",
+       "detail": "p right edge 810px"
+      }
+     ],
+     "remediation": "Replace fixed widths with max-width:100% and responsive layout rules.",
+     "help_url": "",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-11T12:00:13Z",
+     "last_seen": "2026-12-11T12:00:13Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "diagnosis": {
+      "status": "unavailable",
+      "reason": "ZAI_API_KEY is not configured",
+      "model": "",
+      "generated_at": "2026-12-11T12:00:13Z",
+      "summary": "",
+      "likely_cause": "",
+      "affected_functionality": "",
+      "severity": null,
+      "confidence": null,
+      "repairs": [],
+      "verification": [],
+      "evidence_ids": []
+     }
+    },
+    "open": true,
+    "evidence_hash": "8e39cd6e8389a183"
+   }
+  }
+ }
+}
