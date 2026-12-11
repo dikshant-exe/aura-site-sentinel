@@ -70,6 +70,16 @@ def run_lighthouse(root: Path, chrome: str, url: str, page: str, timeout: int = 
         return LighthouseResult(page=page, error=redact(failure)[:300])
 
 
+def median_result(results: list[LighthouseResult]) -> LighthouseResult:
+    """Return the real run with the median performance score; numbers are never averaged."""
+    good = [r for r in results if not r.error and r.scores.get("performance") is not None]
+    if not good:
+        return results[-1]
+    good.sort(key=lambda r: r.scores["performance"] or 0)
+    chosen = good[(len(good) - 1) // 2]
+    return chosen.model_copy(update={"runs": len(good)})
+
+
 def performance_findings(
     target: str, url: str, result: LighthouseResult, history: list[int], limits: Thresholds
 ) -> list[Finding]:
@@ -77,7 +87,7 @@ def performance_findings(
     if result.error:
         return []
     findings: list[Finding] = []
-    source = f"Lighthouse {result.version}, mobile emulation, single run"
+    source = f"Lighthouse {result.version}, mobile emulation, median of {result.runs} run(s)"
     checks: tuple[tuple[str, str, float, str, str], ...] = (
         ("lcp_ms", "slow-lcp", limits.lcp_ms, "Largest Contentful Paint is poor",
          "Prioritise the largest element: compress it, preload it, and cut render-blocking assets."),

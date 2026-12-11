@@ -7,6 +7,7 @@
       "fixture_dir": "fixtures/site",
       "max_pages": 5,
       "lighthouse_pages": 2,
+      "lighthouse_runs": 1,
       "mask_selectors": ["[data-aura-dynamic]"]
     },
     {

@@ -45,9 +45,10 @@ class _Answer(BaseModel):
 
 
 class AIError(Exception):
-    def __init__(self, message: str, *, fatal: bool = False) -> None:
+    def __init__(self, message: str, *, fatal: bool = False, switch: bool = False) -> None:
         super().__init__(message)
-        self.fatal = fatal
+        self.fatal = fatal  # no model will work, stop calling
+        self.switch = switch  # this model will not work now, another might
 
 
 def http_transport(
@@ -103,6 +104,7 @@ class Diagnoser:
         self._last_call = 0.0
         self._failures = 0
         self._stopped = ""
+        self._models = list(dict.fromkeys([config.model, *config.fallback_models]))
 
     def _unavailable(self) -> str:
         if not self.config.enabled:
@@ -115,17 +117,17 @@ class Diagnoser:
             return "GLM Coding Plan endpoints are limited to supported coding tools; use the general API"
         return self._stopped
 
-    def _post(self, finding: Finding) -> str:
+    def _post(self, finding: Finding, model: str) -> str:
         body: dict[str, Any] = {
-            "model": self.config.model,
+            "model": model,
             "messages": [
                 {"role": "system", "content": SYSTEM_PROMPT},
                 {"role": "user", "content": build_payload(finding)},
             ],
             "temperature": 0.2,
-            "max_tokens": 4000,
+            "max_tokens": 4000 if model.startswith("glm-4") else 12000,
         }
-        if self.config.model.startswith("glm-4"):
+        if model.startswith("glm-4"):
             body["thinking"] = {"type": "disabled"}
         else:
             body["response_format"] = {"type": "json_object"}
@@ -152,15 +154,31 @@ class Diagnoser:
                     except (KeyError, IndexError, TypeError, json.JSONDecodeError) as exc:
                         raise AIError("unexpected response shape") from exc
                 error = f"HTTP {status} {redact(raw.decode(errors='replace'))[:200]}"
-                if status in (400, 401, 402, 403, 404):
+                if status in (401, 403):
                     raise AIError(error, fatal=True)
+                if status in (400, 402, 404):
+                    raise AIError(error, switch=True)
                 try:
                     retry_after = float(response_headers.get("Retry-After", 0))
                 except ValueError:
                     retry_after = 0.0
             if attempt < self.config.max_retries:
                 self.sleep(min(max(retry_after, 5 * 2**attempt), 60))
-        raise AIError(error)
+        raise AIError(error, switch=True)
+
+    def _ask(self, finding: Finding) -> tuple[_Answer, str]:
+        """Try the preferred model, moving permanently to a backup when it cannot serve requests."""
+        while True:
+            model = self._models[0]
+            try:
+                return parse_answer(self._post(finding, model), finding), model
+            except AIError as exc:
+                if not exc.switch:
+                    raise
+                if len(self._models) == 1:
+                    raise AIError(str(exc), fatal=True) from exc
+                log("ai.model_switch", failed=model, using=self._models[1], reason=str(exc))
+                self._models.pop(0)
 
     def diagnose(self, finding: Finding) -> Diagnosis:
         reason = self._unavailable()
@@ -169,7 +187,7 @@ class Diagnoser:
         if reason:
             return Diagnosis(status="unavailable", reason=reason, generated_at=now())
         try:
-            answer = parse_answer(self._post(finding), finding)
+            answer, model = self._ask(finding)
         except AIError as exc:
             self._failures += 1
             if exc.fatal or self._failures >= 3:
@@ -179,12 +197,13 @@ class Diagnoser:
             return Diagnosis(status="unavailable", reason=str(exc), generated_at=now())
         self._failures = 0
         self.summary.diagnosed += 1
+        self.summary.model = model
         clean = {
             key: [redact(v)[:600] for v in value] if isinstance(value, list)
             else redact(value)[:1500] if isinstance(value, str) else value
             for key, value in answer.model_dump().items()
         }
-        return Diagnosis(status="ok", model=self.config.model, generated_at=now(), **clean)
+        return Diagnosis(status="ok", model=model, generated_at=now(), **clean)
 
     def diagnose_all(self, findings: list[Finding], cache: dict[str, tuple[str, Diagnosis]]) -> AISummary:
         """Diagnose worst-first. `cache` maps finding id -> (evidence hash, earlier diagnosis)."""

@@ -16,7 +16,7 @@ from playwright.sync_api import Browser, sync_playwright
 from .ai import Diagnoser
 from .checks.accessibility import load_axe
 from .checks.browser import crawl
-from .checks.lighthouse import performance_findings, run_lighthouse
+from .checks.lighthouse import median_result, performance_findings, run_lighthouse
 from .checks.tls import inspect_tls, tls_findings
 from .checks.visual import visual_check
 from .config import Config, Target
@@ -69,11 +69,13 @@ def scan_target(
     if display:
         result.tls.host = ""
     result.findings += tls_findings(target.id, shown(base), result.tls, config.thresholds.tls_expiry_days)
-    if not result.tls.applicable or result.tls.valid is not None:
+    if crawled.security_checked and (not result.tls.applicable or result.tls.valid is not None):
         completed.add("security:/")
 
     for path, url in list(crawled.urls.items())[: target.lighthouse_pages]:
-        measured = run_lighthouse(root, chrome, url, path)
+        measured = median_result(
+            [run_lighthouse(root, chrome, url, path) for _ in range(target.lighthouse_runs)]
+        )
         result.lighthouse.append(measured)
         if measured.error:
             result.errors.append(f"lighthouse failed on {path}: {measured.error}")
@@ -87,7 +89,7 @@ def scan_target(
     for path, url in crawled.urls.items():
         result.visual += visual_check(
             browser, data_dir, target.id, path, url, target.mask_selectors,
-            config.thresholds.visual_change_ratio,
+            config.thresholds.visual_change_ratio, target.kind == "live",
         )
     result.errors = [redact(shown(e)) for e in result.errors]
     return result, completed
@@ -126,7 +128,7 @@ def run_pipeline(
                             skip = f"no URL: set {target.url_env}"
                         elif (target.wait_until_deployed and not history.has_scanned(target.id)
                               and not_deployed_yet(base)):
-                            skip = "site is not deployed yet; it will be scanned after first publication"
+                            skip = "the site was not online when this run started; the next run will scan it"
                         if skip:
                             run.targets.append(TargetRun(
                                 id=target.id, name=target.name, kind=target.kind, base_url=base,

@@ -81,3 +81,11 @@ def test_cache_avoids_repeat_calls(finding: Finding) -> None:
     second, sent = make([])
     summary = second.diagnose_all([finding], {finding.id: (evidence_hash(finding), finding.diagnosis)})
     assert summary.cached == 1 and summary.status == "ok" and not sent
+
+
+def test_overloaded_model_falls_back_and_stays_there(finding: Finding) -> None:
+    busy = (429, b"overloaded")
+    diagnoser, sent = make([busy, busy, busy, (200, reply(GOOD)), (200, reply(GOOD))])
+    assert diagnoser.diagnose(finding).model == "glm-4.5-flash"
+    assert diagnoser.diagnose(finding).status == "ok"
+    assert [s["body"]["model"] for s in sent][-2:] == ["glm-4.5-flash", "glm-4.5-flash"]

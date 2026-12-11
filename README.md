@@ -4,7 +4,7 @@
 
 AURA tests websites in a real browser, remembers what it found, asks a Z.ai GLM model to interpret the evidence, and publishes the results to GitHub Pages. It runs entirely on GitHub Actions.
 
-**Dashboard:** <https://dikshant-exe.github.io/aura-site-sentinel/> (available once Pages is enabled and a run has succeeded)
+**Dashboard:** <https://dikshant-exe.github.io/aura-site-sentinel/> 
 
 ![AURA overview, showing the demonstration target](docs/screenshots/overview.png)
 
@@ -13,6 +13,7 @@ AURA tests websites in a real browser, remembers what it found, asks a Z.ai GLM 
 | Area | What is measured |
 |---|---|
 | Website health | HTTP status and load failures (confirmed by retry), internal broken links, JavaScript errors, failed resources, broken images, blank pages, mobile overflow, viewport tag, TLS validity and expiry |
+| Security (passive) | CSP, HSTS, nosniff, framing, referrer policy, cookie attributes, mixed content |
 | Accessibility | All default axe-core rules, plus keyboard reachability, focus visibility and focus traps |
 | Performance | Lighthouse performance, accessibility, best practices and SEO; LCP, CLS, TBT, FCP; score regressions against the recent median |
 | Visual regression | Desktop and mobile screenshots compared with the previous run; unstable (dynamic) pages are labelled separately |
@@ -83,6 +84,7 @@ GitHub may delay scheduled runs, and disables schedules in public repositories a
 |---|---|---|
 | Endpoint | `https://api.z.ai/api/paas/v4` | `ZAI_BASE_URL` |
 | Model | `glm-4.7-flash` (listed as free) | `ZAI_MODEL` |
+| Backup model | `glm-4.5-flash`, used when the first is overloaded or rejected | `ai.fallback_models` in config |
 
 - Use a **general API** key. The [GLM Coding Plan is limited to officially supported tools](https://docs.z.ai/devpack/usage-policy), so AURA refuses coding endpoints.
 - See Z.ai's [API reference](https://docs.z.ai/api-reference/llm/chat-completion) and [pricing](https://docs.z.ai/guides/overview/pricing) (checked December 2026).
@@ -90,7 +92,7 @@ GitHub may delay scheduled runs, and disables schedules in public repositories a
 - Replies must be valid JSON and cite existing evidence IDs, or they are discarded.
 - Without a key or when the service fails, tests still run and diagnoses are marked unavailable.
 
-**Status:** the client is covered by tests with a simulated transport. It has not yet been verified against the live Z.ai service.
+**Status:** the client is covered by tests with a simulated transport. A live run reached Z.ai but the model was overloaded, so a successful live diagnosis is not yet confirmed.
 
 ## Local development
 
@@ -126,16 +128,17 @@ See [SECURITY.md](SECURITY.md). In short: secrets are only exposed to the scan s
 ## Limitations
 
 - Automated checks cannot prove a site is accessible, secure or free of bugs.
-- Lighthouse results from shared CI runners vary; each page is measured once per run.
+- Lighthouse results from shared CI runners vary. Live sites use the median of 3 runs.
+- Security checks are passive header and markup checks on the start page, not a penetration test.
 - Pages behind a login are not tested. Only links in the rendered DOM are followed.
 - A finding can only be resolved when its check runs again on that page; a removed page keeps its findings.
-- Private-address checks happen on the configured URL, not on every redirect. Only configure sites you trust.
+- Private addresses are blocked for configured URLs, page requests and link redirects, but not for browser-level redirects or Lighthouse. Only configure sites you trust.
 - Screenshots accumulate in the `aura-data` branch history.
 
 ## Roadmap
 
 - Authenticated page testing
-- Median of several Lighthouse runs
+- Security header checks on every page
 - Closing findings for deleted pages
 - Notifications to chat or email
 

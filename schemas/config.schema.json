@@ -13,6 +13,14 @@
           "title": "Enabled",
           "type": "boolean"
         },
+        "fallback_models": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 3,
+          "title": "Fallback Models",
+          "type": "array"
+        },
         "max_calls_per_run": {
           "default": 12,
           "maximum": 100,
@@ -39,7 +47,7 @@
           "type": "string"
         },
         "timeout_seconds": {
-          "default": 90.0,
+          "default": 120.0,
           "exclusiveMinimum": 0,
           "title": "Timeout Seconds",
           "type": "number"
@@ -92,6 +100,13 @@
           "maximum": 5,
           "minimum": 0,
           "title": "Lighthouse Pages",
+          "type": "integer"
+        },
+        "lighthouse_runs": {
+          "default": 3,
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Lighthouse Runs",
           "type": "integer"
         },
         "mask_selectors": {

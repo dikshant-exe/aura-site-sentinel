@@ -5,6 +5,8 @@ data="${1:-data}"
 test -d dist || { echo "run 'npm run build' first" >&2; exit 1; }
 rm -rf dist/data dist/demo-site
 cp -r fixtures/site dist/demo-site
+# GitHub Pages serves 404.html at any depth, so its links need the absolute base path.
+sed -i "s|__BASE__|${BASE_PATH:-/}|g" dist/404.html
 if [ -f "$data/latest.json" ]; then
   mkdir -p dist/data
   cp -r "$data/latest.json" "$data/index.json" "$data/events.json" "$data/runs" dist/data/

@@ -41,14 +41,16 @@ export function App() {
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
 
-  const current = SECTIONS.find(([id]) => id === section) ?? SECTIONS[0];
+  const found = SECTIONS.find(([key]) => key === section);
+  const current = found ?? SECTIONS[0];
   const [id, title, Page] = current;
   const data = state.kind === 'ready' ? state.data : null;
   const targets = data?.run.targets ?? [];
   const target = targets.find((t) => t.id === (targetId || defaultTarget(targets)));
 
   let body;
-  if (id === 'architecture') body = <Architecture />;
+  if (!found) body = <Card><Empty title="Page not found">There is no section called “{section}”. <a href="#/overview">Go to the overview</a>.</Empty></Card>;
+  else if (id === 'architecture') body = <Architecture />;
   else if (state.kind === 'loading') body = <div className="skeleton" role="status"><span>Loading results…</span></div>;
   else if (state.kind === 'empty') body = <Card><Empty title="No test results published yet">Results appear after the first monitoring run completes.</Empty></Card>;
   else if (state.kind === 'error') body = (
@@ -72,7 +74,7 @@ export function App() {
       <main id="main" tabIndex={-1}>
         <header className="top">
           <div>
-            <h1>{title}</h1>
+            <h1>{found ? title : 'Not found'}</h1>
             <p className="muted" data-aura-dynamic>{data ? `Last run ${formatTime(data.run.finished_at)}` : 'Autonomous website testing on GitHub Actions'}</p>
           </div>
           {targets.length > 0 && id !== 'architecture' && (

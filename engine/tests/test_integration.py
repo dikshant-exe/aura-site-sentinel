@@ -32,7 +32,11 @@ def test_pipeline_detects_remembers_and_resolves(tmp_path: Path, monkeypatch: py
 
     first = run_pipeline(tmp_path, data, config).targets[0]
     assert {f.rule for f in first.findings} >= EXPECTED
-    assert not [f for f in first.findings if f.page == "/" and f.rule != "broken-link"]
+    assert not [
+        f for f in first.findings
+        if f.page == "/" and f.category != "security" and f.rule != "broken-link"
+    ]
+    assert "missing-csp" in {f.rule for f in first.findings}
     assert all(f.status == "new" and f.evidence for f in first.findings)
     assert [p.path for p in first.pages].count("/") == 1 and len(first.pages) == 4
     assert {v.status for v in first.visual} == {"baseline"}

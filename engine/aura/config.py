@@ -29,6 +29,7 @@ class Target(Strict):
     exclude_paths: list[str] = Field(default_factory=list)
     mask_selectors: list[str] = Field(default_factory=list)
     lighthouse_pages: int = Field(default=1, ge=0, le=5)
+    lighthouse_runs: int = Field(default=3, ge=1, le=5)
     create_issues: bool = True
 
     @model_validator(mode="after")
@@ -65,9 +66,10 @@ class AIConfig(Strict):
     enabled: bool = True
     base_url: str = "https://api.z.ai/api/paas/v4"
     model: str = "glm-4.7-flash"
+    fallback_models: list[str] = Field(default_factory=lambda: ["glm-4.5-flash"], max_length=3)
     max_calls_per_run: int = Field(default=12, ge=0, le=100)
     min_interval_seconds: float = Field(default=3.0, ge=0)
-    timeout_seconds: float = Field(default=90.0, gt=0)
+    timeout_seconds: float = Field(default=120.0, gt=0)
     max_retries: int = Field(default=2, ge=0, le=5)
 
 

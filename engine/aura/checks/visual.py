@@ -16,7 +16,7 @@ from playwright.sync_api import Error as PlaywrightError
 
 from ..models import VisualResult
 from ..util import digest
-from .browser import load
+from .browser import guard, load
 
 VIEWPORTS: dict[Literal["desktop", "mobile"], tuple[int, int]] = {
     "desktop": (1280, 800),
@@ -43,10 +43,14 @@ def compare(before: Image.Image, after: Image.Image, tolerance: int = 24) -> tup
     return ratio, faded
 
 
-def screenshot(browser: Browser, url: str, size: tuple[int, int], masks: list[str]) -> Image.Image:
+def screenshot(
+    browser: Browser, url: str, size: tuple[int, int], masks: list[str], public_only: bool = False
+) -> Image.Image:
     context = browser.new_context(
         viewport={"width": size[0], "height": size[1]}, reduced_motion="reduce", device_scale_factor=1
     )
+    if public_only:
+        guard(context)
     try:
         page = context.new_page()
         response, error = load(page, url)
@@ -67,7 +71,8 @@ def screenshot(browser: Browser, url: str, size: tuple[int, int], masks: list[st
 
 
 def visual_check(
-    browser: Browser, data_dir: Path, target: str, page: str, url: str, masks: list[str], threshold: float
+    browser: Browser, data_dir: Path, target: str, page: str, url: str, masks: list[str], threshold: float,
+    public_only: bool = False,
 ) -> list[VisualResult]:
     results = []
     folder = data_dir / "visual" / target
@@ -77,7 +82,7 @@ def visual_check(
         current, previous, diff = (folder / f"{stem}{s}.webp" for s in ("", "-previous", "-diff"))
         rel = f"visual/{target}/"
         try:
-            image = screenshot(browser, url, size, masks)
+            image = screenshot(browser, url, size, masks, public_only)
             result = VisualResult(page=page, viewport=viewport, status="baseline", current=rel + current.name)
             if current.is_file():
                 with Image.open(current) as stored:
@@ -86,7 +91,7 @@ def visual_check(
                 result.diff_ratio = round(ratio, 5)
                 result.status = "unchanged"
                 if ratio > threshold:
-                    again = screenshot(browser, url, size, masks)
+                    again = screenshot(browser, url, size, masks, public_only)
                     if compare(image, again)[0] > threshold:
                         result.status = "unstable"
                         result.note = "Two shots taken seconds apart differ: dynamic content."

@@ -82,6 +82,7 @@ class LighthouseResult(Strict):
     metrics: dict[str, float | None] = Field(default_factory=dict)
     version: str = ""
     error: str = ""
+    runs: int = 1
 
 
 class VisualResult(Strict):

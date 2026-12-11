@@ -49,5 +49,16 @@ export const formatTime = (iso: string): string => {
 export const safeExternal = (url: string): string | undefined =>
   /^https:\/\/(github\.com|dequeuniversity\.com)\//.test(url) ? url : undefined;
 
+export const matches = (f: Finding, query: string): boolean =>
+  `${f.title} ${f.page} ${f.rule} ${f.category}`.toLowerCase().includes(query.trim().toLowerCase());
+
+/** Quotes every cell and defuses spreadsheet formulas, because page text is untrusted. */
+export function toCsv(findings: Finding[]): string {
+  const cell = (v: string) => `"${(/^[=+\-@\t\r]/.test(v) ? `'${v}` : v).replaceAll('"', '""')}"`;
+  const rows = findings.map((f) => [f.severity, f.status, f.category, f.rule, f.page, f.title, f.remediation]);
+  return [['severity', 'status', 'category', 'rule', 'page', 'title', 'remediation'], ...rows]
+    .map((r) => r.map(cell).join(',')).join('\r\n');
+}
+
 export const imagePath = (path: string): string | undefined =>
   /^visual\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/.test(path) ? `./data/${path}` : undefined;

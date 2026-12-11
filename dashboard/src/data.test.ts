@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bySeverity, checkVersion, defaultTarget, formatTime, imagePath, safeExternal } from './data';
+import { bySeverity, checkVersion, defaultTarget, formatTime, imagePath, matches, safeExternal, toCsv } from './data';
 import type { Finding, TargetRun } from './types';
 
 describe('dashboard data helpers', () => {
@@ -23,6 +23,12 @@ describe('dashboard data helpers', () => {
     expect(safeExternal('https://github.com/a/b')).toBeDefined();
     expect(imagePath('../secret')).toBeUndefined();
     expect(imagePath('visual/demo-lab/ab12-desktop.webp')).toBe('./data/visual/demo-lab/ab12-desktop.webp');
+  });
+  it('searches findings and exports safe CSV', () => {
+    const f = { title: '=HYPERLINK("x")', page: '/a', rule: 'label', category: 'accessibility' } as Finding;
+    expect(matches(f, 'LABEL')).toBe(true);
+    expect(matches(f, 'zzz')).toBe(false);
+    expect(toCsv([{ ...f, severity: 'minor', status: 'new', remediation: 'r' }])).toContain(`"'=HYPERLINK(""x"")"`);
   });
   it('shows Nepal time', () => {
     expect(formatTime('2026-01-01T00:00:00Z')).toContain('05:45 NPT');

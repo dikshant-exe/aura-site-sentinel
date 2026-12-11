@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { bySeverity, formatTime, safeExternal, SEVERITIES } from './data';
+import { bySeverity, formatTime, matches, safeExternal, SEVERITIES, toCsv } from './data';
 import type { Finding } from './types';
 
 export const Card = ({ title, aside, children }: { title?: string; aside?: ReactNode; children: ReactNode }) => (
@@ -70,10 +70,24 @@ export function FindingItem({ finding, open = false }: { finding: Finding; open?
 
 export function FindingList({ findings, empty }: { findings: Finding[]; empty: string }) {
   const [severity, setSeverity] = useState('all');
+  const [query, setQuery] = useState('');
   if (!findings.length) return <Empty title="Nothing detected">{empty}</Empty>;
-  const shown = bySeverity(findings).filter((f) => severity === 'all' || f.severity === severity);
+  const shown = bySeverity(findings)
+    .filter((f) => (severity === 'all' || f.severity === severity) && matches(f, query));
+  const download = () => {
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([toCsv(shown)], { type: 'text/csv' }));
+    link.download = 'aura-findings.csv';
+    link.click();
+    URL.revokeObjectURL(link.href);
+  };
   return (
     <>
+      <div className="tools">
+        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search findings" aria-label="Search findings" />
+        <button type="button" onClick={download} disabled={!shown.length}>Download CSV</button>
+      </div>
       <div className="chips" role="group" aria-label="Filter by severity">
         {['all', ...SEVERITIES].map((s) => (
           <button key={s} type="button" aria-pressed={severity === s} onClick={() => setSeverity(s)}>
@@ -82,7 +96,7 @@ export function FindingList({ findings, empty }: { findings: Finding[]; empty: s
         ))}
       </div>
       {shown.length ? shown.map((f) => <FindingItem key={f.id} finding={f} />)
-        : <Empty title={`No ${severity} findings`} />}
+        : <Empty title="No findings match this filter" />}
     </>
   );
 }

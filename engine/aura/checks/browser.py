@@ -8,17 +8,27 @@ from collections import deque
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 
-from playwright.sync_api import APIRequestContext, Browser, ConsoleMessage, Page, Request, Response
+from playwright.sync_api import (
+    APIRequestContext,
+    Browser,
+    BrowserContext,
+    ConsoleMessage,
+    Page,
+    Request,
+    Response,
+    Route,
+)
 from playwright.sync_api import Error as PlaywrightError
 
 from ..config import Target
 from ..log import log
 from ..models import Finding, PageResult
-from ..security import strip_query
+from ..security import UnsafeURLError, strip_query, validate_url
 from ..util import make_finding, stable
 from .accessibility import axe_findings, keyboard_findings, run_axe
+from .headers import header_findings
 
 NAV_TIMEOUT = 30_000
 Shown = Callable[[str], str]
@@ -31,6 +41,7 @@ class CrawlResult:
     completed: set[str] = field(default_factory=set)  # "category:page" scopes that really ran
     urls: dict[str, str] = field(default_factory=dict)  # page path -> real URL of loaded pages
     errors: list[str] = field(default_factory=list)
+    security_checked: bool = False
 
 
 def base_dir(base: str) -> str:
@@ -90,13 +101,51 @@ def load(page: Page, url: str) -> tuple[Response | None, str]:
     return response, ""
 
 
-def link_status(request: APIRequestContext, url: str) -> tuple[int | None, str]:
+def guard(context: BrowserContext) -> None:
+    """Stop a scanned page from requesting private or loopback addresses."""
+    verdicts: dict[str, bool] = {}
+
+    def handle(route: Route) -> None:
+        url = route.request.url
+        host = urlsplit(url).netloc
+        if host not in verdicts:
+            try:
+                validate_url(url)
+                verdicts[host] = True
+            except UnsafeURLError:
+                verdicts[host] = False
+        if verdicts[host]:
+            route.continue_()
+        else:
+            route.abort("blockedbyclient")
+
+    context.route("http*://**/*", handle)
+
+
+def fetch(request: APIRequestContext, url: str, public_only: bool) -> int:
+    """GET following redirects one hop at a time, so each destination can be checked."""
+    status = 0
+    for _ in range(6):
+        if public_only:
+            validate_url(url)
+        response = request.get(url, timeout=15_000, max_redirects=0)
+        status = response.status
+        location = response.headers.get("location")
+        if not (300 <= status < 400 and location):
+            break
+        url = urljoin(url, location)
+    return status
+
+
+def link_status(request: APIRequestContext, url: str, public_only: bool) -> tuple[int | None, str]:
     error = ""
     for attempt in range(2):
         try:
-            response = request.get(url, timeout=15_000, max_redirects=5)
-            if response.status < 500 or attempt:
-                return response.status, ""
+            status = fetch(request, url, public_only)
+            if status < 500 or attempt:
+                return status, ""
+        except UnsafeURLError:
+            return 0, "redirects to a non-public address"
         except PlaywrightError as exc:
             error = str(exc).splitlines()[0]
         time.sleep(1)
@@ -111,6 +160,8 @@ def crawl(
     seen = {base}
     links_seen: dict[str, tuple[int | None, str]] = {}
     context = browser.new_context(viewport={"width": 1366, "height": 850})
+    if target.kind == "live":
+        guard(context)
     try:
         while queue and len(result.pages) < target.max_pages:
             url = queue.popleft()
@@ -147,6 +198,11 @@ def crawl(
             result.pages.append(record)
             result.urls[path] = url
             health_ok = False
+            if url == base:
+                try:
+                    check_headers(result, target, url, shown, page, response)
+                except PlaywrightError as exc:
+                    result.errors.append(f"security headers check failed: {str(exc).splitlines()[0]}")
             try:
                 record.title = page.title()[:200]
                 links = inspect_page(result, target, base, path, url, shown, page, signals)
@@ -183,6 +239,24 @@ def crawl(
     finally:
         context.close()
     return result
+
+
+def check_headers(
+    result: CrawlResult, target: Target, url: str, shown: Shown, page: Page, response: Response
+) -> None:
+    info = page.evaluate("""() => ({
+        csp: document.querySelector('meta[http-equiv="Content-Security-Policy" i]')?.content || '',
+        insecure: [...document.querySelectorAll(
+            'script[src],img[src],iframe[src],link[rel=stylesheet][href]')]
+          .map(e => e.getAttribute('src') || e.getAttribute('href'))
+          .filter(v => v.startsWith('http://')),
+    })""")
+    cookies = [h["value"] for h in response.headers_array() if h["name"].lower() == "set-cookie"]
+    result.findings += header_findings(
+        target.id, shown(url), response.all_headers(), cookies, info["csp"], info["insecure"],
+        https=url.startswith("https://"),
+    )
+    result.security_checked = True
 
 
 def inspect_page(
@@ -244,7 +318,7 @@ def check_links(
         if not in_scope(base, link) or checked >= 40:
             continue  # internal links only: third-party sites are never scanned
         if link not in cache:
-            cache[link] = link_status(request, link)
+            cache[link] = link_status(request, link, target.kind == "live")
             time.sleep(delay / 3)
         status, error = cache[link]
         checked += 1
@@ -264,6 +338,8 @@ def mobile_check(browser: Browser, target: Target, path: str, url: str, shown: S
     context = browser.new_context(
         viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, device_scale_factor=2
     )
+    if target.kind == "live":
+        guard(context)
     try:
         page = context.new_page()
         response, error = load(page, url)

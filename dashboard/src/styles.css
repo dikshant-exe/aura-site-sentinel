@@ -88,6 +88,10 @@ th,td{padding:9px 10px;border-bottom:1px solid var(--line)}
 .flow span{color:var(--muted);font-size:.85rem}
 .skeleton{height:240px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(100deg,var(--panel) 30%,var(--panel2) 50%,var(--panel) 70%);background-size:300% 100%;animation:shine 1.4s infinite;display:grid;place-items:center;color:var(--muted)}
 @keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tools input{flex:1;min-width:180px;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+button:disabled{opacity:.5;cursor:default}
+.crash{margin:15vh auto;text-align:center}
 @media (max-width:900px){
 .shell{display:block}
 aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 16px}

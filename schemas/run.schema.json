@@ -339,6 +339,11 @@
           "title": "Page",
           "type": "string"
         },
+        "runs": {
+          "default": 1,
+          "title": "Runs",
+          "type": "integer"
+        },
         "scores": {
           "additionalProperties": {
             "anyOf": [
