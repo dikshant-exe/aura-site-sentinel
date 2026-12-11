@@ -2,6 +2,69 @@
  "schema_version": 1,
  "events": [
   {
+   "at": "2026-12-11T12:56:20Z",
+   "run_id": "20261211T125528772Z",
+   "target": "aura-dashboard",
+   "type": "new",
+   "title": "No Referrer-Policy header",
+   "severity": "minor",
+   "finding_id": "192c87b731da2dbf"
+  },
+  {
+   "at": "2026-12-11T12:56:20Z",
+   "run_id": "20261211T125528772Z",
+   "target": "aura-dashboard",
+   "type": "new",
+   "title": "Page can be framed by other sites",
+   "severity": "minor",
+   "finding_id": "9767da41676cad77"
+  },
+  {
+   "at": "2026-12-11T12:56:20Z",
+   "run_id": "20261211T125528772Z",
+   "target": "aura-dashboard",
+   "type": "new",
+   "title": "MIME type sniffing is not disabled",
+   "severity": "minor",
+   "finding_id": "c10c0d7af5855d59"
+  },
+  {
+   "at": "2026-12-11T12:55:52Z",
+   "run_id": "20261211T125528772Z",
+   "target": "demo-lab",
+   "type": "new",
+   "title": "No Referrer-Policy header",
+   "severity": "minor",
+   "finding_id": "00edbb3172d516ae"
+  },
+  {
+   "at": "2026-12-11T12:55:52Z",
+   "run_id": "20261211T125528772Z",
+   "target": "demo-lab",
+   "type": "new",
+   "title": "Page can be framed by other sites",
+   "severity": "minor",
+   "finding_id": "00679e99b36df3d1"
+  },
+  {
+   "at": "2026-12-11T12:55:52Z",
+   "run_id": "20261211T125528772Z",
+   "target": "demo-lab",
+   "type": "new",
+   "title": "MIME type sniffing is not disabled",
+   "severity": "minor",
+   "finding_id": "91880c007790630c"
+  },
+  {
+   "at": "2026-12-11T12:55:52Z",
+   "run_id": "20261211T125528772Z",
+   "target": "demo-lab",
+   "type": "new",
+   "title": "No Content-Security-Policy",
+   "severity": "moderate",
+   "finding_id": "1941c0adb490ba65"
+  },
+  {
    "at": "2026-12-11T12:00:13Z",
    "run_id": "20261211T115950134Z",
    "target": "demo-lab",

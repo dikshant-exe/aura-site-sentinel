@@ -1,10 +1,10 @@
-# AURA report 20261211T121005910Z
+# AURA report 20261211T125528772Z
 
-Trigger: `workflow_dispatch` · Finished: 2026-12-11T12:11:22Z · AI diagnosis: **unavailable** (AI service unavailable: HTTP 429 {"error":{"code":"1305","message":"The service may be temporarily overloaded, please try again later"}})
+Trigger: `push` · Finished: 2026-12-11T12:56:54Z · AI diagnosis: **unavailable** (AI service unavailable: HTTP 429 {"error":{"code":"1305","message":"The service may be temporarily overloaded, please try again later"}})
 
 ## Demo lab (deliberately faulty fixtures) (demonstration)
 
-4 page(s) tested · 18 open finding(s) · 0 new · 0 resolved
+4 page(s) tested · 22 open finding(s) · 4 new · 0 resolved
 
 - Lighthouse `/`: performance 100, accessibility 100, best-practices 100, seo 100
 - Lighthouse `/accessibility.html`: performance 100, accessibility 61, best-practices 100, seo 82
@@ -26,10 +26,22 @@ Trigger: `workflow_dispatch` · Finished: 2026-12-11T12:11:22Z · AI diagnosis: 
 | serious | persistent | /errors.html | Broken images on /errors.html |
 | serious | persistent | /mobile.html | No mobile viewport meta tag on /mobile.html |
 | serious | persistent | /mobile.html | Page /mobile.html overflows on a phone screen |
+| moderate | new | / | No Content-Security-Policy |
 | moderate | persistent | /accessibility.html | Heading levels should only increase by one |
 | moderate | persistent | /accessibility.html | Focused elements show no visible indicator |
 | moderate | persistent | /errors.html | JavaScript console error on /errors.html |
+| minor | new | / | MIME type sniffing is not disabled |
+| minor | new | / | Page can be framed by other sites |
+| minor | new | / | No Referrer-Policy header |
 
 ## AURA public dashboard
 
-Skipped: site is not deployed yet; it will be scanned after first publication
+1 page(s) tested · 3 open finding(s) · 3 new · 0 resolved
+
+- Lighthouse `/`: performance 100, accessibility 100, best-practices 100, seo 100
+
+| Severity | Status | Page | Finding |
+|---|---|---|---|
+| minor | new | / | MIME type sniffing is not disabled |
+| minor | new | / | Page can be framed by other sites |
+| minor | new | / | No Referrer-Policy header |
