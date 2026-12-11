@@ -1,0 +1,1358 @@
+{
+ "schema_version": 1,
+ "run_id": "20261211T165401503Z",
+ "started_at": "2026-12-11T16:54:01Z",
+ "finished_at": "2026-12-11T16:57:54Z",
+ "trigger": "push",
+ "commit": "9f4ce745732d",
+ "run_url": "https://github.com/dikshant-exe/aura-site-sentinel/actions/runs/48829660087",
+ "targets": [
+  {
+   "id": "demo-lab",
+   "name": "Demo lab (deliberately faulty fixtures)",
+   "kind": "demo",
+   "base_url": "demo://fixtures/",
+   "state": "scanned",
+   "note": "",
+   "available": true,
+   "pages": [
+    {
+     "path": "/",
+     "url": "demo://fixtures/",
+     "http_status": 200,
+     "load_ms": 521,
+     "title": "AURA demo lab",
+     "ok": true,
+     "error": "",
+     "links_checked": 4
+    },
+    {
+     "path": "/accessibility.html",
+     "url": "demo://fixtures/accessibility.html",
+     "http_status": 200,
+     "load_ms": 525,
+     "title": "Demo: accessibility faults",
+     "ok": true,
+     "error": "",
+     "links_checked": 1
+    },
+    {
+     "path": "/errors.html",
+     "url": "demo://fixtures/errors.html",
+     "http_status": 200,
+     "load_ms": 513,
+     "title": "Demo: runtime faults",
+     "ok": true,
+     "error": "",
+     "links_checked": 1
+    },
+    {
+     "path": "/mobile.html",
+     "url": "demo://fixtures/mobile.html",
+     "http_status": 200,
+     "load_ms": 513,
+     "title": "Demo: mobile layout fault",
+     "ok": true,
+     "error": "",
+     "links_checked": 1
+    }
+   ],
+   "lighthouse": [
+    {
+     "page": "/",
+     "form_factor": "mobile",
+     "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+     },
+     "metrics": {
+      "lcp_ms": 751.052,
+      "cls": 0.0,
+      "tbt_ms": 0.0,
+      "fcp_ms": 751.052,
+      "si_ms": 751.052
+     },
+     "version": "13.8.0",
+     "error": "",
+     "runs": 1
+    },
+    {
+     "page": "/accessibility.html",
+     "form_factor": "mobile",
+     "scores": {
+      "performance": 100,
+      "accessibility": 61,
+      "best-practices": 100,
+      "seo": 82
+     },
+     "metrics": {
+      "lcp_ms": 750.812,
+      "cls": 0.0,
+      "tbt_ms": 0.0,
+      "fcp_ms": 750.812,
+      "si_ms": 750.812
+     },
+     "version": "13.8.0",
+     "error": "",
+     "runs": 1
+    }
+   ],
+   "visual": [
+    {
+     "page": "/",
+     "viewport": "desktop",
+     "status": "unchanged",
+     "diff_ratio": 0.0,
+     "current": "visual/demo-lab/8a5edab282632443-desktop.webp",
+     "previous": "",
+     "diff": "",
+     "note": ""
+    },
+    {
+     "page": "/",
+     "viewport": "mobile",
+     "status": "unchanged",
+     "diff_ratio": 0.0,
+     "current": "visual/demo-lab/8a5edab282632443-mobile.webp",
+     "previous": "",
+     "diff": "",
+     "note": ""
+    },
+    {
+     "page": "/accessibility.html",
+     "viewport": "desktop",
+     "status": "unchanged",
+     "diff_ratio": 0.0,
+     "current": "visual/demo-lab/296214107bafac6a-desktop.webp",
+     "previous": "",
+     "diff": "",
+     "note": ""
+    },
+    {
+     "page": "/accessibility.html",
+     "viewport": "mobile",
+     "status": "unchanged",
+     "diff_ratio": 0.0,
+     "current": "visual/demo-lab/296214107bafac6a-mobile.webp",
+     "previous": "",
+     "diff": "",
+     "note": ""
+    },
+    {
+     "page": "/errors.html",
+     "viewport": "desktop",
+     "status": "unchanged",
+     "diff_ratio": 0.0,
+     "current": "visual/demo-lab/eb2d86499bd11c51-desktop.webp",
+     "previous": "",
+     "diff": "",
+     "note": ""
+    },
+    {
+     "page": "/errors.html",
+     "viewport": "mobile",
+     "status": "unchanged",
+     "diff_ratio": 0.0,
+     "current": "visual/demo-lab/eb2d86499bd11c51-mobile.webp",
+     "previous": "",
+     "diff": "",
+     "note": ""
+    },
+    {
+     "page": "/mobile.html",
+     "viewport": "desktop",
+     "status": "unchanged",
+     "diff_ratio": 0.0,
+     "current": "visual/demo-lab/671ee448295c1712-desktop.webp",
+     "previous": "",
+     "diff": "",
+     "note": ""
+    },
+    {
+     "page": "/mobile.html",
+     "viewport": "mobile",
+     "status": "unchanged",
+     "diff_ratio": 0.0,
+     "current": "visual/demo-lab/671ee448295c1712-mobile.webp",
+     "previous": "",
+     "diff": "",
+     "note": ""
+    }
+   ],
+   "tls": {
+    "applicable": false,
+    "host": "",
+    "valid": null,
+    "issuer": "",
+    "expires_at": "",
+    "days_remaining": null,
+    "error": ""
+   },
+   "findings": [
+    {
+     "id": "1941c0adb490ba65",
+     "category": "security",
+     "rule": "missing-csp",
+     "title": "No Content-Security-Policy",
+     "severity": "moderate",
+     "page": "/",
+     "url": "demo://fixtures/",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "header",
+       "detail": "No CSP response header or meta tag"
+      }
+     ],
+     "remediation": "Add a Content-Security-Policy that only allows the sources the site needs.",
+     "help_url": "",
+     "verified": true,
+     "status": "persistent",
+     "first_seen": "2026-12-11T12:55:52Z",
+     "last_seen": "2026-12-11T16:54:24Z",
+     "resolved_at": "",
+     "occurrences": 2,
+     "issue_number": null,
+     "diagnosis": {
+      "status": "unavailable",
+      "reason": "per-run AI call limit reached; will retry on a later run",
+      "model": "",
+      "generated_at": "2026-12-11T16:57:54Z",
+      "summary": "",
+      "likely_cause": "",
+      "affected_functionality": "",
+      "severity": null,
+      "confidence": null,
+      "repairs": [],
+      "verification": [],
+      "evidence_ids": []
+     }
+    },
+    {
+     "id": "91880c007790630c",
+     "category": "security",
+     "rule": "missing-nosniff",
+     "title": "MIME type sniffing is not disabled",
+     "severity": "minor",
+     "page": "/",
+     "url": "demo://fixtures/",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "header",
+       "detail": "X-Content-Type-Options: nosniff is absent"
+      }
+     ],
+     "remediation": "Send X-Content-Type-Options: nosniff.",
+     "help_url": "",
+     "verified": true,
+     "status": "persistent",
+     "first_seen": "2026-12-11T12:55:52Z",
+     "last_seen": "2026-12-11T16:54:24Z",
+     "resolved_at": "",
+     "occurrences": 2,
+     "issue_number": null,
+     "diagnosis": null
+    },
+    {
+     "id": "00679e99b36df3d1",
+     "category": "security",
+     "rule": "missing-frame-protection",
+     "title": "Page can be framed by other sites",
+     "severity": "minor",
+     "page": "/",
+     "url": "demo://fixtures/",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "header",
+       "detail": "Neither CSP frame-ancestors nor X-Frame-Options is set"
+      }
+     ],
+     "remediation": "Send frame-ancestors 'self' in a CSP header. A meta tag cannot set it, and some static hosts, including GitHub Pages, do not allow custom headers.",
+     "help_url": "",
+     "verified": true,
+     "status": "persistent",
+     "first_seen": "2026-12-11T12:55:52Z",
+     "last_seen": "2026-12-11T16:54:24Z",
+     "resolved_at": "",
+     "occurrences": 2,
+     "issue_number": null,
+     "diagnosis": null
+    },
+    {
+     "id": "00edbb3172d516ae",
+     "category": "security",
+     "rule": "missing-referrer-policy",
+     "title": "No Referrer-Policy header",
+     "severity": "minor",
+     "page": "/",
+     "url": "demo://fixtures/",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "header",
+       "detail": "Referrer-Policy header is absent"
+      }
+     ],
+     "remediation": "Send Referrer-Policy: strict-origin-when-cross-origin.",
+     "help_url": "",
+     "verified": true,
+     "status": "persistent",
+     "first_seen": "2026-12-11T12:55:52Z",
+     "last_seen": "2026-12-11T16:54:24Z",
+     "resolved_at": "",
+     "occurrences": 2,
+     "issue_number": null,
+     "diagnosis": null
+    },
+    {
+     "id": "2cd08602d8018ebd",
+     "category": "health",
+     "rule": "broken-link",
+     "title": "Broken internal link to /missing-page.html",
+     "severity": "serious",
+     "page": "/",
+     "url": "demo://fixtures/",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "link",
+       "detail": "demo://fixtures/missing-page.html -> HTTP 404"
+      },
+      {
+       "id": "E2",
+       "kind": "source",
+       "detail": "Linked from /"
+      }
+     ],
+     "remediation": "Update the href, restore the page, or add a redirect.",
+     "help_url": "",
+     "verified": true,
+     "status": "persistent",
+     "first_seen": "2026-12-11T12:00:13Z",
+     "last_seen": "2026-12-11T16:54:24Z",
+     "resolved_at": "",
+     "occurrences": 4,
+     "issue_number": null,
+     "diagnosis": {
+      "status": "ok",
+      "reason": "",
+      "model": "glm-4.5-flash",
+      "generated_at": "2026-12-11T16:56:42Z",
+      "summary": "A broken internal link to /missing-page.html was found on the homepage",
+      "likely_cause": "The target page /missing-page.html has been deleted or moved without updating the link on the homepage",
+      "affected_functionality": "Navigation from the homepage to the missing page",
+      "severity": "serious",
+      "confidence": 1.0,
+      "repairs": [
+       "Remove the broken link from the homepage if the target page is no longer needed",
+       "If the target page should exist, create /missing-page.html or update the link to point to the correct page"
+      ],
+      "verification": [
+       "Check if the link appears on the homepage (/) as reported",
+       "Verify that /missing-page.html returns a 404 error",
+       "After repair, confirm the link is either removed or points to a valid page"
+      ],
+      "evidence_ids": [
+       "E1",
+       "E2"
+      ]
+     }
+    },
+    {
+     "id": "09321125165ab146",
+     "category": "accessibility",
+     "rule": "aria-roles",
+     "title": "ARIA roles used must conform to valid values",
+     "severity": "critical",
+     "page": "/accessibility.html",
+     "url": "demo://fixtures/accessibility.html",
+     "selector": "div[role=\"slidr\"]",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "axe",
+       "detail": "div[role=\"slidr\"] | <div role=\"slidr\" aria-labelled=\"x\">Invalid ARIA role and attribute</div> | Fix all of the following: Role must be one of the valid ARIA roles: slidr"
+      },
+      {
+       "id": "E2",
+       "kind": "count",
+       "detail": "1 affected element(s) for rule aria-roles"
+      }
+     ],
+     "remediation": "Ensure all elements with a role attribute use a valid value",
+     "help_url": "https://dequeuniversity.com/rules/axe/4.14/aria-roles?application=axeAPI",
+     "verified": true,
+     "status": "persistent",
+     "first_seen": "2026-12-11T12:00:13Z",
+     "last_seen": "2026-12-11T16:54:24Z",
+     "resolved_at": "",
+     "occurrences": 4,
+     "issue_number": null,
+     "diagnosis": {
+      "status": "ok",
+      "reason": "",
+      "model": "glm-4.7-flash",
+      "generated_at": "2026-12-11T16:54:54Z",
+      "summary": "A custom ARIA role 'slidr' is used on a div element, which is not a valid ARIA role.",
+      "likely_cause": "The developer used a custom role name that conflicts with a known HTML element name ('slidr') or is not a standard ARIA role. ARIA roles must be drawn from a specific list of valid roles.",
+      "affected_functionality": "Accessibility (ARIA) compliance and screen reader compatibility for the slider component.",
+      "severity": "critical",
+      "confidence": 0.95,
+      "repairs": [
+       "Remove the 'role=\"slidr\"' attribute from the div element.",
+       "Use a standard ARIA role such as 'slider' or 'region' if appropriate for the component's purpose.",
+       "Ensure the element uses the correct native HTML element (e.g., <input type=\"range\"> or <div role=\"slider\">) to avoid custom role definitions."
+      ],
+      "verification": [
+       "Run the axe-core accessibility test again to confirm the error is resolved.",
+       "Verify the component is still accessible to screen readers using the corrected role.",
+       "Check that the component's functionality remains intact."
+      ],
+      "evidence_ids": [
+       "E1",
+       "E2"
+      ]
+     }
+    },
+    {
+     "id": "f8d5c0d4807d45a0",
+     "category": "accessibility",
+     "rule": "aria-valid-attr",
+     "title": "ARIA attributes must conform to valid names",
+     "severity": "critical",
+     "page": "/accessibility.html",
+     "url": "demo://fixtures/accessibility.html",
+     "selector": "div[role=\"slidr\"]",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "axe",
+       "detail": "div[role=\"slidr\"] | <div role=\"slidr\" aria-labelled=\"x\">Invalid ARIA role and attribute</div> | Fix any of the following: Invalid ARIA attribute name: aria-labelled"
+      },
+      {
+       "id": "E2",
+       "kind": "count",
+       "detail": "1 affected element(s) for rule aria-valid-attr"
+      }
+     ],
+     "remediation": "Ensure attributes that begin with aria- are valid ARIA attributes",
+     "help_url": "https://dequeuniversity.com/rules/axe/4.14/aria-valid-attr?application=axeAPI",
+     "verified": true,
+     "status": "persistent",
+     "first_seen": "2026-12-11T12:00:13Z",
+     "last_seen": "2026-12-11T16:54:24Z",
+     "resolved_at": "",
+     "occurrences": 4,
+     "issue_number": null,
+     "diagnosis": {
+      "status": "ok",
+      "reason": "",
+      "model": "glm-4.7-flash",
+      "generated_at": "2026-12-11T16:55:05Z",
+      "summary": "The page contains an invalid ARIA attribute name 'aria-labelled' on a div element with role 'slidr'.",
+      "likely_cause": "The attribute name 'aria-labelled' is a typo for the standard ARIA attribute 'aria-labelledby'. The element uses a custom role 'slidr' which is not a standard WAI-ARIA role, but the primary accessibility violation is the invalid attribute name.",
+      "affected_functionality": "Screen reader accessibility for the slider element.",
+      "severity": "critical",
+      "confidence": 0.95,
+      "repairs": [
+       "Replace the invalid attribute 'aria-labelled' with the correct standard attribute 'aria-labelledby' or 'aria-label'.",
+       "If the element is intended to be a custom slider, ensure the custom role 'slidr' is defined in a role map or is a typo for a standard role like 'slider'."
+      ],
+      "verification": [
+       "Verify that the attribute name is corrected to 'aria-labelledby' or 'aria-label'.",
+       "Confirm that the element's role is either a standard WAI-ARIA role (e.g., 'slider') or properly defined in the accessible role map.",
+       "Run the axe-core 'aria-valid-attr' rule again to confirm the violation is resolved."
+      ],
+      "evidence_ids": [
+       "E1",
+       "E2"
+      ]
+     }
+    },
+    {
+     "id": "f0db83264e58cb5f",
+     "category": "accessibility",
+     "rule": "button-name",
+     "title": "Buttons must have discernible text",
+     "severity": "critical",
+     "page": "/accessibility.html",
+     "url": "demo://fixtures/accessibility.html",
+     "selector": "form > button",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "axe",
+       "detail": "form > button | <button type=\"button\"></button> | Fix any of the following: Element does not have inner text that is visible to screen readers aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element does not have an implicit (wrapped) <label> Element does not have an explicit <label> Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+      },
+      {
+       "id": "E2",
+       "kind": "count",
+       "detail": "1 affected element(s) for rule button-name"
+      }
+     ],
+     "remediation": "Ensure buttons have discernible text",
+     "help_url": "https://dequeuniversity.com/rules/axe/4.14/button-name?application=axeAPI",
+     "verified": true,
+     "status": "persistent",
+     "first_seen": "2026-12-11T12:00:13Z",
+     "last_seen": "2026-12-11T16:54:24Z",
+     "resolved_at": "",
+     "occurrences": 4,
+     "issue_number": null,
+     "diagnosis": {
+      "status": "ok",
+      "reason": "",
+      "model": "glm-4.7-flash",
+      "generated_at": "2026-12-11T16:55:17Z",
+      "summary": "A button element exists without discernible text, failing the button-name accessibility rule.",
+      "likely_cause": "The HTML contains an empty <button> element (e.g., <button type=\"button\"></button>) that lacks an aria-label, aria-labelledby, title, or a visible label element.",
+      "affected_functionality": "Accessibility for screen reader users; the button's purpose cannot be determined.",
+      "severity": "critical",
+      "confidence": 0.95,
+      "repairs": [
+       "Add visible text content inside the <button> element.",
+       "Add an aria-label attribute to the button with descriptive text.",
+       "Add a title attribute to the button with descriptive text.",
+       "Wrap the button in an explicit <label> element.",
+       "Ensure the button is associated with an existing <label> via aria-labelledby."
+      ],
+      "verification": [
+       "Run the axe-core 'button-name' rule again to confirm the element is fixed.",
+       "Use a screen reader to verify the button announces its purpose.",
+       "Inspect the element in the browser to confirm the presence of a label or aria-label."
+      ],
+      "evidence_ids": [
+       "E1",
+       "E2"
+      ]
+     }
+    },
+    {
+     "id": "3465f2f4b57a2cb8",
+     "category": "accessibility",
+     "rule": "color-contrast",
+     "title": "Elements must meet minimum color contrast ratio thresholds",
+     "severity": "serious",
+     "page": "/accessibility.html",
+     "url": "demo://fixtures/accessibility.html",
+     "selector": ".faint",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "axe",
+       "detail": ".faint | <p class=\"faint\">This sentence has very low colour contrast.</p> | Fix any of the following: Element has insufficient color contrast of 1.69 (foreground color: #c4c7cf, background color: #ffffff, font size: 12.0pt (16px), font weight: normal). Expected contrast ratio of 4.5:1"
+      },
+      {
+       "id": "E2",
+       "kind": "count",
+       "detail": "1 affected element(s) for rule color-contrast"
+      }
+     ],
+     "remediation": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+     "help_url": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+     "verified": true,
+     "status": "persistent",
+     "first_seen": "2026-12-11T12:00:13Z",
+     "last_seen": "2026-12-11T16:54:24Z",
+     "resolved_at": "",
+     "occurrences": 4,
+     "issue_number": null,
+     "diagnosis": {
+      "status": "ok",
+      "reason": "",
+      "model": "glm-4.5-flash",
+      "generated_at": "2026-12-11T16:57:30Z",
+      "summary": "An element with class 'faint' on the accessibility.html page has insufficient color contrast ratio of 1.69, which is below the required 4.5:1 threshold for normal text.",
+      "likely_cause": "The text color (#c4c7cf) is too similar to the background color (#ffffff), resulting in poor readability for users with visual impairments.",
+      "affected_functionality": "Text readability for users with visual impairments, particularly those with low vision or color blindness.",
+      "severity": "serious",
+      "confidence": 1.0,
+      "repairs": [
+       "Increase the contrast between the text color (#c4c7cf) and background color (#ffffff) to achieve at least a 4.5:1 ratio",
+       "Consider using a darker text color or a lighter background color",
+       "If the faint styling is intentional for design purposes, ensure there's an alternative accessible version of the content"
+      ],
+      "verification": [
+       "Verify the contrast ratio meets WCAG AA standards (4.5:1) for normal text",
+       "Check the contrast ratio using a color contrast checker tool",
+       "Test the page with screen readers and users with visual impairments"
+      ],
+      "evidence_ids": [
+       "E1",
+       "E2"
+      ]
+     }
+    },
+    {
+     "id": "54297126af070d7c",
+     "category": "accessibility",
+     "rule": "heading-order",
+     "title": "Heading levels should only increase by one",
+     "severity": "moderate",
+     "page": "/accessibility.html",
+     "url": "demo://fixtures/accessibility.html",
+     "selector": "h4",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "axe",
+       "detail": "h4 | <h4>This heading skips two levels</h4> | Fix any of the following: Heading order invalid"
+      },
+      {
+       "id": "E2",
+       "kind": "count",
+       "detail": "1 affected element(s) for rule heading-order"
+      }
+     ],
+     "remediation": "Ensure the order of headings is semantically correct",
+     "help_url": "https://dequeuniversity.com/rules/axe/4.14/heading-order?application=axeAPI",
+     "verified": true,
+     "status": "persistent",
+     "first_seen": "2026-12-11T12:00:13Z",
+     "last_seen": "2026-12-11T16:54:24Z",
+     "resolved_at": "",
+     "occurrences": 4,
+     "issue_number": null,
+     "diagnosis": {
+      "status": "unavailable",
+      "reason": "per-run AI call limit reached; will retry on a later run",
+      "model": "",
+      "generated_at": "2026-12-11T16:57:54Z",
+      "summary": "",
+      "likely_cause": "",
+      "affected_functionality": "",
+      "severity": null,
+      "confidence": null,
+      "repairs": [],
+      "verification": [],
+      "evidence_ids": []
+     }
+    },
+    {
+     "id": "d3f245d3c8a196f5",
+     "category": "accessibility",
+     "rule": "image-alt",
+     "title": "Images must have alternative text",
+     "severity": "critical",
+     "page": "/accessibility.html",
+     "url": "demo://fixtures/accessibility.html",
+     "selector": "img",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "axe",
+       "detail": "img | <img src=\"icon.svg\" width=\"64\" height=\"64\"> | Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+      },
+      {
+       "id": "E2",
+       "kind": "count",
+       "detail": "1 affected element(s) for rule image-alt"
+      }
+     ],
+     "remediation": "Ensure <img> elements have alternative text or a role of none or presentation",
+     "help_url": "https://dequeuniversity.com/rules/axe/4.14/image-alt?application=axeAPI",
+     "verified": true,
+     "status": "persistent",
+     "first_seen": "2026-12-11T12:00:13Z",
+     "last_seen": "2026-12-11T16:54:24Z",
+     "resolved_at": "",
+     "occurrences": 4,
+     "issue_number": null,
+     "diagnosis": {
+      "status": "ok",
+      "reason": "",
+      "model": "glm-4.7-flash",
+      "generated_at": "2026-12-11T16:55:20Z",
+      "summary": "An image element is missing alternative text.",
+      "likely_cause": "The img element with src=\"icon.svg\" lacks an alt attribute, aria-label, or aria-labelledby attribute.",
+      "affected_functionality": "Accessibility for screen reader users.",
+      "severity": "critical",
+      "confidence": 1.0,
+      "repairs": [
+       "Add an alt attribute with descriptive text to the img element.",
+       "If the image is decorative, set role=\"presentation\" and ensure the img element is not in the tab order."
+      ],
+      "verification": [
+       "Run the axe-core rule 'image-alt' again to confirm the issue is resolved.",
+       "Verify the image is accessible to screen readers."
+      ],
+      "evidence_ids": [
+       "E1",
+       "E2"
+      ]
+     }
+    },
+    {
+     "id": "a57629c1d22c1692",
+     "category": "accessibility",
+     "rule": "label",
+     "title": "Form elements must have labels",
+     "severity": "critical",
+     "page": "/accessibility.html",
+     "url": "demo://fixtures/accessibility.html",
+     "selector": "input",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "axe",
+       "detail": "input | <input type=\"email\" name=\"email\"> | Fix any of the following: Element does not have an implicit (wrapped) <label> Element does not have an explicit <label> aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element has no placeholder attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+      },
+      {
+       "id": "E2",
+       "kind": "count",
+       "detail": "1 affected element(s) for rule label"
+      }
+     ],
+     "remediation": "Ensure every form element has a label",
+     "help_url": "https://dequeuniversity.com/rules/axe/4.14/label?application=axeAPI",
+     "verified": true,
+     "status": "persistent",
+     "first_seen": "2026-12-11T12:00:13Z",
+     "last_seen": "2026-12-11T16:54:24Z",
+     "resolved_at": "",
+     "occurrences": 4,
+     "issue_number": null,
+     "diagnosis": {
+      "status": "ok",
+      "reason": "",
+      "model": "glm-4.5-flash",
+      "generated_at": "2026-12-11T16:55:58Z",
+      "summary": "An email input field on the accessibility.html page lacks proper labeling, which is critical for accessibility.",
+      "likely_cause": "The email input element does not have any form of label (implicit, explicit, aria-label, aria-labelledby, title, or placeholder) that would describe its purpose to assistive technologies.",
+      "affected_functionality": "Users who rely on screen readers or other assistive technologies cannot identify the purpose of the email input field, making the form inaccessible.",
+      "severity": "critical",
+      "confidence": 1.0,
+      "repairs": [
+       "Add an explicit <label> element associated with the email input using the 'for' attribute",
+       "Add an aria-label attribute to the input element with a descriptive text",
+       "Add an aria-labelledby attribute referencing a visible element with the label text",
+       "Add a placeholder attribute with descriptive text",
+       "Add a title attribute with descriptive text"
+      ],
+      "verification": [
+       "Re-run accessibility testing tools to verify the label issue is resolved",
+       "Test with screen readers to confirm the input field is now properly identified",
+       "Check that the label is visible and appropriately positioned near the input field"
+      ],
+      "evidence_ids": [
+       "E1",
+       "E2"
+      ]
+     }
+    },
+    {
+     "id": "25b02b50260a975b",
+     "category": "accessibility",
+     "rule": "tabindex",
+     "title": "Elements should not have tabindex greater than zero",
+     "severity": "serious",
+     "page": "/accessibility.html",
+     "url": "demo://fixtures/accessibility.html",
+     "selector": "main > button",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "axe",
+       "detail": "main > button | <button type=\"button\" tabindex=\"5\">Positive tabindex</button> | Fix any of the following: Element has a tabindex greater than 0"
+      },
+      {
+       "id": "E2",
+       "kind": "count",
+       "detail": "1 affected element(s) for rule tabindex"
+      }
+     ],
+     "remediation": "Ensure tabindex attribute values are not greater than 0",
+     "help_url": "https://dequeuniversity.com/rules/axe/4.14/tabindex?application=axeAPI",
+     "verified": true,
+     "status": "persistent",
+     "first_seen": "2026-12-11T12:00:13Z",
+     "last_seen": "2026-12-11T16:54:24Z",
+     "resolved_at": "",
+     "occurrences": 4,
+     "issue_number": null,
+     "diagnosis": {
+      "status": "ok",
+      "reason": "",
+      "model": "glm-4.5-flash",
+      "generated_at": "2026-12-11T16:57:54Z",
+      "summary": "An element on the page has a tabindex greater than zero, which can disrupt the natural tab order and create accessibility issues.",
+      "likely_cause": "A button element has been explicitly assigned tabindex=\"5\", which is greater than the recommended value of 0.",
+      "affected_functionality": "Keyboard navigation and screen reader users may experience an inconsistent tab order when navigating through the page content.",
+      "severity": "serious",
+      "confidence": 1.0,
+      "repairs": [
+       "Remove the tabindex attribute from the button element or set it to 0 if it needs to be included in the tab order",
+       "Ensure that elements with tabindex greater than 0 are only used when absolutely necessary and for a specific, justified reason"
+      ],
+      "verification": [
+       "Verify that the button element no longer has a tabindex greater than 0",
+       "Test keyboard navigation to confirm the tab order follows the natural document flow"
+      ],
+      "evidence_ids": [
+       "E1",
+       "E2"
+      ]
+     }
+    },
+    {
+     "id": "9cc245ac80f45938",
+     "category": "accessibility",
+     "rule": "keyboard-unreachable",
+     "title": "Clickable elements cannot be reached by keyboard",
+     "severity": "serious",
+     "page": "/accessibility.html",
+     "url": "demo://fixtures/accessibility.html",
+     "selector": "#save",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "dom",
+       "detail": "#save has an onclick handler but is not focusable"
+      }
+     ],
+     "remediation": "Use a <button> or <a href>, or add tabindex=\"0\" with key handling and a role.",
+     "help_url": "",
+     "verified": true,
+     "status": "persistent",
+     "first_seen": "2026-12-11T12:00:13Z",
+     "last_seen": "2026-12-11T16:54:24Z",
+     "resolved_at": "",
+     "occurrences": 4,
+     "issue_number": null,
+     "diagnosis": {
+      "status": "unavailable",
+      "reason": "per-run AI call limit reached; will retry on a later run",
+      "model": "",
+      "generated_at": "2026-12-11T16:57:54Z",
+      "summary": "",
+      "likely_cause": "",
+      "affected_functionality": "",
+      "severity": null,
+      "confidence": null,
+      "repairs": [],
+      "verification": [],
+      "evidence_ids": []
+     }
+    },
+    {
+     "id": "a3d4a27b92599ccc",
+     "category": "accessibility",
+     "rule": "focus-not-visible",
+     "title": "Focused elements show no visible indicator",
+     "severity": "moderate",
+     "page": "/accessibility.html",
+     "url": "demo://fixtures/accessibility.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "keyboard",
+       "detail": "a had no outline or box-shadow while focused"
+      }
+     ],
+     "remediation": "Add a clear :focus-visible style. This is a heuristic; confirm by hand.",
+     "help_url": "",
+     "verified": true,
+     "status": "persistent",
+     "first_seen": "2026-12-11T12:00:13Z",
+     "last_seen": "2026-12-11T16:54:24Z",
+     "resolved_at": "",
+     "occurrences": 4,
+     "issue_number": null,
+     "diagnosis": {
+      "status": "unavailable",
+      "reason": "per-run AI call limit reached; will retry on a later run",
+      "model": "",
+      "generated_at": "2026-12-11T16:57:54Z",
+      "summary": "",
+      "likely_cause": "",
+      "affected_functionality": "",
+      "severity": null,
+      "confidence": null,
+      "repairs": [],
+      "verification": [],
+      "evidence_ids": []
+     }
+    },
+    {
+     "id": "028512db2b2f40d8",
+     "category": "health",
+     "rule": "js-exception",
+     "title": "Uncaught JavaScript exception on /errors.html",
+     "severity": "serious",
+     "page": "/errors.html",
+     "url": "demo://fixtures/errors.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "exception",
+       "detail": "Cannot read properties of undefined (reading 'total')"
+      }
+     ],
+     "remediation": "Reproduce in browser developer tools and fix the failing script path.",
+     "help_url": "",
+     "verified": true,
+     "status": "persistent",
+     "first_seen": "2026-12-11T12:00:13Z",
+     "last_seen": "2026-12-11T16:54:24Z",
+     "resolved_at": "",
+     "occurrences": 4,
+     "issue_number": null,
+     "diagnosis": {
+      "status": "unavailable",
+      "reason": "per-run AI call limit reached; will retry on a later run",
+      "model": "",
+      "generated_at": "2026-12-11T16:57:54Z",
+      "summary": "",
+      "likely_cause": "",
+      "affected_functionality": "",
+      "severity": null,
+      "confidence": null,
+      "repairs": [],
+      "verification": [],
+      "evidence_ids": []
+     }
+    },
+    {
+     "id": "9e81881b303c4c03",
+     "category": "health",
+     "rule": "console-error",
+     "title": "JavaScript console error on /errors.html",
+     "severity": "moderate",
+     "page": "/errors.html",
+     "url": "demo://fixtures/errors.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "console",
+       "detail": "Demo: checkout configuration could not be loaded"
+      }
+     ],
+     "remediation": "Reproduce in browser developer tools and fix the failing script path.",
+     "help_url": "",
+     "verified": true,
+     "status": "persistent",
+     "first_seen": "2026-12-11T12:00:13Z",
+     "last_seen": "2026-12-11T16:54:24Z",
+     "resolved_at": "",
+     "occurrences": 4,
+     "issue_number": null,
+     "diagnosis": {
+      "status": "unavailable",
+      "reason": "per-run AI call limit reached; will retry on a later run",
+      "model": "",
+      "generated_at": "2026-12-11T16:57:54Z",
+      "summary": "",
+      "likely_cause": "",
+      "affected_functionality": "",
+      "severity": null,
+      "confidence": null,
+      "repairs": [],
+      "verification": [],
+      "evidence_ids": []
+     }
+    },
+    {
+     "id": "661a2794c3c3416c",
+     "category": "health",
+     "rule": "failed-resource",
+     "title": "Resource failed to load: missing-photo.png",
+     "severity": "serious",
+     "page": "/errors.html",
+     "url": "demo://fixtures/errors.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "network",
+       "detail": "demo://fixtures/missing-photo.png -> HTTP 404"
+      }
+     ],
+     "remediation": "Restore the file, correct its URL, or remove the reference.",
+     "help_url": "",
+     "verified": true,
+     "status": "persistent",
+     "first_seen": "2026-12-11T12:00:13Z",
+     "last_seen": "2026-12-11T16:54:24Z",
+     "resolved_at": "",
+     "occurrences": 4,
+     "issue_number": null,
+     "diagnosis": {
+      "status": "unavailable",
+      "reason": "per-run AI call limit reached; will retry on a later run",
+      "model": "",
+      "generated_at": "2026-12-11T16:57:54Z",
+      "summary": "",
+      "likely_cause": "",
+      "affected_functionality": "",
+      "severity": null,
+      "confidence": null,
+      "repairs": [],
+      "verification": [],
+      "evidence_ids": []
+     }
+    },
+    {
+     "id": "03acf9e4ed83ff8a",
+     "category": "health",
+     "rule": "failed-resource",
+     "title": "Resource failed to load: missing-theme.css",
+     "severity": "serious",
+     "page": "/errors.html",
+     "url": "demo://fixtures/errors.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "network",
+       "detail": "demo://fixtures/missing-theme.css -> HTTP 404"
+      }
+     ],
+     "remediation": "Restore the file, correct its URL, or remove the reference.",
+     "help_url": "",
+     "verified": true,
+     "status": "persistent",
+     "first_seen": "2026-12-11T12:00:13Z",
+     "last_seen": "2026-12-11T16:54:24Z",
+     "resolved_at": "",
+     "occurrences": 4,
+     "issue_number": null,
+     "diagnosis": {
+      "status": "unavailable",
+      "reason": "per-run AI call limit reached; will retry on a later run",
+      "model": "",
+      "generated_at": "2026-12-11T16:57:54Z",
+      "summary": "",
+      "likely_cause": "",
+      "affected_functionality": "",
+      "severity": null,
+      "confidence": null,
+      "repairs": [],
+      "verification": [],
+      "evidence_ids": []
+     }
+    },
+    {
+     "id": "86c59e6693db54c1",
+     "category": "health",
+     "rule": "broken-image",
+     "title": "Broken images on /errors.html",
+     "severity": "serious",
+     "page": "/errors.html",
+     "url": "demo://fixtures/errors.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "dom",
+       "detail": "<img src=\"missing-photo.png\"> did not decode"
+      }
+     ],
+     "remediation": "Fix the image path or replace the corrupt file.",
+     "help_url": "",
+     "verified": true,
+     "status": "persistent",
+     "first_seen": "2026-12-11T12:00:13Z",
+     "last_seen": "2026-12-11T16:54:24Z",
+     "resolved_at": "",
+     "occurrences": 4,
+     "issue_number": null,
+     "diagnosis": {
+      "status": "unavailable",
+      "reason": "per-run AI call limit reached; will retry on a later run",
+      "model": "",
+      "generated_at": "2026-12-11T16:57:54Z",
+      "summary": "",
+      "likely_cause": "",
+      "affected_functionality": "",
+      "severity": null,
+      "confidence": null,
+      "repairs": [],
+      "verification": [],
+      "evidence_ids": []
+     }
+    },
+    {
+     "id": "9339f30728d17a65",
+     "category": "health",
+     "rule": "missing-viewport",
+     "title": "No mobile viewport meta tag on /mobile.html",
+     "severity": "serious",
+     "page": "/mobile.html",
+     "url": "demo://fixtures/mobile.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "dom",
+       "detail": "meta[name=viewport] is absent"
+      }
+     ],
+     "remediation": "Add <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">.",
+     "help_url": "",
+     "verified": true,
+     "status": "persistent",
+     "first_seen": "2026-12-11T12:00:13Z",
+     "last_seen": "2026-12-11T16:54:24Z",
+     "resolved_at": "",
+     "occurrences": 4,
+     "issue_number": null,
+     "diagnosis": {
+      "status": "unavailable",
+      "reason": "per-run AI call limit reached; will retry on a later run",
+      "model": "",
+      "generated_at": "2026-12-11T16:57:54Z",
+      "summary": "",
+      "likely_cause": "",
+      "affected_functionality": "",
+      "severity": null,
+      "confidence": null,
+      "repairs": [],
+      "verification": [],
+      "evidence_ids": []
+     }
+    },
+    {
+     "id": "b5ffbc7e8da85d6f",
+     "category": "health",
+     "rule": "horizontal-overflow",
+     "title": "Page /mobile.html overflows on a phone screen",
+     "severity": "serious",
+     "page": "/mobile.html",
+     "url": "demo://fixtures/mobile.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "layout",
+       "detail": "Document is 1395px wide on a 390px screen"
+      },
+      {
+       "id": "E2",
+       "kind": "element",
+       "detail": "main right edge 810px"
+      },
+      {
+       "id": "E3",
+       "kind": "element",
+       "detail": "h1 right edge 810px"
+      },
+      {
+       "id": "E4",
+       "kind": "element",
+       "detail": "div right edge 1394px"
+      },
+      {
+       "id": "E5",
+       "kind": "element",
+       "detail": "p right edge 810px"
+      }
+     ],
+     "remediation": "Replace fixed widths with max-width:100% and responsive layout rules.",
+     "help_url": "",
+     "verified": true,
+     "status": "persistent",
+     "first_seen": "2026-12-11T12:00:13Z",
+     "last_seen": "2026-12-11T16:54:24Z",
+     "resolved_at": "",
+     "occurrences": 4,
+     "issue_number": null,
+     "diagnosis": {
+      "status": "unavailable",
+      "reason": "per-run AI call limit reached; will retry on a later run",
+      "model": "",
+      "generated_at": "2026-12-11T16:57:54Z",
+      "summary": "",
+      "likely_cause": "",
+      "affected_functionality": "",
+      "severity": null,
+      "confidence": null,
+      "repairs": [],
+      "verification": [],
+      "evidence_ids": []
+     }
+    }
+   ],
+   "resolved": [],
+   "errors": []
+  },
+  {
+   "id": "aura-dashboard",
+   "name": "AURA public dashboard",
+   "kind": "live",
+   "base_url": "https://dikshant-exe.github.io/aura-site-sentinel/",
+   "state": "scanned",
+   "note": "",
+   "available": true,
+   "pages": [
+    {
+     "path": "/",
+     "url": "https://dikshant-exe.github.io/aura-site-sentinel/",
+     "http_status": 200,
+     "load_ms": 723,
+     "title": "AURA — Autonomous Web Quality & Repair Intelligence",
+     "ok": true,
+     "error": "",
+     "links_checked": 1
+    }
+   ],
+   "lighthouse": [
+    {
+     "page": "/",
+     "form_factor": "mobile",
+     "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+     },
+     "metrics": {
+      "lcp_ms": 902.463,
+      "cls": 0.0,
+      "tbt_ms": 0.0,
+      "fcp_ms": 902.463,
+      "si_ms": 902.463
+     },
+     "version": "13.8.0",
+     "error": "",
+     "runs": 3
+    }
+   ],
+   "visual": [
+    {
+     "page": "/",
+     "viewport": "desktop",
+     "status": "changed",
+     "diff_ratio": 0.17695,
+     "current": "visual/aura-dashboard/8a5edab282632443-desktop.webp",
+     "previous": "visual/aura-dashboard/8a5edab282632443-desktop-previous.webp",
+     "diff": "visual/aura-dashboard/8a5edab282632443-desktop-diff.webp",
+     "note": ""
+    },
+    {
+     "page": "/",
+     "viewport": "mobile",
+     "status": "changed",
+     "diff_ratio": 0.21572,
+     "current": "visual/aura-dashboard/8a5edab282632443-mobile.webp",
+     "previous": "visual/aura-dashboard/8a5edab282632443-mobile-previous.webp",
+     "diff": "visual/aura-dashboard/8a5edab282632443-mobile-diff.webp",
+     "note": ""
+    }
+   ],
+   "tls": {
+    "applicable": true,
+    "host": "dikshant-exe.github.io",
+    "valid": true,
+    "issuer": "Let's Encrypt",
+    "expires_at": "2027-02-26T23:45:44+00:00",
+    "days_remaining": 77,
+    "error": ""
+   },
+   "findings": [
+    {
+     "id": "c10c0d7af5855d59",
+     "category": "security",
+     "rule": "missing-nosniff",
+     "title": "MIME type sniffing is not disabled",
+     "severity": "minor",
+     "page": "/",
+     "url": "https://dikshant-exe.github.io/aura-site-sentinel/",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "header",
+       "detail": "X-Content-Type-Options: nosniff is absent"
+      }
+     ],
+     "remediation": "Send X-Content-Type-Options: nosniff.",
+     "help_url": "",
+     "verified": true,
+     "status": "persistent",
+     "first_seen": "2026-12-11T12:56:20Z",
+     "last_seen": "2026-12-11T16:54:49Z",
+     "resolved_at": "",
+     "occurrences": 2,
+     "issue_number": null,
+     "diagnosis": null
+    },
+    {
+     "id": "9767da41676cad77",
+     "category": "security",
+     "rule": "missing-frame-protection",
+     "title": "Page can be framed by other sites",
+     "severity": "minor",
+     "page": "/",
+     "url": "https://dikshant-exe.github.io/aura-site-sentinel/",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "header",
+       "detail": "Neither CSP frame-ancestors nor X-Frame-Options is set"
+      }
+     ],
+     "remediation": "Send frame-ancestors 'self' in a CSP header. A meta tag cannot set it, and some static hosts, including GitHub Pages, do not allow custom headers.",
+     "help_url": "",
+     "verified": true,
+     "status": "persistent",
+     "first_seen": "2026-12-11T12:56:20Z",
+     "last_seen": "2026-12-11T16:54:49Z",
+     "resolved_at": "",
+     "occurrences": 2,
+     "issue_number": null,
+     "diagnosis": null
+    },
+    {
+     "id": "192c87b731da2dbf",
+     "category": "security",
+     "rule": "missing-referrer-policy",
+     "title": "No Referrer-Policy header",
+     "severity": "minor",
+     "page": "/",
+     "url": "https://dikshant-exe.github.io/aura-site-sentinel/",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "header",
+       "detail": "Referrer-Policy header is absent"
+      }
+     ],
+     "remediation": "Send Referrer-Policy: strict-origin-when-cross-origin.",
+     "help_url": "",
+     "verified": true,
+     "status": "persistent",
+     "first_seen": "2026-12-11T12:56:20Z",
+     "last_seen": "2026-12-11T16:54:49Z",
+     "resolved_at": "",
+     "occurrences": 2,
+     "issue_number": null,
+     "diagnosis": null
+    }
+   ],
+   "resolved": [],
+   "errors": []
+  }
+ ],
+ "ai": {
+  "status": "partial",
+  "model": "glm-4.5-flash",
+  "calls": 12,
+  "diagnosed": 8,
+  "cached": 0,
+  "reason": "per-run AI call limit reached"
+ }
+}
