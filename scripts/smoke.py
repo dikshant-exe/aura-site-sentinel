@@ -8,6 +8,7 @@ from playwright.sync_api import sync_playwright
 SECTIONS = {
     "": "Find what broke on your website, with the evidence",
     "overview": "Overview",
+    "guide": "How to use",
     "findings": "All Findings",
     "health": "Website Health",
     "accessibility": "Accessibility Intelligence",

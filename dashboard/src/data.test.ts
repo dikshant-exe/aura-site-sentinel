@@ -65,3 +65,12 @@ describe('diffRuns', () => {
     expect(diffRuns(undefined, run(f('x', 'minor'))).added).toHaveLength(1);
   });
 });
+
+describe('friendlyAiReason', () => {
+  it('explains overload and key problems in plain words', async () => {
+    const { friendlyAiReason } = await import('./data');
+    expect(friendlyAiReason('AI service unavailable: HTTP 429 {"error":{"code":"1305"}}')).toMatch(/busy/);
+    expect(friendlyAiReason('ZAI_API_KEY is not configured')).toMatch(/ZAI_API_KEY/);
+    expect(friendlyAiReason('something else')).toBe('something else');
+  });
+});

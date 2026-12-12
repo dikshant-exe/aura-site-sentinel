@@ -3,11 +3,12 @@ import { Badge, Card, Empty } from './components';
 import { defaultTarget, formatTime, hoursSince, loadDataset, NoData, parseRoute, STALE_HOURS } from './data';
 import { applyTheme, getTheme, nextTheme } from './theme';
 import { Landing } from './Landing';
-import { Accessibility, Activity, AllFindings, Architecture, Compare, Diagnostics, Health, Overview, Performance, Reports, Visual } from './pages';
+import { Accessibility, Activity, AllFindings, Architecture, Compare, Guide, Diagnostics, Health, Overview, Performance, Reports, Visual } from './pages';
 import type { Dataset } from './types';
 
 const SECTIONS = [
   ['overview', 'Overview', Overview],
+  ['guide', 'How to use', Guide],
   ['findings', 'All Findings', AllFindings],
   ['health', 'Website Health', Health],
   ['accessibility', 'Accessibility Intelligence', Accessibility],
@@ -67,6 +68,7 @@ export function App() {
 
   let body;
   if (!found) body = <Card><Empty title="Page not found">There is no section called “{section}”. <a href="#/overview">Go to the overview</a>.</Empty></Card>;
+  else if (id === 'guide') body = <Guide />;
   else if (id === 'architecture') body = <Architecture />;
   else if (state.kind === 'loading') body = <div className="skeleton" role="status"><span>Loading results…</span></div>;
   else if (state.kind === 'empty') body = <Card><Empty title="No test results published yet">Results appear after the first monitoring run completes.</Empty></Card>;
@@ -87,8 +89,6 @@ export function App() {
         <nav aria-label="Sections">
           {SECTIONS.map(([key, name]) => <a key={key} href={`#/${key}`} aria-current={key === id ? 'page' : undefined}>{name}</a>)}
         </nav>
-        <button type="button" className="theme" onClick={() => { const n = nextTheme(theme); applyTheme(n); setTheme(n); }}
-          aria-label={`Colour theme: ${theme}. Switch theme`}>Theme: {theme}</button>
         <p className="legal"><a href="./privacy.html">Privacy</a> <a href="./terms.html">Terms</a> <a href="./accessibility.html">Accessibility</a></p>
       </aside>
       <main id="main" tabIndex={-1}>
@@ -97,7 +97,9 @@ export function App() {
             <h1>{found ? title : 'Not found'}</h1>
             <p className="muted" data-aura-dynamic>{data ? `Last run ${formatTime(data.run.finished_at)}` : 'Autonomous website testing on GitHub Actions'}</p>
           </div>
-          {targets.length > 0 && id !== 'architecture' && id !== 'findings' && (
+          <button type="button" className="theme" onClick={() => { const n = nextTheme(theme); applyTheme(n); setTheme(n); }}
+            aria-label={`Colour theme: ${theme}. Switch theme`}>Theme: {theme}</button>
+          {targets.length > 0 && id !== 'architecture' && id !== 'findings' && id !== 'guide' && (
             <div className="targets" role="group" aria-label="Monitored target">
               {targets.map((t) => (
                 <button key={t.id} type="button" aria-pressed={t.id === target?.id} onClick={() => setTargetId(t.id)}>

@@ -1,7 +1,7 @@
 import { LineChart, Ring } from './charts';
 import { Badge, Card, Empty, FindingItem, FindingList, Stat } from './components';
 import { useEffect, useMemo, useState } from 'react';
-import { buildTargetConfig, bySeverity, diffRuns, formatTime, imagePath, loadRun, matches, safeExternal, SEVERITIES, toCsv } from './data';
+import { friendlyAiReason, buildTargetConfig, bySeverity, diffRuns, formatTime, imagePath, loadRun, matches, safeExternal, SEVERITIES, toCsv } from './data';
 import type { RunDiff } from './data';
 import type { Dataset, IndexEntry, TargetRun, TargetSummary } from './types';
 
@@ -304,7 +304,7 @@ export function Diagnostics({ data, target }: PageProps) {
             ? `Model ${ai.model}: ${ai.calls} call(s), ${ai.diagnosed} new diagnosis(es), ${ai.cached} reused.${ai.tokens_in ? ` ${ai.tokens_in} input / ${ai.tokens_out ?? 0} output tokens.` : ''}`
             : 'AI diagnosis did not run. All test measurements are unaffected.'}
         </p>
-        {ai.reason && <p className="muted" data-aura-dynamic>{ai.reason}</p>}
+        {ai.reason && <p className="muted" data-aura-dynamic>{friendlyAiReason(ai.reason)}</p>}
         <p className="muted">The model only sees recorded evidence, must cite it, and its text is always shown separately from measurements.</p>
       </Card>
       <Card title="Diagnosed findings">
@@ -448,6 +448,32 @@ export function Compare({ data, target }: PageProps) {
           </Card>
         </>
       )}
+    </>
+  );
+}
+
+export function Guide() {
+  return (
+    <>
+      <Card title="Start here">
+        <ol>
+          <li><b>Overview</b> shows how many problems were found and whether they are getting better.</li>
+          <li><b>All Findings</b> lists every problem. Type in the search box, filter by severity, then open one to see the proof and how to fix it. Press <kbd>/</kbd> to jump to search.</li>
+          <li>Use the target buttons at the top right to switch between the demo and your live site.</li>
+          <li><b>Compare Runs</b> shows what got fixed or broke between two scans.</li>
+          <li><b>Colour theme</b> is the button at the top right of every page: system, light or dark.</li>
+        </ol>
+      </Card>
+      <Card title="Terms in plain words">
+        <ul>
+          <li><b>Critical</b> breaks the site, <b>serious</b> blocks some visitors, <b>moderate</b> is noticeable, <b>minor</b> is polish.</li>
+          <li><b>Verified</b> means the problem was seen again or measured directly. <b>Needs manual verification</b> means AURA is only pointing something out.</li>
+          <li><b>AI interpretation</b> is generated text that explains a finding. It never changes the measurements.</li>
+        </ul>
+      </Card>
+      <Card title="Add your own website">
+        <p>Open <a href="#/architecture">Architecture and Documentation</a> and use the “Add your website” box. It writes the setting for you to paste into <code>config/aura.json</code>. Only scan sites you own or may test.</p>
+      </Card>
     </>
   );
 }

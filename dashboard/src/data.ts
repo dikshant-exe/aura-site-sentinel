@@ -60,6 +60,16 @@ export function toCsv(findings: Finding[]): string {
     .map((r) => r.map(cell).join(',')).join('\r\n');
 }
 
+/** Turns raw AI service errors into something a person can act on. */
+export function friendlyAiReason(reason: string): string {
+  if (/\b429\b|overloaded|rate/i.test(reason))
+    return 'The Z.ai service is busy right now. AURA tries again on the next run, and all test results are unaffected.';
+  if (/\b40[13]\b|ZAI_API_KEY is not configured/i.test(reason))
+    return 'The Z.ai key is missing or was rejected. Check the ZAI_API_KEY repository secret.';
+  if (/\b402\b|balance|quota/i.test(reason)) return 'The Z.ai account has no balance or quota for this model.';
+  return reason;
+}
+
 export const RUN_ID = /^[A-Za-z0-9_-]{1,80}$/;
 
 export async function loadRun(runId: string): Promise<Run> {

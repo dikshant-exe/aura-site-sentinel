@@ -126,7 +126,7 @@ nav a[aria-current]{box-shadow:inset 0 -2px var(--accent)}
 @media (prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#f4f5fa;--panel:#ffffff;--panel2:#eceef6;--line:#d5d9e6;--text:#161a28;--muted:#475066;--accent:#5a45d4;--teal:#0a7a6a;--critical:#c0213a;--serious:#b04a00;--moderate:#7d6200;--minor:#2a58ad;--good:#0a7a6a;color-scheme:light}}
 :root[data-theme=light] body,:root:not([data-theme=dark]) body{background-image:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) body{background-image:radial-gradient(900px 500px at 80% -10%,#1d1a3d 0,transparent 70%)}}
-.theme{margin:20px 12px 0;font-size:.8rem}
+.theme{margin:0 0 0 auto;font-size:.8rem}
 .notice.warn{border-color:var(--moderate);color:var(--moderate);background:transparent}
 .selects label{display:grid;gap:2px;font-size:.8rem;color:var(--muted)}
 select,.form input:not([type=checkbox]){font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 10px;text-transform:capitalize}

@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { bySeverity, formatTime, matches, safeExternal, SEVERITIES, toCsv } from './data';
+import { bySeverity, friendlyAiReason, formatTime, matches, safeExternal, SEVERITIES, toCsv } from './data';
 import type { Finding } from './types';
 
 export const Card = ({ title, aside, children }: { title?: string; aside?: ReactNode; children: ReactNode }) => (
@@ -28,7 +28,7 @@ export const Empty = ({ title, children }: { title: string; children?: ReactNode
 export function DiagnosisBlock({ finding }: { finding: Finding }) {
   const d = finding.diagnosis;
   if (!d) return <p className="muted">No AI diagnosis was requested (minor findings are skipped).</p>;
-  if (d.status !== 'ok') return <p className="muted">AI diagnosis unavailable: {d.reason}</p>;
+  if (d.status !== 'ok') return <p className="muted">AI diagnosis unavailable: {friendlyAiReason(d.reason)}</p>;
   return (
     <div className="ai">
       <h4>AI interpretation <small>{d.model} · confidence {Math.round((d.confidence ?? 0) * 100)}% · estimated severity {d.severity}</small></h4>
