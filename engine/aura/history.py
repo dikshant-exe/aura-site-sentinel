@@ -3,13 +3,16 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from pathlib import Path
+from typing import Any
 
 from pydantic import BaseModel
 
 from .ai import evidence_hash
 from .log import log
 from .models import (
+    SCHEMA_VERSION,
     Diagnosis,
     Event,
     Events,
@@ -27,12 +30,34 @@ EVENT_LIMIT = 500
 RESOLVED_LIMIT = 200
 
 
+class SchemaTooNewError(RuntimeError):
+    """Stored data was written by a newer AURA. Refuse to touch it rather than lose information."""
+
+
+Migration = Callable[[dict[str, Any]], dict[str, Any]]
+MIGRATIONS: dict[int, Migration] = {}  # version N -> function that upgrades N to N + 1
+
+
+def migrate(
+    data: dict[str, Any], current: int = SCHEMA_VERSION, migrations: dict[int, Migration] | None = None
+) -> dict[str, Any]:
+    table = MIGRATIONS if migrations is None else migrations
+    version = int(data.get("schema_version", 1))
+    if version > current:
+        raise SchemaTooNewError(f"data schema {version} is newer than supported version {current}")
+    while version < current:
+        data = table[version](data)
+        version += 1
+        data["schema_version"] = version
+    return data
+
+
 def _load[M: BaseModel](path: Path, model: type[M]) -> M:
     if not path.is_file():
         return model()
     try:
-        return model.model_validate_json(path.read_text(encoding="utf-8"))
-    except ValueError:
+        return model.model_validate(migrate(json.loads(path.read_text(encoding="utf-8"))))
+    except (ValueError, KeyError, TypeError):
         # Keep the damaged file for inspection instead of silently overwriting it.
         path.replace(path.with_suffix(".corrupt.json"))
         log("history.corrupt", "error", file=path.name)
@@ -87,7 +112,7 @@ class History:
                 else:
                     finding.status = "persistent"
                 # A heuristic or noisy measurement becomes verified once it reproduces.
-                finding.verified = finding.verified or record.open
+                finding.verified = finding.verified or (record.open and not finding.manual)
             finding.last_seen = at
             if event:
                 self._event(at, run_id, target.id, event, finding.title, finding.severity, finding.id)
@@ -99,6 +124,32 @@ class History:
             old.status, old.resolved_at = "resolved", at
             target.resolved.append(old.model_copy(deep=True))
             self._event(at, run_id, target.id, "resolved", old.title, old.severity, finding_id)
+
+    def open_pages(self, target_id: str) -> set[str]:
+        return {r.finding.page for r in self.state.targets.get(target_id, {}).values() if r.open}
+
+    def resolve_removed(self, target: TargetRun, gone: set[str], run_id: str, at: str) -> None:
+        """Close findings whose page now returns 404 or 410: the page, and so the problem, is gone."""
+        for finding_id, record in self.state.targets.get(target.id, {}).items():
+            old = record.finding
+            if record.open and old.page in gone:
+                record.open = False
+                old.status, old.resolved_at, old.resolution = "resolved", at, "page-removed"
+                target.resolved.append(old.model_copy(deep=True))
+                title = f"{old.title} (page removed)"
+                self._event(at, run_id, target.id, "resolved", title, old.severity, finding_id)
+
+    def track_dependencies(self, target: TargetRun, run_id: str, at: str) -> None:
+        hosts = {d.host for d in target.third_parties}
+        trackers = {d.host for d in target.third_parties if d.tracker}
+        previous = self.state.dependencies.get(target.id)
+        if previous is not None:
+            for host in sorted(hosts - set(previous)):
+                label = " (tracker)" if host in trackers else ""
+                self._event(at, run_id, target.id, "dependency-change", f"New host: {host}{label}")
+            for host in sorted(set(previous) - hosts):
+                self._event(at, run_id, target.id, "dependency-change", f"Host no longer used: {host}")
+        self.state.dependencies[target.id] = sorted(hosts)
 
     def carried_over(self, target: TargetRun, completed: set[str]) -> None:
         """Keep open findings visible when their check could not run this time."""
@@ -134,7 +185,7 @@ class History:
     @staticmethod
     def summarise(target: TargetRun) -> TargetSummary:
         counts = {s: 0 for s in ("critical", "serious", "moderate", "minor")}
-        categories = {c: 0 for c in ("health", "accessibility", "performance", "security", "seo")}
+        categories = {c: 0 for c in ("health", "accessibility", "performance", "security", "seo", "trust")}
         for finding in target.findings:
             counts[finding.severity] += 1
             categories[finding.category] += 1

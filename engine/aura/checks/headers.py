@@ -10,14 +10,14 @@ from ..util import make_finding
 
 def header_findings(
     target: str, url: str, headers: Mapping[str, str], cookies: list[str], meta_csp: str,
-    insecure: list[str], *, https: bool,
+    insecure: list[str], *, https: bool, page: str = "/",
 ) -> list[Finding]:
     """`cookies` are raw Set-Cookie values; only cookie names are ever recorded."""
     found: list[Finding] = []
 
     def add(rule: str, title: str, severity: Severity, evidence: list[str], fix: str) -> None:
         found.append(make_finding(
-            target, "security", rule, title, severity, "/", url, [("header", e) for e in evidence], fix,
+            target, "security", rule, title, severity, page, url, [("header", e) for e in evidence], fix,
             key=rule, verified=True,
         ))
 

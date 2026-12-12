@@ -111,3 +111,15 @@ def test_page_text_cannot_mention_users_or_inject_html(finding: Finding) -> None
     assert "@octocat" not in body and "<img" not in body
     assert "AI diagnosis unavailable" in body
     assert "AI diagnosis" in markdown(Run(run_id="1", started_at="x", targets=[target_with(finding)]))
+
+
+def test_migrate_and_too_new() -> None:
+    import pytest
+
+    from aura.history import SchemaTooNewError, migrate
+
+    assert migrate({"schema_version": 1}, 1) == {"schema_version": 1}
+    with pytest.raises(SchemaTooNewError):
+        migrate({"schema_version": 9}, 1)
+    out = migrate({"schema_version": 1, "a": 1}, 2, {1: lambda d: {**d, "b": 2}})
+    assert out == {"schema_version": 2, "a": 1, "b": 2}

@@ -16,6 +16,7 @@ EXPECTED = {
     "broken-link", "js-exception", "console-error", "failed-resource", "broken-image",
     "missing-viewport", "horizontal-overflow", "image-alt", "label", "color-contrast",
     "heading-order", "aria-roles", "keyboard-unreachable", "focus-not-visible", "tabindex",
+    "weak-alt-text", "vague-link-text", "missing-privacy-policy",
 }
 
 
@@ -34,7 +35,7 @@ def test_pipeline_detects_remembers_and_resolves(tmp_path: Path, monkeypatch: py
     assert {f.rule for f in first.findings} >= EXPECTED
     assert not [
         f for f in first.findings
-        if f.page == "/" and f.category not in ("security", "seo") and f.rule != "broken-link"
+        if f.page == "/" and f.category not in ("security", "seo", "trust") and f.rule != "broken-link"
     ]
     assert {"missing-csp", "missing-meta-description"} <= {f.rule for f in first.findings}
     assert all(f.status == "new" and f.evidence for f in first.findings)

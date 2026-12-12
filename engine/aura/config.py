@@ -37,6 +37,7 @@ class Target(Strict):
     exclude_paths: list[str] = Field(default_factory=list)
     mask_selectors: list[str] = Field(default_factory=list)
     lighthouse_pages: int = Field(default=1, ge=0, le=5)
+    max_seconds: int = Field(default=900, ge=30, le=3000)
     lighthouse_runs: int = Field(default=3, ge=1, le=5)
     create_issues: bool = True
     ignore: list[IgnoreRule] = Field(default_factory=list)

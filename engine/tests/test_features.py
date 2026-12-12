@@ -62,3 +62,31 @@ def test_badge_is_written(tmp_path: Path, finding) -> None:  # type: ignore[no-u
     History(tmp_path).save(Run(run_id="1", started_at="x", finished_at="x", targets=[target]), limit=3)
     badge = json.loads((tmp_path / "badge.json").read_text())
     assert badge["color"] == "red" and badge["message"] == "1 open, 1 critical"
+
+
+def test_removed_page_resolves_findings(tmp_path: Path, finding) -> None:  # type: ignore[no-untyped-def]
+    history = History(tmp_path)
+    first = target_with(finding)
+    history.reconcile(first, {f"{finding.category}:{finding.page}"}, "1", "t1")
+    history.remember(first)
+    assert history.open_pages(first.id) == {finding.page}
+    later = target_with()
+    history.reconcile(later, set(), "2", "t2")
+    history.resolve_removed(later, {finding.page}, "2", "t2")
+    assert history.open_pages(first.id) == set()
+    assert later.resolved and later.resolved[0].resolution == "page-removed"
+
+
+def test_dependency_changes_are_events(tmp_path: Path) -> None:
+    from aura.models import ThirdParty
+
+    history = History(tmp_path)
+    target = target_with()
+    target.third_parties = [ThirdParty(host="cdn.a.com", tracker=False, pages=["/"])]
+    history.track_dependencies(target, "1", "t1")
+    assert not history.events.events  # the first run only records a baseline
+    target.third_parties = [ThirdParty(host="www.google-analytics.com", tracker=True, pages=["/"])]
+    history.track_dependencies(target, "2", "t2")
+    kinds = [e.title for e in history.events.events if e.type == "dependency-change"]
+    assert any("google-analytics" in m and "tracker" in m for m in kinds)
+    assert any("no longer used" in m for m in kinds)

@@ -9,7 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field
 SCHEMA_VERSION = 1
 
 Severity = Literal["critical", "serious", "moderate", "minor"]
-Category = Literal["health", "accessibility", "performance", "security", "seo"]
+Category = Literal["health", "accessibility", "performance", "security", "seo", "trust"]
 Status = Literal["new", "persistent", "recurring", "resolved"]
 
 SEVERITY_ORDER: dict[str, int] = {"critical": 0, "serious": 1, "moderate": 2, "minor": 3}
@@ -35,6 +35,7 @@ class Diagnosis(Strict):
     summary: str = ""
     likely_cause: str = ""
     affected_functionality: str = ""
+    user_impact: str = ""
     severity: Severity | None = None
     confidence: float | None = Field(default=None, ge=0, le=1)
     repairs: list[str] = Field(default_factory=list)
@@ -61,6 +62,9 @@ class Finding(Strict):
     resolved_at: str = ""
     occurrences: int = 1
     issue_number: int | None = None
+    why: str = ""
+    manual: bool = False  # an observation a human must confirm
+    resolution: str = ""
     diagnosis: Diagnosis | None = None
 
 
@@ -106,6 +110,12 @@ class TLSResult(Strict):
     error: str = ""
 
 
+class ThirdParty(Strict):
+    host: str
+    tracker: bool
+    pages: list[str]
+
+
 class TargetRun(Strict):
     id: str
     name: str
@@ -122,6 +132,7 @@ class TargetRun(Strict):
     resolved: list[Finding] = Field(default_factory=list)
     errors: list[str] = Field(default_factory=list)
     suppressed: int = 0
+    third_parties: list[ThirdParty] = Field(default_factory=list)
 
 
 class AISummary(Strict):
@@ -130,6 +141,8 @@ class AISummary(Strict):
     calls: int = 0
     diagnosed: int = 0
     cached: int = 0
+    tokens_in: int = 0
+    tokens_out: int = 0
     reason: str = ""
 
 
@@ -179,7 +192,7 @@ class Event(Strict):
     at: str
     run_id: str
     target: str
-    type: Literal["new", "resolved", "recurred", "visual-change", "issue-opened"]
+    type: Literal["new", "resolved", "recurred", "visual-change", "issue-opened", "dependency-change"]
     title: str
     severity: Severity | None = None
     finding_id: str = ""
@@ -201,3 +214,4 @@ class Record(Strict):
 class State(Strict):
     schema_version: int = SCHEMA_VERSION
     targets: dict[str, dict[str, Record]] = Field(default_factory=dict)
+    dependencies: dict[str, list[str]] = Field(default_factory=dict)

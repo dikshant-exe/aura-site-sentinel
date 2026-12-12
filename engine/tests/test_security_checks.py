@@ -48,3 +48,12 @@ def test_median_is_a_real_run() -> None:
     assert (chosen.scores["performance"], chosen.runs) == (90, 3)
     failed = LighthouseResult(page="/", error="boom")
     assert median_result([failed]).error == "boom"
+
+
+def test_trust_helpers() -> None:
+    from aura.checks.trust import is_tracker, is_weak_alt
+
+    assert is_tracker("www.google-analytics.com") and not is_tracker("example.com")
+    assert not is_tracker("notgoogle-analytics.com")
+    assert is_weak_alt("photo.jpg") and is_weak_alt("IMG_1234") and is_weak_alt("image")
+    assert not is_weak_alt("") and not is_weak_alt("A red bicycle leaning on a wall")

@@ -13,6 +13,23 @@ from pathlib import Path
 from .models import Category, Evidence, Finding, Severity
 from .security import redact
 
+WHY_BY_CATEGORY = {
+    "health": "Visitors may see a broken or incomplete page.",
+    "accessibility": "People using a keyboard or assistive technology may be unable to use this part of the page.",
+    "performance": "Slow or unstable pages lose visitors and rank lower in search.",
+    "security": "Weak protections make attacks on the site or its visitors easier.",
+    "seo": "Search engines and link previews may present this page poorly.",
+    "trust": "Visitors may not be able to tell how the site handles their information.",
+}
+WHY = {
+    "page-unavailable": "Visitors cannot use this page at all.",
+    "broken-link": "Visitors who follow the link reach an error page.",
+    "tls-invalid": "Browsers warn visitors away from the site.",
+    "tls-expiring": "When the certificate expires browsers will warn visitors away.",
+    "private-address-contact": "The scanned site made the scanner connect to an internal network address, "
+    "which can be used to probe private systems.",
+}
+
 
 def now() -> str:
     return datetime.now(UTC).isoformat(timespec="seconds").replace("+00:00", "Z")
@@ -44,6 +61,8 @@ def make_finding(
     selector: str = "",
     help_url: str = "",
     verified: bool = False,
+    why: str = "",
+    manual: bool = False,
 ) -> Finding:
     items = [
         Evidence(id=f"E{i}", kind=kind, detail=redact(detail)[:600])
@@ -62,6 +81,8 @@ def make_finding(
         remediation=remediation,
         help_url=help_url,
         verified=verified,
+        why=why or WHY.get(rule) or WHY_BY_CATEGORY[category],
+        manual=manual,
     )
 
 

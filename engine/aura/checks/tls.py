@@ -52,7 +52,7 @@ def tls_findings(target: str, url: str, result: TLSResult, warn_days: int) -> li
         return [
             make_finding(
                 target, "security", "tls-invalid", f"TLS certificate for {result.host} is not valid",
-                "critical", "/", url, [("tls", f"Verification failed: {result.error}")],
+                "critical", "TLS", url, [("tls", f"Verification failed: {result.error}")],
                 "Install a certificate from a trusted authority that matches the host name.",
                 verified=True,
             )
@@ -61,7 +61,7 @@ def tls_findings(target: str, url: str, result: TLSResult, warn_days: int) -> li
         return [
             make_finding(
                 target, "security", "tls-expiring", f"TLS certificate for {result.host} expires soon",
-                "critical" if result.days_remaining < 3 else "serious", "/", url,
+                "critical" if result.days_remaining < 3 else "serious", "TLS", url,
                 [("tls", f"Expires {result.expires_at} ({result.days_remaining} days left)")],
                 "Renew the certificate and enable automatic renewal.", verified=True,
             )

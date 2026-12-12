@@ -10,12 +10,13 @@ import urllib.request
 from collections.abc import Iterator
 from datetime import UTC, datetime
 from pathlib import Path
+from urllib.parse import urljoin
 
 from playwright.sync_api import Browser, sync_playwright
 
 from .ai import Diagnoser
 from .checks.accessibility import load_axe
-from .checks.browser import crawl
+from .checks.browser import crawl, status_of
 from .checks.lighthouse import median_result, performance_findings, run_lighthouse
 from .checks.tls import inspect_tls, tls_findings
 from .checks.visual import visual_check
@@ -51,10 +52,28 @@ def not_deployed_yet(url: str) -> bool:
         return False
 
 
+def find_removed(
+    browser: Browser, history: History, target: Target, base: str, crawled: set[str]
+) -> set[str]:
+    """Pages with open findings that were not visited and now answer 404 or 410."""
+    candidates = history.open_pages(target.id) - crawled - {"TLS"}
+    if not candidates:
+        return set()
+    context = browser.new_context()
+    try:
+        live = target.kind == "live"
+        return {
+            page for page in candidates
+            if status_of(context.request, urljoin(base, page.lstrip("/")), public_only=live) in (404, 410)
+        }
+    finally:
+        context.close()
+
+
 def scan_target(
     root: Path, data_dir: Path, config: Config, target: Target, history: History,
     browser: Browser, chrome: str, base: str, axe: str,
-) -> tuple[TargetRun, set[str]]:
+) -> tuple[TargetRun, set[str], set[str]]:
     display = DEMO_ORIGIN if target.kind == "demo" else ""
 
     def shown(text: str) -> str:
@@ -63,7 +82,9 @@ def scan_target(
     result = TargetRun(id=target.id, name=target.name, kind=target.kind, base_url=shown(base))
     crawled = crawl(browser, target, base, shown, axe, delay=0.05 if display else 0.5)
     result.pages, result.findings, result.errors = crawled.pages, crawled.findings, crawled.errors
+    result.third_parties = crawled.third_parties
     result.available = any(p.ok for p in crawled.pages)
+    gone = find_removed(browser, history, target, base, {p.path for p in crawled.pages})
     completed = crawled.completed
 
     result.tls = inspect_tls(base)
@@ -71,7 +92,7 @@ def scan_target(
         result.tls.host = ""
     result.findings += tls_findings(target.id, shown(base), result.tls, config.thresholds.tls_expiry_days)
     if crawled.security_checked and (not result.tls.applicable or result.tls.valid is not None):
-        completed.add("security:/")
+        completed.add("security:TLS")
 
     for path, url in list(crawled.urls.items())[: target.lighthouse_pages]:
         measured = median_result(
@@ -95,7 +116,7 @@ def scan_target(
     today = datetime.now(UTC).date()
     result.findings, result.suppressed = apply_ignores(result.findings, target.ignore, today)
     result.errors = [redact(shown(e)) for e in result.errors]
-    return result, completed
+    return result, completed, gone
 
 
 def run_pipeline(
@@ -138,7 +159,7 @@ def run_pipeline(
                                 state="skipped", note=skip,
                             ))
                             continue
-                        result, completed = scan_target(
+                        result, completed, gone = scan_target(
                             root, data_dir, config, target, history, browser, chrome, base, axe
                         )
                 except Exception as exc:  # one broken target must not lose the others
@@ -150,6 +171,9 @@ def run_pipeline(
                     ))
                     continue
                 history.reconcile(result, completed, run.run_id, now())
+                history.resolve_removed(result, gone, run.run_id, now())
+                if "health:/" in completed:
+                    history.track_dependencies(result, run.run_id, now())
                 history.carried_over(result, completed)
                 run.targets.append(result)
                 log("target.scanned", target=target.id, findings=len(result.findings),

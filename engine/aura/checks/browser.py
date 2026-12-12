@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import contextlib
+import ipaddress
 import time
 from collections import deque
 from collections.abc import Callable
@@ -25,12 +26,13 @@ from playwright.sync_api import Error as PlaywrightError
 
 from ..config import Target
 from ..log import log
-from ..models import Finding, PageResult
+from ..models import Finding, PageResult, ThirdParty
 from ..security import UnsafeURLError, strip_query, validate_url
 from ..util import make_finding, stable
 from .accessibility import axe_findings, keyboard_findings, run_axe
 from .headers import header_findings
 from .seo import SEO_JS, seo_findings, site_findings
+from .trust import TRUST_JS, finalize, page_findings
 
 NAV_TIMEOUT = 30_000
 Shown = Callable[[str], str]
@@ -44,6 +46,11 @@ class CrawlResult:
     urls: dict[str, str] = field(default_factory=dict)  # page path -> real URL of loaded pages
     errors: list[str] = field(default_factory=list)
     security_checked: bool = False
+    third: dict[str, set[str]] = field(default_factory=dict)
+    third_parties: list[ThirdParty] = field(default_factory=list)
+    base_info: dict[str, Any] | None = None
+    consent: bool = False
+    forms: int = 0
 
 
 def base_dir(base: str) -> str:
@@ -70,15 +77,24 @@ class Signals:
     console: list[str] = field(default_factory=list)
     exceptions: list[str] = field(default_factory=list)
     failed: list[tuple[str, str]] = field(default_factory=list)
+    hosts: set[str] = field(default_factory=set)
+    private: list[str] = field(default_factory=list)
 
 
-def attach(page: Page, signals: Signals) -> None:
+def attach(page: Page, signals: Signals, public_only: bool = False, own_host: str = "") -> None:
     def on_console(message: ConsoleMessage) -> None:
         # Resource failures are reported separately with their URL and status.
         if message.type == "error" and not message.text.startswith("Failed to load resource"):
             signals.console.append(message.text)
 
     def on_response(response: Response) -> None:
+        if public_only:
+            # Detects DNS rebinding: the connection really went to a non-public address.
+            with contextlib.suppress(PlaywrightError, ValueError, KeyError, TypeError):
+                address = response.server_addr()
+                ip = address["ipAddress"].strip("[]").split("%")[0] if address else ""
+                if ip and not ipaddress.ip_address(ip).is_global:
+                    signals.private.append(urlsplit(response.url).hostname or "unknown host")
         if response.status >= 400 and not response.request.is_navigation_request():
             signals.failed.append((strip_query(response.url), f"HTTP {response.status}"))
 
@@ -87,6 +103,12 @@ def attach(page: Page, signals: Signals) -> None:
         if "ERR_ABORTED" not in reason:
             signals.failed.append((strip_query(request.url), reason))
 
+    def on_request(request: Request) -> None:
+        host = urlsplit(request.url).hostname
+        if host and host != own_host:
+            signals.hosts.add(host)
+
+    page.on("request", on_request)
     page.on("console", on_console)
     page.on("pageerror", lambda exc: signals.exceptions.append(str(exc)))
     page.on("response", on_response)
@@ -169,22 +191,28 @@ def crawl(
     seen = {base}
     links_seen: dict[str, tuple[int | None, str]] = {}
     context = browser.new_context(viewport={"width": 1366, "height": 850})
-    if target.kind == "live":
+    live = target.kind == "live"
+    own_host = urlsplit(base).hostname or ""
+    deadline = time.monotonic() + target.max_seconds
+    if live:
         guard(context)
     try:
         while queue and len(result.pages) < target.max_pages:
+            if time.monotonic() > deadline:
+                result.errors.append(f"scan time limit of {target.max_seconds}s reached; pages skipped")
+                break
             url = queue.popleft()
             path = page_path(base, url)
             page = context.new_page()
             signals = Signals()
-            attach(page, signals)
+            attach(page, signals, live, own_host)
             started = time.monotonic()
             response, error = load(page, url)
             if response is None or response.status >= 400:
                 page.close()
                 time.sleep(2)  # confirm before calling it a failure
                 page, signals = context.new_page(), Signals()
-                attach(page, signals)
+                attach(page, signals, live, own_host)
                 started = time.monotonic()
                 response, error = load(page, url)
             elapsed = int((time.monotonic() - started) * 1000)
@@ -207,11 +235,13 @@ def crawl(
             result.pages.append(record)
             result.urls[path] = url
             health_ok = False
-            if url == base:
-                try:
-                    check_headers(result, target, url, shown, page, response)
-                except PlaywrightError as exc:
-                    result.errors.append(f"security headers check failed: {str(exc).splitlines()[0]}")
+            check_redirects(result, target, path, url, shown, response)
+            try:
+                check_headers(result, target, path, url, shown, page, response)
+            except PlaywrightError as exc:
+                result.errors.append(f"security headers check failed on {path}: {str(exc).splitlines()[0]}")
+            for host in signals.hosts:
+                result.third.setdefault(host, set()).add(path)
             try:
                 record.title = page.title()[:200]
                 links = inspect_page(result, target, base, path, url, shown, page, signals)
@@ -237,6 +267,16 @@ def crawl(
             except PlaywrightError as exc:
                 result.errors.append(f"accessibility check failed on {path}: {str(exc).splitlines()[0]}")
             try:
+                info = page.evaluate(TRUST_JS)
+                result.findings += page_findings(target.id, path, shown(url), info, shown)
+                result.forms += int(info["forms"])
+                result.consent = result.consent or bool(info["consent"])
+                if url == base:
+                    result.base_info = info
+                result.completed.add(f"trust:{path}")
+            except PlaywrightError as exc:
+                result.errors.append(f"trust check failed on {path}: {str(exc).splitlines()[0]}")
+            try:
                 result.findings += seo_findings(target.id, path, shown(url), page.evaluate(SEO_JS))
                 if url == base:
                     lookup = partial(status_of, context.request, public_only=target.kind == "live")
@@ -253,13 +293,40 @@ def crawl(
                 result.errors.append(f"mobile check failed on {path}: {str(exc).splitlines()[0]}")
             log("page.checked", target=target.id, page=path, status=status)
             time.sleep(delay)
+        if result.pages:
+            lookup = partial(status_of, context.request, public_only=live)
+            extra, result.third_parties = finalize(
+                target.id, base, shown, result.base_info, result.consent, result.forms, result.third, lookup
+            )
+            result.findings += extra
+            if result.base_info is not None:
+                result.completed.add("trust:/")
     finally:
         context.close()
     return result
 
 
+def check_redirects(
+    result: CrawlResult, target: Target, path: str, url: str, shown: Shown, response: Response
+) -> None:
+    hops: list[str] = []
+    request = response.request
+    while request.redirected_from:
+        request = request.redirected_from
+        hops.append(shown(strip_query(request.url)))
+    if len(hops) >= 3:
+        result.findings.append(make_finding(
+            target.id, "health", "redirect-chain", f"Long redirect chain for {path}", "moderate", path,
+            shown(url),
+            [("redirects", " -> ".join(reversed(hops)) + " -> " + shown(strip_query(url)))],
+            "Link directly to the final address and collapse the redirects into one hop.",
+            key="redirect-chain", verified=True,
+            why="Every redirect adds delay and a chance of failure before the page appears.",
+        ))
+
+
 def check_headers(
-    result: CrawlResult, target: Target, url: str, shown: Shown, page: Page, response: Response
+    result: CrawlResult, target: Target, path: str, url: str, shown: Shown, page: Page, response: Response
 ) -> None:
     info = page.evaluate("""() => ({
         csp: document.querySelector('meta[http-equiv="Content-Security-Policy" i]')?.content || '',
@@ -271,8 +338,9 @@ def check_headers(
     cookies = [h["value"] for h in response.headers_array() if h["name"].lower() == "set-cookie"]
     result.findings += header_findings(
         target.id, shown(url), response.all_headers(), cookies, info["csp"], info["insecure"],
-        https=url.startswith("https://"),
+        https=url.startswith("https://"), page=path,
     )
+    result.completed.add(f"security:{path}")
     result.security_checked = True
 
 
@@ -280,6 +348,14 @@ def inspect_page(
     result: CrawlResult, target: Target, base: str, path: str, url: str, shown: Shown,
     page: Page, signals: Signals,
 ) -> list[str]:
+    for host in dict.fromkeys(signals.private):
+        result.findings.append(make_finding(
+            target.id, "security", "private-address-contact", f"{host} resolved to a non-public address",
+            "critical", path, shown(url),
+            [("network", f"The browser connected to {host} and the server address was private or internal")],
+            "Check the DNS records for this host. AURA only monitors public websites.",
+            key=host, verified=True,
+        ))
     for kind, messages, rule, title in (
         ("exception", signals.exceptions, "js-exception", "Uncaught JavaScript exception"),
         ("console", signals.console, "console-error", "JavaScript console error"),
