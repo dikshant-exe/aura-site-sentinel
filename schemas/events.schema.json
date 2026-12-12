@@ -48,7 +48,8 @@
             "resolved",
             "recurred",
             "visual-change",
-            "issue-opened"
+            "issue-opened",
+            "dependency-change"
           ],
           "title": "Type",
           "type": "string"

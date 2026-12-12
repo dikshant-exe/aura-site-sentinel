@@ -90,3 +90,17 @@ def test_dependency_changes_are_events(tmp_path: Path) -> None:
     kinds = [e.title for e in history.events.events if e.type == "dependency-change"]
     assert any("google-analytics" in m and "tracker" in m for m in kinds)
     assert any("no longer used" in m for m in kinds)
+
+
+def test_feed_lists_only_live_events(tmp_path: Path, finding) -> None:  # type: ignore[no-untyped-def]
+    from aura.feed import build_feed
+    from aura.models import Events
+
+    live, demo = target_with(finding), target_with(finding, kind="demo")
+    demo.id = "demo"
+    run = Run(run_id="1", started_at="x", finished_at="x", targets=[live, demo])
+    base = {"at": "2026-12-12T01:00:00+00:00", "run_id": "1", "type": "new", "title": "<b>Oops</b>",
+            "finding_id": "abc"}
+    events = Events.model_validate({"events": [{**base, "target": "site"}, {**base, "target": "demo"}]})
+    xml = build_feed(run, events, "https://x.example/aura/")
+    assert xml.count("<item>") == 1 and "&lt;b&gt;Oops" in xml and "#/findings?f=abc" in xml

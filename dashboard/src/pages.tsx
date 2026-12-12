@@ -1,7 +1,8 @@
 import { LineChart, Ring } from './charts';
 import { Badge, Card, Empty, FindingItem, FindingList, Stat } from './components';
 import { useEffect, useMemo, useState } from 'react';
-import { buildTargetConfig, bySeverity, formatTime, imagePath, matches, safeExternal, SEVERITIES, toCsv } from './data';
+import { buildTargetConfig, bySeverity, diffRuns, formatTime, imagePath, loadRun, matches, safeExternal, SEVERITIES, toCsv } from './data';
+import type { RunDiff } from './data';
 import type { Dataset, IndexEntry, TargetRun, TargetSummary } from './types';
 
 export interface PageProps { data: Dataset; target: TargetRun; focus?: string }
@@ -49,7 +50,7 @@ export function AllFindings({ data, focus }: PageProps) {
         </div>
         <div className="tools selects">
           {select('Severity', severity, setSeverity, [...SEVERITIES])}
-          {select('Category', category, setCategory, ['health', 'accessibility', 'performance', 'security', 'seo'])}
+          {select('Category', category, setCategory, ['health', 'accessibility', 'performance', 'security', 'seo', 'trust'])}
           {select('Status', status, setStatus, ['new', 'persistent', 'recurring'])}
         </div>
         <p className="muted" role="status">{shown.length} of {all.length} findings across all targets</p>
@@ -195,9 +196,17 @@ export function Health({ target }: PageProps) {
           : <p><Badge tone="critical">invalid</Badge> {tls.error}</p>}
       </Card>
       <Card title="Health and security findings">
-        <FindingList findings={target.findings.filter((f) => f.category === 'health' || f.category === 'security')}
+        <FindingList findings={target.findings.filter((f) => f.category === 'health' || f.category === 'security' || f.category === 'trust')}
           empty="No availability, console, network, link, rendering or certificate problems were observed." />
       </Card>
+      {(target.third_parties?.length ?? 0) > 0 && (
+        <Card title="Third-party services">
+          <p className="muted">Hosts this website loads resources from. Trackers are matched against a short built-in list.</p>
+          <ul>{target.third_parties?.map((d) => (
+            <li key={d.host}><code>{d.host}</code> <Badge tone={d.tracker ? 'moderate' : 'plain'}>{d.tracker ? 'tracker' : 'service'}</Badge> on {d.pages.length} page(s)</li>
+          ))}</ul>
+        </Card>
+      )}
       {target.errors.length > 0 && (
         <Card title="Checks that could not run"><ul>{target.errors.map((e, i) => <li key={i}>{e}</li>)}</ul></Card>
       )}
@@ -292,7 +301,7 @@ export function Diagnostics({ data, target }: PageProps) {
       <Card title="Z.ai GLM diagnosis" aside={<Badge tone={ai.status === 'ok' ? 'good' : 'moderate'}>{ai.status}</Badge>}>
         <p data-aura-dynamic>
           {ai.status === 'ok' || ai.status === 'partial'
-            ? `Model ${ai.model}: ${ai.calls} call(s), ${ai.diagnosed} new diagnosis(es), ${ai.cached} reused.`
+            ? `Model ${ai.model}: ${ai.calls} call(s), ${ai.diagnosed} new diagnosis(es), ${ai.cached} reused.${ai.tokens_in ? ` ${ai.tokens_in} input / ${ai.tokens_out ?? 0} output tokens.` : ''}`
             : 'AI diagnosis did not run. All test measurements are unaffected.'}
         </p>
         {ai.reason && <p className="muted" data-aura-dynamic>{ai.reason}</p>}
@@ -343,6 +352,8 @@ export function Activity({ data, target }: PageProps) {
   return (
     <Card title="Activity timeline">
       {events.length ? (
+        <>
+        <p><a href="./feed.xml">RSS feed</a></p>
         <ol className="timeline" data-aura-dynamic>
           {events.slice(0, 100).map((e, i) => (
             <li key={`${e.run_id}-${e.finding_id}-${i}`} className={e.type}>
@@ -352,6 +363,7 @@ export function Activity({ data, target }: PageProps) {
             </li>
           ))}
         </ol>
+        </>
       ) : <Empty title="No activity recorded">Events appear when findings are discovered, resolved or recur.</Empty>}
     </Card>
   );
@@ -384,6 +396,58 @@ export function Architecture() {
           <li><a href="./demo-site/">Browse the demonstration fixtures</a> that the demo target tests.</li>
         </ul>
       </Card>
+    </>
+  );
+}
+
+export function Compare({ data, target }: PageProps) {
+  const runs = data.history.filter((e) => e.targets.some((t) => t.id === target.id));
+  const [aId, setA] = useState(runs.length > 1 ? runs[runs.length - 2]?.run_id ?? '' : '');
+  const [bId, setB] = useState(runs[runs.length - 1]?.run_id ?? '');
+  const [state, setState] = useState<{ kind: 'idle' } | { kind: 'error'; message: string } | { kind: 'ready'; diff: RunDiff }>({ kind: 'idle' });
+  useEffect(() => {
+    if (!aId || !bId) return;
+    let live = true;
+    Promise.all([loadRun(aId), loadRun(bId)]).then(
+      ([a, b]) => live && setState({ kind: 'ready', diff: diffRuns(a.targets.find((t) => t.id === target.id), b.targets.find((t) => t.id === target.id)) }),
+      (e: unknown) => live && setState({ kind: 'error', message: e instanceof Error ? e.message : String(e) }),
+    );
+    return () => { live = false; };
+  }, [aId, bId, target.id]);
+  if (runs.length < 2) return <Card><Empty title="Two runs are needed">Comparison becomes available after a second run is stored.</Empty></Card>;
+  const pick = (label: string, value: string, set: (v: string) => void) => (
+    <label>{label}{' '}
+      <select value={value} onChange={(e) => set(e.target.value)}>
+        {runs.map((r) => <option key={r.run_id} value={r.run_id}>{formatTime(r.finished_at)}</option>)}
+      </select>
+    </label>
+  );
+  const score = (id: string) => runs.find((r) => r.run_id === id)?.targets.find((t) => t.id === target.id)?.scores ?? {};
+  return (
+    <>
+      <Card title="Compare two runs">
+        <div className="tools">{pick('Earlier', aId, setA)}{pick('Later', bId, setB)}</div>
+        <p className="muted" data-aura-dynamic>
+          {['performance', 'accessibility', 'seo'].map((k) => `${k}: ${score(aId)[k] ?? '—'} → ${score(bId)[k] ?? '—'}`).join(' · ')}
+        </p>
+      </Card>
+      {state.kind === 'error' && <Card><div role="alert"><Empty title="Could not load a run">{state.message}</Empty></div></Card>}
+      {state.kind === 'ready' && (
+        <>
+          <Card title={`New in the later run (${state.diff.added.length})`}>
+            <FindingList findings={state.diff.added} empty="No new findings." />
+          </Card>
+          <Card title={`Resolved since the earlier run (${state.diff.resolved.length})`}>
+            <FindingList findings={state.diff.resolved} empty="Nothing was resolved." />
+          </Card>
+          <Card title={`Severity changed (${state.diff.changed.length})`}>
+            {state.diff.changed.length ? <ul>{state.diff.changed.map((c) => (
+              <li key={c.after.id}>{c.after.title}: <Badge tone={c.before.severity}>{c.before.severity}</Badge> → <Badge tone={c.after.severity}>{c.after.severity}</Badge></li>
+            ))}</ul> : <Empty title="No severity changes" />}
+            <p className="muted">{state.diff.unchanged} finding(s) unchanged.</p>
+          </Card>
+        </>
+      )}
     </>
   );
 }

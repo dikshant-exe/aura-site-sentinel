@@ -16,6 +16,7 @@ SECTIONS = {
     "diagnostics": "AI Diagnostics",
     "reports": "Historical Reports",
     "activity": "Activity Timeline",
+    "compare": "Compare Runs",
     "architecture": "Architecture and Documentation",
 }
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bySeverity, checkVersion, defaultTarget, formatTime, buildTargetConfig, hoursSince, imagePath, matches, parseRoute, safeExternal, toCsv } from './data';
+import { diffRuns, bySeverity, checkVersion, defaultTarget, formatTime, buildTargetConfig, hoursSince, imagePath, matches, parseRoute, safeExternal, toCsv } from './data';
 import type { Finding, TargetRun } from './types';
 
 describe('dashboard data helpers', () => {
@@ -48,5 +48,20 @@ describe('dashboard data helpers', () => {
   it('shows Nepal time', () => {
     expect(formatTime('2026-01-01T00:00:00Z')).toContain('05:45 NPT');
     expect(formatTime('nonsense')).toBe('—');
+  });
+});
+
+describe('diffRuns', () => {
+  const f = (id: string, severity: string) => ({ id, severity, title: id }) as Finding;
+  const run = (...findings: Finding[]) => ({ findings }) as unknown as TargetRun;
+  it('separates new, resolved, changed and unchanged findings', () => {
+    const diff = diffRuns(run(f('a', 'minor'), f('b', 'serious'), f('c', 'critical')), run(f('b', 'critical'), f('c', 'critical'), f('d', 'minor')));
+    expect(diff.added.map((x) => x.id)).toEqual(['d']);
+    expect(diff.resolved.map((x) => x.id)).toEqual(['a']);
+    expect(diff.changed.map((x) => x.after.id)).toEqual(['b']);
+    expect(diff.unchanged).toBe(1);
+  });
+  it('copes with a missing target', () => {
+    expect(diffRuns(undefined, run(f('x', 'minor'))).added).toHaveLength(1);
   });
 });

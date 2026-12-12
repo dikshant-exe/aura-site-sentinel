@@ -35,6 +35,7 @@ export function DiagnosisBlock({ finding }: { finding: Finding }) {
       <p>{d.summary}</p>
       <p><b>Likely cause.</b> {d.likely_cause}</p>
       <p><b>Affects.</b> {d.affected_functionality}</p>
+      {d.user_impact && <p><b>Visitor impact.</b> {d.user_impact}</p>}
       <b>Repairs</b><ul>{d.repairs.map((r, i) => <li key={i}>{r}</li>)}</ul>
       <b>How to verify</b><ul>{d.verification.map((r, i) => <li key={i}>{r}</li>)}</ul>
       <small>Based on evidence {d.evidence_ids.join(', ')}. Generated text: review before acting.</small>
@@ -67,6 +68,9 @@ export function FindingItem({ finding, open = false }: { finding: Finding; open?
         <Badge tone="plain">{finding.status}</Badge>
       </summary>
       <div className="body">
+        {finding.why && <p><b>Why it matters.</b> {finding.why}</p>}
+        {finding.manual && <p className="muted">Needs manual verification: this is an observation, not a confirmed fault.</p>}
+        {finding.resolution === 'page-removed' && <p className="muted">Closed because the page no longer exists (HTTP 404/410).</p>}
         <h4>Measured evidence</h4>
         <ul className="evidence">
           {finding.evidence.map((e) => <li key={e.id}><code>{e.id} · {e.kind}</code> {e.detail}</li>)}

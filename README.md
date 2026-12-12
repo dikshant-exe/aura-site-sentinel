@@ -13,16 +13,17 @@ AURA tests websites in a real browser, remembers what it found, asks a Z.ai GLM 
 | Area | What is measured |
 |---|---|
 | Website health | HTTP status and load failures (confirmed by retry), internal broken links, JavaScript errors, failed resources, broken images, blank pages, mobile overflow, viewport tag, TLS validity and expiry |
-| Security (passive) | CSP, HSTS, nosniff, framing, referrer policy, cookie attributes, mixed content |
+| Security (passive) | CSP, HSTS, nosniff, framing, referrer policy, cookie attributes and mixed content on every page; redirect chains; connections to private addresses (DNS rebinding) |
+| Trust (observations) | Privacy and terms links, trackers and third-party hosts, consent notice, weak image alt text, vague link text. These need a person to confirm and are not legal advice |
 | SEO | Title, description, h1, canonical, noindex, Open Graph tags, robots.txt and sitemap.xml |
 | Accessibility | All default axe-core rules, plus keyboard reachability, focus visibility and focus traps |
 | Performance | Lighthouse performance, accessibility, best practices and SEO; LCP, CLS, TBT, FCP; score regressions against the recent median |
 | Visual regression | Desktop and mobile screenshots compared with the previous run; unstable (dynamic) pages are labelled separately |
 | AI diagnosis | Likely cause, affected functionality, severity, confidence, repairs and verification steps, each citing recorded evidence |
-| Memory | New, persistent, recurring and resolved findings; run history; activity timeline |
+| Memory | New, persistent, recurring and resolved findings (also closed when a page returns 404/410); run history; activity timeline; third-party dependency changes; schema migrations |
 | GitHub | One issue per verified critical finding, no duplicates, comment when it stops reproducing |
 
-The dashboard has search and filters across all findings, shareable finding links, CSV and JSON export, light/dark themes and a generator for adding your own site.
+The dashboard has a Compare Runs page, an RSS feed (`feed.xml`) of activity for live sites, search and filters across all findings, shareable finding links, CSV and JSON export, light/dark themes and a generator for adding your own site.
 
 AURA never changes or merges code.
 
@@ -154,16 +155,15 @@ See [SECURITY.md](SECURITY.md). In short: secrets are only exposed to the scan s
 - Lighthouse results from shared CI runners vary. Live sites use the median of 3 runs.
 - Security checks are passive header and markup checks on the start page, not a penetration test.
 - Pages behind a login are not tested. Only links in the rendered DOM are followed.
-- A finding can only be resolved when its check runs again on that page; a removed page keeps its findings.
+- A finding is resolved when its check runs again on that page, or when the page answers 404/410.
+- Trust observations (consent, privacy links) are heuristics and can be wrong; they are marked for manual verification and never open issues.
 - Private addresses are blocked for configured URLs, page requests and link redirects, but not for browser-level redirects or Lighthouse. Only configure sites you trust.
 - Screenshots accumulate in the `aura-data` branch history.
 
 ## Roadmap
 
-- Authenticated page testing
-- Security header checks on every page
-- Closing findings for deleted pages
-- Notifications to chat or email
+- Authenticated page testing: deferred on purpose. Reports and evidence are published on a public site, so testing logged-in pages would publish private content. It needs private storage first.
+- Email notifications (webhook alerts exist)
 
 ## License
 

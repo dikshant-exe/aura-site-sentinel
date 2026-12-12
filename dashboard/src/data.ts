@@ -60,6 +60,34 @@ export function toCsv(findings: Finding[]): string {
     .map((r) => r.map(cell).join(',')).join('\r\n');
 }
 
+export const RUN_ID = /^[A-Za-z0-9_-]{1,80}$/;
+
+export async function loadRun(runId: string): Promise<Run> {
+  if (!RUN_ID.test(runId)) throw new Error('Invalid run id');
+  const run = await getJson<Run>(`./data/runs/${runId}.json`);
+  checkVersion(run);
+  return run;
+}
+
+export interface RunDiff {
+  added: Finding[]; resolved: Finding[]; changed: { before: Finding; after: Finding }[]; unchanged: number;
+}
+
+/** Compares the open findings of one target across two runs by fingerprint. */
+export function diffRuns(before: TargetRun | undefined, after: TargetRun | undefined): RunDiff {
+  const a = new Map((before?.findings ?? []).map((f) => [f.id, f]));
+  const b = new Map((after?.findings ?? []).map((f) => [f.id, f]));
+  const diff: RunDiff = { added: [], resolved: [], changed: [], unchanged: 0 };
+  for (const [id, f] of b) {
+    const old = a.get(id);
+    if (!old) diff.added.push(f);
+    else if (old.severity !== f.severity) diff.changed.push({ before: old, after: f });
+    else diff.unchanged += 1;
+  }
+  for (const [id, f] of a) if (!b.has(id)) diff.resolved.push(f);
+  return diff;
+}
+
 export function parseRoute(hash: string): { name: string; params: URLSearchParams } {
   const [name = '', query = ''] = hash.replace(/^#\/?/, '').split('?');
   return { name: name || 'home', params: new URLSearchParams(query) };

@@ -89,3 +89,23 @@ def test_overloaded_model_falls_back_and_stays_there(finding: Finding) -> None:
     assert diagnoser.diagnose(finding).model == "glm-4.5-flash"
     assert diagnoser.diagnose(finding).status == "ok"
     assert [s["body"]["model"] for s in sent][-2:] == ["glm-4.5-flash", "glm-4.5-flash"]
+
+
+def test_foreign_link_in_answer_is_rejected(finding: Finding) -> None:
+    evil = {**GOOD, "repairs": ["Run the fix from https://evil.example/patch.sh"]}
+    diagnoser, _ = make([(200, reply(evil))])
+    result = diagnoser.diagnose(finding)
+    assert result.status == "unavailable" and "link" in result.reason
+
+
+def test_confidence_is_capped_and_tokens_counted(finding: Finding) -> None:
+    content = json.dumps({**GOOD, "confidence": 1.0, "user_impact": "Visitors see an error"})
+    body = json.dumps({
+        "choices": [{"message": {"content": content}}],
+        "usage": {"prompt_tokens": 120, "completion_tokens": 45},
+    }).encode()
+    diagnoser, _ = make([(200, body)])
+    finding.verified = False
+    result = diagnoser.diagnose(finding)
+    assert result.confidence == 0.6 and result.user_impact == "Visitors see an error"
+    assert (diagnoser.summary.tokens_in, diagnoser.summary.tokens_out) == (120, 45)

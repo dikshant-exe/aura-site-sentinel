@@ -38,6 +38,16 @@
           ],
           "title": "Status",
           "type": "string"
+        },
+        "tokens_in": {
+          "default": 0,
+          "title": "Tokens In",
+          "type": "integer"
+        },
+        "tokens_out": {
+          "default": 0,
+          "title": "Tokens Out",
+          "type": "integer"
         }
       },
       "title": "AISummary",
@@ -131,6 +141,11 @@
           "title": "Summary",
           "type": "string"
         },
+        "user_impact": {
+          "default": "",
+          "title": "User Impact",
+          "type": "string"
+        },
         "verification": {
           "items": {
             "type": "string"
@@ -178,7 +193,8 @@
             "accessibility",
             "performance",
             "security",
-            "seo"
+            "seo",
+            "trust"
           ],
           "title": "Category",
           "type": "string"
@@ -232,6 +248,11 @@
           "title": "Last Seen",
           "type": "string"
         },
+        "manual": {
+          "default": false,
+          "title": "Manual",
+          "type": "boolean"
+        },
         "occurrences": {
           "default": 1,
           "title": "Occurrences",
@@ -243,6 +264,11 @@
         },
         "remediation": {
           "title": "Remediation",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "",
+          "title": "Resolution",
           "type": "string"
         },
         "resolved_at": {
@@ -292,6 +318,11 @@
           "default": false,
           "title": "Verified",
           "type": "boolean"
+        },
+        "why": {
+          "default": "",
+          "title": "Why",
+          "type": "string"
         }
       },
       "required": [
@@ -574,6 +605,13 @@
           "title": "Suppressed",
           "type": "integer"
         },
+        "third_parties": {
+          "items": {
+            "$ref": "#/$defs/ThirdParty"
+          },
+          "title": "Third Parties",
+          "type": "array"
+        },
         "tls": {
           "$ref": "#/$defs/TLSResult"
         },
@@ -592,6 +630,33 @@
         "base_url"
       ],
       "title": "TargetRun",
+      "type": "object"
+    },
+    "ThirdParty": {
+      "additionalProperties": false,
+      "properties": {
+        "host": {
+          "title": "Host",
+          "type": "string"
+        },
+        "pages": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Pages",
+          "type": "array"
+        },
+        "tracker": {
+          "title": "Tracker",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "host",
+        "tracker",
+        "pages"
+      ],
+      "title": "ThirdParty",
       "type": "object"
     },
     "VisualResult": {

@@ -37,6 +37,9 @@ def main(argv: list[str] | None = None) -> int:
     issues.add_argument("--data", type=Path, default=Path("data"))
     notify = sub.add_parser("notify", help="send a webhook alert for new critical problems")
     notify.add_argument("--data", type=Path, default=Path("data"))
+    feed = sub.add_parser("feed", help="write an RSS feed of activity")
+    feed.add_argument("--data", type=Path, default=Path("data"))
+    feed.add_argument("--site-url", default=os.environ.get("SITE_URL", "http://localhost:8000/"))
     schema = sub.add_parser("schema", help="write JSON Schemas")
     schema.add_argument("--out", type=Path, default=Path("schemas"))
     validate = sub.add_parser("validate", help="validate stored history against the schemas")
@@ -62,6 +65,11 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{len(files)} history files are valid")
         return 0
 
+    if args.command == "feed":
+        from .feed import write_feed
+
+        print(write_feed(args.data, args.site_url))
+        return 0
     if args.command == "notify":
         url = os.environ.get("AURA_WEBHOOK_URL", "")
         if not url:

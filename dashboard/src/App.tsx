@@ -3,7 +3,7 @@ import { Badge, Card, Empty } from './components';
 import { defaultTarget, formatTime, hoursSince, loadDataset, NoData, parseRoute, STALE_HOURS } from './data';
 import { applyTheme, getTheme, nextTheme } from './theme';
 import { Landing } from './Landing';
-import { Accessibility, Activity, AllFindings, Architecture, Diagnostics, Health, Overview, Performance, Reports, Visual } from './pages';
+import { Accessibility, Activity, AllFindings, Architecture, Compare, Diagnostics, Health, Overview, Performance, Reports, Visual } from './pages';
 import type { Dataset } from './types';
 
 const SECTIONS = [
@@ -16,6 +16,7 @@ const SECTIONS = [
   ['diagnostics', 'AI Diagnostics', Diagnostics],
   ['reports', 'Historical Reports', Reports],
   ['activity', 'Activity Timeline', Activity],
+  ['compare', 'Compare Runs', Compare],
   ['architecture', 'Architecture and Documentation', Architecture],
 ] as const;
 

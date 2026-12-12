@@ -97,6 +97,8 @@ jobs:
         env:
           AURA_WEBHOOK_URL: ${{ secrets.AURA_WEBHOOK_URL }}
         run: aura notify
+      - name: Write RSS feed
+        run: aura feed --site-url "https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/"
       - name: Persist history to the aura-data branch
         run: |
           if git ls-remote --exit-code --heads origin aura-data >/dev/null; then
@@ -151,6 +153,18 @@ jobs:
           export BASE_PATH="/${GITHUB_REPOSITORY#*/}/"
           export SITE_URL="https://${GITHUB_REPOSITORY_OWNER}.github.io${BASE_PATH}"
           scripts/assemble_site.sh data
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Smoke test the built site before it replaces the live one
+        run: |
+          pip install -e .
+          python -m playwright install --with-deps chromium
+          name="${GITHUB_REPOSITORY#*/}"
+          mkdir -p ../stage && ln -sfn "$PWD/dist" "../stage/${name}"
+          python -m http.server 8123 --bind 127.0.0.1 --directory ../stage >/dev/null 2>&1 &
+          sleep 2
+          python scripts/smoke.py "http://127.0.0.1:8123/${name}/"
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: dist

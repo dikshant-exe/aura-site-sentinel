@@ -168,6 +168,13 @@
           "title": "Max Pages",
           "type": "integer"
         },
+        "max_seconds": {
+          "default": 900,
+          "maximum": 3000,
+          "minimum": 30,
+          "title": "Max Seconds",
+          "type": "integer"
+        },
         "name": {
           "title": "Name",
           "type": "string"

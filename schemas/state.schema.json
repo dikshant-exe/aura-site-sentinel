@@ -88,6 +88,11 @@
           "title": "Summary",
           "type": "string"
         },
+        "user_impact": {
+          "default": "",
+          "title": "User Impact",
+          "type": "string"
+        },
         "verification": {
           "items": {
             "type": "string"
@@ -135,7 +140,8 @@
             "accessibility",
             "performance",
             "security",
-            "seo"
+            "seo",
+            "trust"
           ],
           "title": "Category",
           "type": "string"
@@ -189,6 +195,11 @@
           "title": "Last Seen",
           "type": "string"
         },
+        "manual": {
+          "default": false,
+          "title": "Manual",
+          "type": "boolean"
+        },
         "occurrences": {
           "default": 1,
           "title": "Occurrences",
@@ -200,6 +211,11 @@
         },
         "remediation": {
           "title": "Remediation",
+          "type": "string"
+        },
+        "resolution": {
+          "default": "",
+          "title": "Resolution",
           "type": "string"
         },
         "resolved_at": {
@@ -249,6 +265,11 @@
           "default": false,
           "title": "Verified",
           "type": "boolean"
+        },
+        "why": {
+          "default": "",
+          "title": "Why",
+          "type": "string"
         }
       },
       "required": [
@@ -292,6 +313,16 @@
   },
   "additionalProperties": false,
   "properties": {
+    "dependencies": {
+      "additionalProperties": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "title": "Dependencies",
+      "type": "object"
+    },
     "schema_version": {
       "default": 1,
       "title": "Schema Version",
