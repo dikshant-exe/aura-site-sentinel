@@ -1,11 +1,11 @@
 {
  "schema_version": 1,
- "run_id": "20261212T042609199Z",
- "started_at": "2026-12-12T04:26:09Z",
- "finished_at": "2026-12-12T04:30:15Z",
+ "run_id": "20261212T090256109Z",
+ "started_at": "2026-12-12T09:02:56Z",
+ "finished_at": "2026-12-12T09:04:33Z",
  "trigger": "push",
- "commit": "a44715b4c181",
- "run_url": "https://github.com/dikshant-exe/aura-site-sentinel/actions/runs/48930447679",
+ "commit": "97ced997bd11",
+ "run_url": "https://github.com/dikshant-exe/aura-site-sentinel/actions/runs/48955308794",
  "targets": [
   {
    "id": "demo-lab",
@@ -20,7 +20,7 @@
      "path": "/",
      "url": "demo://fixtures/",
      "http_status": 200,
-     "load_ms": 533,
+     "load_ms": 529,
      "title": "AURA demo lab",
      "ok": true,
      "error": "",
@@ -30,7 +30,7 @@
      "path": "/accessibility.html",
      "url": "demo://fixtures/accessibility.html",
      "http_status": 200,
-     "load_ms": 515,
+     "load_ms": 517,
      "title": "Demo: accessibility faults",
      "ok": true,
      "error": "",
@@ -50,7 +50,7 @@
      "path": "/mobile.html",
      "url": "demo://fixtures/mobile.html",
      "http_status": 200,
-     "load_ms": 513,
+     "load_ms": 516,
      "title": "Demo: mobile layout fault",
      "ok": true,
      "error": "",
@@ -68,11 +68,11 @@
       "seo": 100
      },
      "metrics": {
-      "lcp_ms": 751.835,
+      "lcp_ms": 750.915,
       "cls": 0.0,
       "tbt_ms": 0.0,
-      "fcp_ms": 751.835,
-      "si_ms": 751.835
+      "fcp_ms": 750.915,
+      "si_ms": 750.915
      },
      "version": "13.8.0",
      "error": "",
@@ -85,14 +85,14 @@
       "performance": 100,
       "accessibility": 61,
       "best-practices": 100,
-      "seo": 82
+      "seo": 73
      },
      "metrics": {
-      "lcp_ms": 751.155,
+      "lcp_ms": 752.26,
       "cls": 0.0,
       "tbt_ms": 0.0,
-      "fcp_ms": 751.155,
-      "si_ms": 751.155
+      "fcp_ms": 752.26,
+      "si_ms": 752.26
      },
      "version": "13.8.0",
      "error": "",
@@ -124,7 +124,7 @@
      "page": "/accessibility.html",
      "viewport": "desktop",
      "status": "unchanged",
-     "diff_ratio": 0.0,
+     "diff_ratio": 0.00837,
      "current": "visual/demo-lab/296214107bafac6a-desktop.webp",
      "previous": "",
      "diff": "",
@@ -133,11 +133,11 @@
     {
      "page": "/accessibility.html",
      "viewport": "mobile",
-     "status": "unchanged",
-     "diff_ratio": 0.0,
+     "status": "changed",
+     "diff_ratio": 0.02605,
      "current": "visual/demo-lab/296214107bafac6a-mobile.webp",
-     "previous": "",
-     "diff": "",
+     "previous": "visual/demo-lab/296214107bafac6a-mobile-previous.webp",
+     "diff": "visual/demo-lab/296214107bafac6a-mobile-diff.webp",
      "note": ""
     },
     {
@@ -212,10 +212,13 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:55:52Z",
-     "last_seen": "2026-12-12T04:26:33Z",
+     "last_seen": "2026-12-12T09:03:20Z",
      "resolved_at": "",
-     "occurrences": 5,
+     "occurrences": 6,
      "issue_number": null,
+     "why": "Weak protections make attacks on the site or its visitors easier.",
+     "manual": false,
+     "resolution": "",
      "diagnosis": {
       "status": "ok",
       "reason": "",
@@ -224,6 +227,7 @@
       "summary": "The website does not implement a Content Security Policy (CSP), which is a security measure to prevent cross-site scripting (XSS) and other code injection attacks.",
       "likely_cause": "The website is missing a Content-Security-Policy header in the HTTP response or a meta tag in the HTML document.",
       "affected_functionality": "Security - The website is more vulnerable to XSS attacks and data injection.",
+      "user_impact": "",
       "severity": "moderate",
       "confidence": 1.0,
       "repairs": [
@@ -262,10 +266,13 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:55:52Z",
-     "last_seen": "2026-12-12T04:26:33Z",
+     "last_seen": "2026-12-12T09:03:20Z",
      "resolved_at": "",
-     "occurrences": 5,
+     "occurrences": 6,
      "issue_number": null,
+     "why": "Weak protections make attacks on the site or its visitors easier.",
+     "manual": false,
+     "resolution": "",
      "diagnosis": null
     },
     {
@@ -289,10 +296,13 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:55:52Z",
-     "last_seen": "2026-12-12T04:26:33Z",
+     "last_seen": "2026-12-12T09:03:20Z",
      "resolved_at": "",
-     "occurrences": 5,
+     "occurrences": 6,
      "issue_number": null,
+     "why": "Weak protections make attacks on the site or its visitors easier.",
+     "manual": false,
+     "resolution": "",
      "diagnosis": null
     },
     {
@@ -316,10 +326,13 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:55:52Z",
-     "last_seen": "2026-12-12T04:26:33Z",
+     "last_seen": "2026-12-12T09:03:20Z",
      "resolved_at": "",
-     "occurrences": 5,
+     "occurrences": 6,
      "issue_number": null,
+     "why": "Weak protections make attacks on the site or its visitors easier.",
+     "manual": false,
+     "resolution": "",
      "diagnosis": null
     },
     {
@@ -348,10 +361,13 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-12T04:26:33Z",
+     "last_seen": "2026-12-12T09:03:20Z",
      "resolved_at": "",
-     "occurrences": 7,
+     "occurrences": 8,
      "issue_number": null,
+     "why": "Visitors who follow the link reach an error page.",
+     "manual": false,
+     "resolution": "",
      "diagnosis": {
       "status": "ok",
       "reason": "",
@@ -360,6 +376,7 @@
       "summary": "A broken internal link to /missing-page.html was found on the homepage",
       "likely_cause": "The target page /missing-page.html has been deleted or moved without updating the link on the homepage",
       "affected_functionality": "Navigation from the homepage to the missing page",
+      "user_impact": "",
       "severity": "serious",
       "confidence": 1.0,
       "repairs": [
@@ -398,10 +415,13 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-12T04:18:42Z",
-     "last_seen": "2026-12-12T04:26:33Z",
+     "last_seen": "2026-12-12T09:03:20Z",
      "resolved_at": "",
-     "occurrences": 2,
+     "occurrences": 3,
      "issue_number": null,
+     "why": "Search engines and link previews may present this page poorly.",
+     "manual": false,
+     "resolution": "",
      "diagnosis": null
     },
     {
@@ -425,10 +445,13 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-12T04:18:42Z",
-     "last_seen": "2026-12-12T04:26:33Z",
+     "last_seen": "2026-12-12T09:03:20Z",
      "resolved_at": "",
-     "occurrences": 2,
+     "occurrences": 3,
      "issue_number": null,
+     "why": "Search engines and link previews may present this page poorly.",
+     "manual": false,
+     "resolution": "",
      "diagnosis": null
     },
     {
@@ -452,10 +475,13 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-12T04:18:42Z",
-     "last_seen": "2026-12-12T04:26:33Z",
+     "last_seen": "2026-12-12T09:03:20Z",
      "resolved_at": "",
-     "occurrences": 2,
+     "occurrences": 3,
      "issue_number": null,
+     "why": "Search engines and link previews may present this page poorly.",
+     "manual": false,
+     "resolution": "",
      "diagnosis": null
     },
     {
@@ -479,10 +505,147 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-12T04:18:42Z",
-     "last_seen": "2026-12-12T04:26:33Z",
+     "last_seen": "2026-12-12T09:03:20Z",
      "resolved_at": "",
-     "occurrences": 2,
+     "occurrences": 3,
      "issue_number": null,
+     "why": "Search engines and link previews may present this page poorly.",
+     "manual": false,
+     "resolution": "",
+     "diagnosis": null
+    },
+    {
+     "id": "fe9a37c5ccbe4925",
+     "category": "security",
+     "rule": "missing-csp",
+     "title": "No Content-Security-Policy",
+     "severity": "moderate",
+     "page": "/accessibility.html",
+     "url": "demo://fixtures/accessibility.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "header",
+       "detail": "No CSP response header or meta tag"
+      }
+     ],
+     "remediation": "Add a Content-Security-Policy that only allows the sources the site needs.",
+     "help_url": "",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-12T09:03:20Z",
+     "last_seen": "2026-12-12T09:03:20Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "why": "Weak protections make attacks on the site or its visitors easier.",
+     "manual": false,
+     "resolution": "",
+     "diagnosis": {
+      "status": "unavailable",
+      "reason": "HTTP 429 {\"error\":{\"code\":\"1305\",\"message\":\"The service may be temporarily overloaded, please try again later\"}}",
+      "model": "",
+      "generated_at": "2026-12-12T09:04:33Z",
+      "summary": "",
+      "likely_cause": "",
+      "affected_functionality": "",
+      "user_impact": "",
+      "severity": null,
+      "confidence": null,
+      "repairs": [],
+      "verification": [],
+      "evidence_ids": []
+     }
+    },
+    {
+     "id": "a077c5672660525e",
+     "category": "security",
+     "rule": "missing-nosniff",
+     "title": "MIME type sniffing is not disabled",
+     "severity": "minor",
+     "page": "/accessibility.html",
+     "url": "demo://fixtures/accessibility.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "header",
+       "detail": "X-Content-Type-Options: nosniff is absent"
+      }
+     ],
+     "remediation": "Send X-Content-Type-Options: nosniff.",
+     "help_url": "",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-12T09:03:20Z",
+     "last_seen": "2026-12-12T09:03:20Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "why": "Weak protections make attacks on the site or its visitors easier.",
+     "manual": false,
+     "resolution": "",
+     "diagnosis": null
+    },
+    {
+     "id": "a4263e3a0cbc33b9",
+     "category": "security",
+     "rule": "missing-frame-protection",
+     "title": "Page can be framed by other sites",
+     "severity": "minor",
+     "page": "/accessibility.html",
+     "url": "demo://fixtures/accessibility.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "header",
+       "detail": "Neither CSP frame-ancestors nor X-Frame-Options is set"
+      }
+     ],
+     "remediation": "Send frame-ancestors 'self' in a CSP header. A meta tag cannot set it, and some static hosts, including GitHub Pages, do not allow custom headers.",
+     "help_url": "",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-12T09:03:20Z",
+     "last_seen": "2026-12-12T09:03:20Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "why": "Weak protections make attacks on the site or its visitors easier.",
+     "manual": false,
+     "resolution": "",
+     "diagnosis": null
+    },
+    {
+     "id": "5b036b95cd96299a",
+     "category": "security",
+     "rule": "missing-referrer-policy",
+     "title": "No Referrer-Policy header",
+     "severity": "minor",
+     "page": "/accessibility.html",
+     "url": "demo://fixtures/accessibility.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "header",
+       "detail": "Referrer-Policy header is absent"
+      }
+     ],
+     "remediation": "Send Referrer-Policy: strict-origin-when-cross-origin.",
+     "help_url": "",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-12T09:03:20Z",
+     "last_seen": "2026-12-12T09:03:20Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "why": "Weak protections make attacks on the site or its visitors easier.",
+     "manual": false,
+     "resolution": "",
      "diagnosis": null
     },
     {
@@ -511,10 +674,13 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-12T04:26:33Z",
+     "last_seen": "2026-12-12T09:03:20Z",
      "resolved_at": "",
-     "occurrences": 7,
+     "occurrences": 8,
      "issue_number": null,
+     "why": "People using a keyboard or assistive technology may be unable to use this part of the page.",
+     "manual": false,
+     "resolution": "",
      "diagnosis": {
       "status": "ok",
       "reason": "",
@@ -523,6 +689,7 @@
       "summary": "A custom ARIA role 'slidr' is used on a div element, which is not a valid ARIA role.",
       "likely_cause": "The developer used a custom role name that conflicts with a known HTML element name ('slidr') or is not a standard ARIA role. ARIA roles must be drawn from a specific list of valid roles.",
       "affected_functionality": "Accessibility (ARIA) compliance and screen reader compatibility for the slider component.",
+      "user_impact": "",
       "severity": "critical",
       "confidence": 0.95,
       "repairs": [
@@ -567,10 +734,13 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-12T04:26:33Z",
+     "last_seen": "2026-12-12T09:03:20Z",
      "resolved_at": "",
-     "occurrences": 7,
+     "occurrences": 8,
      "issue_number": null,
+     "why": "People using a keyboard or assistive technology may be unable to use this part of the page.",
+     "manual": false,
+     "resolution": "",
      "diagnosis": {
       "status": "ok",
       "reason": "",
@@ -579,6 +749,7 @@
       "summary": "The page contains an invalid ARIA attribute name 'aria-labelled' on a div element with role 'slidr'.",
       "likely_cause": "The attribute name 'aria-labelled' is a typo for the standard ARIA attribute 'aria-labelledby'. The element uses a custom role 'slidr' which is not a standard WAI-ARIA role, but the primary accessibility violation is the invalid attribute name.",
       "affected_functionality": "Screen reader accessibility for the slider element.",
+      "user_impact": "",
       "severity": "critical",
       "confidence": 0.95,
       "repairs": [
@@ -622,10 +793,13 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-12T04:26:33Z",
+     "last_seen": "2026-12-12T09:03:20Z",
      "resolved_at": "",
-     "occurrences": 7,
+     "occurrences": 8,
      "issue_number": null,
+     "why": "People using a keyboard or assistive technology may be unable to use this part of the page.",
+     "manual": false,
+     "resolution": "",
      "diagnosis": {
       "status": "ok",
       "reason": "",
@@ -634,6 +808,7 @@
       "summary": "A button element exists without discernible text, failing the button-name accessibility rule.",
       "likely_cause": "The HTML contains an empty <button> element (e.g., <button type=\"button\"></button>) that lacks an aria-label, aria-labelledby, title, or a visible label element.",
       "affected_functionality": "Accessibility for screen reader users; the button's purpose cannot be determined.",
+      "user_impact": "",
       "severity": "critical",
       "confidence": 0.95,
       "repairs": [
@@ -680,10 +855,13 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-12T04:26:33Z",
+     "last_seen": "2026-12-12T09:03:20Z",
      "resolved_at": "",
-     "occurrences": 7,
+     "occurrences": 8,
      "issue_number": null,
+     "why": "People using a keyboard or assistive technology may be unable to use this part of the page.",
+     "manual": false,
+     "resolution": "",
      "diagnosis": {
       "status": "ok",
       "reason": "",
@@ -692,6 +870,7 @@
       "summary": "An element with class 'faint' on the accessibility.html page has insufficient color contrast ratio of 1.69, which is below the required 4.5:1 threshold for normal text.",
       "likely_cause": "The text color (#c4c7cf) is too similar to the background color (#ffffff), resulting in poor readability for users with visual impairments.",
       "affected_functionality": "Text readability for users with visual impairments, particularly those with low vision or color blindness.",
+      "user_impact": "",
       "severity": "serious",
       "confidence": 1.0,
       "repairs": [
@@ -736,10 +915,13 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-12T04:26:33Z",
+     "last_seen": "2026-12-12T09:03:20Z",
      "resolved_at": "",
-     "occurrences": 7,
+     "occurrences": 8,
      "issue_number": null,
+     "why": "People using a keyboard or assistive technology may be unable to use this part of the page.",
+     "manual": false,
+     "resolution": "",
      "diagnosis": {
       "status": "ok",
       "reason": "",
@@ -748,6 +930,7 @@
       "summary": "A heading element (h4) is used without a preceding h3 element, causing a jump of two heading levels.",
       "likely_cause": "The HTML structure contains an h4 element that is not preceded by an h3 element. This violates the sequential hierarchy rule where heading levels should increase by one (e.g., h1 -> h2 -> h3).",
       "affected_functionality": "Screen reader navigation and keyboard navigation for users relying on heading landmarks.",
+      "user_impact": "",
       "severity": "moderate",
       "confidence": 1.0,
       "repairs": [
@@ -774,12 +957,12 @@
      "severity": "critical",
      "page": "/accessibility.html",
      "url": "demo://fixtures/accessibility.html",
-     "selector": "img",
+     "selector": "img[width=\"64\"]",
      "evidence": [
       {
        "id": "E1",
        "kind": "axe",
-       "detail": "img | <img src=\"icon.svg\" width=\"64\" height=\"64\"> | Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
+       "detail": "img[width=\"64\"] | <img src=\"icon.svg\" width=\"64\" height=\"64\"> | Fix any of the following: Element does not have an alt attribute aria-label attribute does not exist or is empty aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty Element has no title attribute Element's default semantics were not overridden with role=\"none\" or role=\"presentation\""
       },
       {
        "id": "E2",
@@ -792,32 +975,27 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-12T04:26:33Z",
+     "last_seen": "2026-12-12T09:03:20Z",
      "resolved_at": "",
-     "occurrences": 7,
+     "occurrences": 8,
      "issue_number": null,
+     "why": "People using a keyboard or assistive technology may be unable to use this part of the page.",
+     "manual": false,
+     "resolution": "",
      "diagnosis": {
-      "status": "ok",
-      "reason": "",
-      "model": "glm-4.7-flash",
-      "generated_at": "2026-12-11T16:55:20Z",
-      "summary": "An image element is missing alternative text.",
-      "likely_cause": "The img element with src=\"icon.svg\" lacks an alt attribute, aria-label, or aria-labelledby attribute.",
-      "affected_functionality": "Accessibility for screen reader users.",
-      "severity": "critical",
-      "confidence": 1.0,
-      "repairs": [
-       "Add an alt attribute with descriptive text to the img element.",
-       "If the image is decorative, set role=\"presentation\" and ensure the img element is not in the tab order."
-      ],
-      "verification": [
-       "Run the axe-core rule 'image-alt' again to confirm the issue is resolved.",
-       "Verify the image is accessible to screen readers."
-      ],
-      "evidence_ids": [
-       "E1",
-       "E2"
-      ]
+      "status": "unavailable",
+      "reason": "AI service unavailable: HTTP 429 {\"error\":{\"code\":\"1305\",\"message\":\"The service may be temporarily overloaded, please try again later\"}}",
+      "model": "",
+      "generated_at": "2026-12-12T09:04:33Z",
+      "summary": "",
+      "likely_cause": "",
+      "affected_functionality": "",
+      "user_impact": "",
+      "severity": null,
+      "confidence": null,
+      "repairs": [],
+      "verification": [],
+      "evidence_ids": []
      }
     },
     {
@@ -846,10 +1024,13 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-12T04:26:33Z",
+     "last_seen": "2026-12-12T09:03:20Z",
      "resolved_at": "",
-     "occurrences": 7,
+     "occurrences": 8,
      "issue_number": null,
+     "why": "People using a keyboard or assistive technology may be unable to use this part of the page.",
+     "manual": false,
+     "resolution": "",
      "diagnosis": {
       "status": "ok",
       "reason": "",
@@ -858,6 +1039,7 @@
       "summary": "An email input field on the accessibility.html page lacks proper labeling, which is critical for accessibility.",
       "likely_cause": "The email input element does not have any form of label (implicit, explicit, aria-label, aria-labelledby, title, or placeholder) that would describe its purpose to assistive technologies.",
       "affected_functionality": "Users who rely on screen readers or other assistive technologies cannot identify the purpose of the email input field, making the form inaccessible.",
+      "user_impact": "",
       "severity": "critical",
       "confidence": 1.0,
       "repairs": [
@@ -904,10 +1086,13 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-12T04:26:33Z",
+     "last_seen": "2026-12-12T09:03:20Z",
      "resolved_at": "",
-     "occurrences": 7,
+     "occurrences": 8,
      "issue_number": null,
+     "why": "People using a keyboard or assistive technology may be unable to use this part of the page.",
+     "manual": false,
+     "resolution": "",
      "diagnosis": {
       "status": "ok",
       "reason": "",
@@ -916,6 +1101,7 @@
       "summary": "An element on the page has a tabindex greater than zero, which can disrupt the natural tab order and create accessibility issues.",
       "likely_cause": "A button element has been explicitly assigned tabindex=\"5\", which is greater than the recommended value of 0.",
       "affected_functionality": "Keyboard navigation and screen reader users may experience an inconsistent tab order when navigating through the page content.",
+      "user_impact": "",
       "severity": "serious",
       "confidence": 1.0,
       "repairs": [
@@ -953,10 +1139,13 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-12T04:26:33Z",
+     "last_seen": "2026-12-12T09:03:20Z",
      "resolved_at": "",
-     "occurrences": 7,
+     "occurrences": 8,
      "issue_number": null,
+     "why": "People using a keyboard or assistive technology may be unable to use this part of the page.",
+     "manual": false,
+     "resolution": "",
      "diagnosis": {
       "status": "ok",
       "reason": "",
@@ -965,6 +1154,7 @@
       "summary": "A button element with an onclick handler is not focusable via keyboard navigation.",
       "likely_cause": "The element lacks a tabindex attribute or is hidden via CSS, preventing it from receiving keyboard focus.",
       "affected_functionality": "Keyboard navigation and accessibility for the save action.",
+      "user_impact": "",
       "severity": "serious",
       "confidence": 0.9,
       "repairs": [
@@ -1002,10 +1192,13 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-12T04:26:33Z",
+     "last_seen": "2026-12-12T09:03:20Z",
      "resolved_at": "",
-     "occurrences": 7,
+     "occurrences": 8,
      "issue_number": null,
+     "why": "People using a keyboard or assistive technology may be unable to use this part of the page.",
+     "manual": false,
+     "resolution": "",
      "diagnosis": {
       "status": "ok",
       "reason": "",
@@ -1014,6 +1207,7 @@
       "summary": "Focused elements show no visible indicator",
       "likely_cause": "The focused element lacks a visible outline or box-shadow to indicate its focused state",
       "affected_functionality": "Keyboard navigation and accessibility for users who rely on keyboard input",
+      "user_impact": "",
       "severity": "moderate",
       "confidence": 1.0,
       "repairs": [
@@ -1030,6 +1224,66 @@
        "E1"
       ]
      }
+    },
+    {
+     "id": "f7b6cdf485afc69c",
+     "category": "accessibility",
+     "rule": "weak-alt-text",
+     "title": "Images have unhelpful alt text (/accessibility.html)",
+     "severity": "minor",
+     "page": "/accessibility.html",
+     "url": "demo://fixtures/accessibility.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "dom",
+       "detail": "icon.svg has alt text \"photo.jpg\""
+      }
+     ],
+     "remediation": "Describe what the image shows or why it matters. Use alt=\"\" only for purely decorative images.",
+     "help_url": "",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-12T09:03:20Z",
+     "last_seen": "2026-12-12T09:03:20Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "why": "Screen reader users hear a filename or a generic word instead of the image's meaning.",
+     "manual": false,
+     "resolution": "",
+     "diagnosis": null
+    },
+    {
+     "id": "a84b4333366a1d44",
+     "category": "accessibility",
+     "rule": "vague-link-text",
+     "title": "Links do not say where they go (/accessibility.html)",
+     "severity": "minor",
+     "page": "/accessibility.html",
+     "url": "demo://fixtures/accessibility.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "dom",
+       "detail": "\"click here\" links to demo://fixtures/index.html"
+      }
+     ],
+     "remediation": "Make link text describe its destination, for example \"Read the privacy policy\".",
+     "help_url": "",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-12T09:03:20Z",
+     "last_seen": "2026-12-12T09:03:20Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "why": "People who list links with a screen reader hear several identical, meaningless entries.",
+     "manual": false,
+     "resolution": "",
+     "diagnosis": null
     },
     {
      "id": "f0a52cd0fb98d58e",
@@ -1052,10 +1306,13 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-12T04:18:42Z",
-     "last_seen": "2026-12-12T04:26:33Z",
+     "last_seen": "2026-12-12T09:03:20Z",
      "resolved_at": "",
-     "occurrences": 2,
+     "occurrences": 3,
      "issue_number": null,
+     "why": "Search engines and link previews may present this page poorly.",
+     "manual": false,
+     "resolution": "",
      "diagnosis": {
       "status": "ok",
       "reason": "",
@@ -1064,6 +1321,7 @@
       "summary": "The page is missing a meta description tag, which is required for SEO.",
       "likely_cause": "The HTML code for the page does not include a <meta name=\"description\"> tag.",
       "affected_functionality": "SEO and search engine result page (SERP) display",
+      "user_impact": "",
       "severity": "moderate",
       "confidence": 0.9,
       "repairs": [
@@ -1102,10 +1360,13 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-12T04:18:42Z",
-     "last_seen": "2026-12-12T04:26:33Z",
+     "last_seen": "2026-12-12T09:03:20Z",
      "resolved_at": "",
-     "occurrences": 2,
+     "occurrences": 3,
      "issue_number": null,
+     "why": "Search engines and link previews may present this page poorly.",
+     "manual": false,
+     "resolution": "",
      "diagnosis": null
     },
     {
@@ -1129,10 +1390,147 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-12T04:18:42Z",
-     "last_seen": "2026-12-12T04:26:33Z",
+     "last_seen": "2026-12-12T09:03:20Z",
      "resolved_at": "",
-     "occurrences": 2,
+     "occurrences": 3,
      "issue_number": null,
+     "why": "Search engines and link previews may present this page poorly.",
+     "manual": false,
+     "resolution": "",
+     "diagnosis": null
+    },
+    {
+     "id": "8073b14768e989e4",
+     "category": "security",
+     "rule": "missing-csp",
+     "title": "No Content-Security-Policy",
+     "severity": "moderate",
+     "page": "/errors.html",
+     "url": "demo://fixtures/errors.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "header",
+       "detail": "No CSP response header or meta tag"
+      }
+     ],
+     "remediation": "Add a Content-Security-Policy that only allows the sources the site needs.",
+     "help_url": "",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-12T09:03:20Z",
+     "last_seen": "2026-12-12T09:03:20Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "why": "Weak protections make attacks on the site or its visitors easier.",
+     "manual": false,
+     "resolution": "",
+     "diagnosis": {
+      "status": "unavailable",
+      "reason": "AI service unavailable: HTTP 429 {\"error\":{\"code\":\"1305\",\"message\":\"The service may be temporarily overloaded, please try again later\"}}",
+      "model": "",
+      "generated_at": "2026-12-12T09:04:33Z",
+      "summary": "",
+      "likely_cause": "",
+      "affected_functionality": "",
+      "user_impact": "",
+      "severity": null,
+      "confidence": null,
+      "repairs": [],
+      "verification": [],
+      "evidence_ids": []
+     }
+    },
+    {
+     "id": "16996cf05b81ec4b",
+     "category": "security",
+     "rule": "missing-nosniff",
+     "title": "MIME type sniffing is not disabled",
+     "severity": "minor",
+     "page": "/errors.html",
+     "url": "demo://fixtures/errors.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "header",
+       "detail": "X-Content-Type-Options: nosniff is absent"
+      }
+     ],
+     "remediation": "Send X-Content-Type-Options: nosniff.",
+     "help_url": "",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-12T09:03:20Z",
+     "last_seen": "2026-12-12T09:03:20Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "why": "Weak protections make attacks on the site or its visitors easier.",
+     "manual": false,
+     "resolution": "",
+     "diagnosis": null
+    },
+    {
+     "id": "ab26b6719ab34ff4",
+     "category": "security",
+     "rule": "missing-frame-protection",
+     "title": "Page can be framed by other sites",
+     "severity": "minor",
+     "page": "/errors.html",
+     "url": "demo://fixtures/errors.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "header",
+       "detail": "Neither CSP frame-ancestors nor X-Frame-Options is set"
+      }
+     ],
+     "remediation": "Send frame-ancestors 'self' in a CSP header. A meta tag cannot set it, and some static hosts, including GitHub Pages, do not allow custom headers.",
+     "help_url": "",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-12T09:03:20Z",
+     "last_seen": "2026-12-12T09:03:20Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "why": "Weak protections make attacks on the site or its visitors easier.",
+     "manual": false,
+     "resolution": "",
+     "diagnosis": null
+    },
+    {
+     "id": "63c73d8f51aec8b9",
+     "category": "security",
+     "rule": "missing-referrer-policy",
+     "title": "No Referrer-Policy header",
+     "severity": "minor",
+     "page": "/errors.html",
+     "url": "demo://fixtures/errors.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "header",
+       "detail": "Referrer-Policy header is absent"
+      }
+     ],
+     "remediation": "Send Referrer-Policy: strict-origin-when-cross-origin.",
+     "help_url": "",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-12T09:03:20Z",
+     "last_seen": "2026-12-12T09:03:20Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "why": "Weak protections make attacks on the site or its visitors easier.",
+     "manual": false,
+     "resolution": "",
      "diagnosis": null
     },
     {
@@ -1156,10 +1554,13 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-12T04:26:33Z",
+     "last_seen": "2026-12-12T09:03:20Z",
      "resolved_at": "",
-     "occurrences": 7,
+     "occurrences": 8,
      "issue_number": null,
+     "why": "Visitors may see a broken or incomplete page.",
+     "manual": false,
+     "resolution": "",
      "diagnosis": {
       "status": "ok",
       "reason": "",
@@ -1168,6 +1569,7 @@
       "summary": "A JavaScript exception occurred on the errors page, preventing the execution of code that attempts to read a 'total' property from an undefined object.",
       "likely_cause": "The code attempting to access the 'total' property is failing because the object it is trying to read from is undefined. This typically happens when a variable is not initialized, is null, or is not returned by a function call that is expected to provide data.",
       "affected_functionality": "Error handling page rendering and data display logic",
+      "user_impact": "",
       "severity": "serious",
       "confidence": 0.8,
       "repairs": [
@@ -1206,10 +1608,13 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-12T04:26:33Z",
+     "last_seen": "2026-12-12T09:03:20Z",
      "resolved_at": "",
-     "occurrences": 7,
+     "occurrences": 8,
      "issue_number": null,
+     "why": "Visitors may see a broken or incomplete page.",
+     "manual": false,
+     "resolution": "",
      "diagnosis": {
       "status": "ok",
       "reason": "",
@@ -1218,6 +1623,7 @@
       "summary": "JavaScript console error occurred on /errors.html page related to checkout configuration loading failure",
       "likely_cause": "The checkout configuration failed to load, possibly due to a network issue, server error, or JavaScript problem preventing proper configuration retrieval",
       "affected_functionality": "Checkout process functionality on the /errors.html page",
+      "user_impact": "",
       "severity": "moderate",
       "confidence": 0.7,
       "repairs": [
@@ -1230,56 +1636,6 @@
        "Clear browser cache and reload /errors.html to see if error persists",
        "Check browser network tab for failed requests related to checkout configuration",
        "Test checkout functionality on /errors.html after implementing fixes"
-      ],
-      "evidence_ids": [
-       "E1"
-      ]
-     }
-    },
-    {
-     "id": "661a2794c3c3416c",
-     "category": "health",
-     "rule": "failed-resource",
-     "title": "Resource failed to load: missing-photo.png",
-     "severity": "serious",
-     "page": "/errors.html",
-     "url": "demo://fixtures/errors.html",
-     "selector": "",
-     "evidence": [
-      {
-       "id": "E1",
-       "kind": "network",
-       "detail": "demo://fixtures/missing-photo.png -> HTTP 404"
-      }
-     ],
-     "remediation": "Restore the file, correct its URL, or remove the reference.",
-     "help_url": "",
-     "verified": true,
-     "status": "persistent",
-     "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-12T04:26:33Z",
-     "resolved_at": "",
-     "occurrences": 7,
-     "issue_number": null,
-     "diagnosis": {
-      "status": "ok",
-      "reason": "",
-      "model": "glm-4.7-flash",
-      "generated_at": "2026-12-12T04:05:35Z",
-      "summary": "A required image resource (missing-photo.png) failed to load with a 404 status code on the /errors.html page.",
-      "likely_cause": "The image file 'missing-photo.png' does not exist in the expected location (demo://fixtures/), resulting in a 404 Not Found error.",
-      "affected_functionality": "Image display and visual rendering on the /errors.html page.",
-      "severity": "serious",
-      "confidence": 1.0,
-      "repairs": [
-       "Create the missing image file 'missing-photo.png' in the fixtures directory.",
-       "Or update the HTML source code to reference an existing image file.",
-       "Or remove the broken image tag from the HTML if the image is not required."
-      ],
-      "verification": [
-       "Check that the file 'missing-photo.png' exists in the fixtures directory.",
-       "Reload the /errors.html page and verify the image loads successfully.",
-       "Confirm the network request returns a 200 OK status instead of 404."
       ],
       "evidence_ids": [
        "E1"
@@ -1307,10 +1663,13 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-12T04:26:33Z",
+     "last_seen": "2026-12-12T09:03:20Z",
      "resolved_at": "",
-     "occurrences": 7,
+     "occurrences": 8,
      "issue_number": null,
+     "why": "Visitors may see a broken or incomplete page.",
+     "manual": false,
+     "resolution": "",
      "diagnosis": {
       "status": "ok",
       "reason": "",
@@ -1319,6 +1678,7 @@
       "summary": "A critical CSS resource required for the application's theme is missing, resulting in a 404 error.",
       "likely_cause": "The file 'missing-theme.css' is referenced in the application's code but does not exist in the deployment or build output. This could be due to a missing file, a typo in the import path, or an incomplete build process.",
       "affected_functionality": "Application styling and visual presentation (theme).",
+      "user_impact": "",
       "severity": "serious",
       "confidence": 0.9,
       "repairs": [
@@ -1332,6 +1692,60 @@
        "Check that the import path matches the actual file location.",
        "Verify the file is included in the build output.",
        "Test the page to ensure the theme loads correctly."
+      ],
+      "evidence_ids": [
+       "E1"
+      ]
+     }
+    },
+    {
+     "id": "661a2794c3c3416c",
+     "category": "health",
+     "rule": "failed-resource",
+     "title": "Resource failed to load: missing-photo.png",
+     "severity": "serious",
+     "page": "/errors.html",
+     "url": "demo://fixtures/errors.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "network",
+       "detail": "demo://fixtures/missing-photo.png -> HTTP 404"
+      }
+     ],
+     "remediation": "Restore the file, correct its URL, or remove the reference.",
+     "help_url": "",
+     "verified": true,
+     "status": "persistent",
+     "first_seen": "2026-12-11T12:00:13Z",
+     "last_seen": "2026-12-12T09:03:20Z",
+     "resolved_at": "",
+     "occurrences": 8,
+     "issue_number": null,
+     "why": "Visitors may see a broken or incomplete page.",
+     "manual": false,
+     "resolution": "",
+     "diagnosis": {
+      "status": "ok",
+      "reason": "",
+      "model": "glm-4.7-flash",
+      "generated_at": "2026-12-12T04:05:35Z",
+      "summary": "A required image resource (missing-photo.png) failed to load with a 404 status code on the /errors.html page.",
+      "likely_cause": "The image file 'missing-photo.png' does not exist in the expected location (demo://fixtures/), resulting in a 404 Not Found error.",
+      "affected_functionality": "Image display and visual rendering on the /errors.html page.",
+      "user_impact": "",
+      "severity": "serious",
+      "confidence": 1.0,
+      "repairs": [
+       "Create the missing image file 'missing-photo.png' in the fixtures directory.",
+       "Or update the HTML source code to reference an existing image file.",
+       "Or remove the broken image tag from the HTML if the image is not required."
+      ],
+      "verification": [
+       "Check that the file 'missing-photo.png' exists in the fixtures directory.",
+       "Reload the /errors.html page and verify the image loads successfully.",
+       "Confirm the network request returns a 200 OK status instead of 404."
       ],
       "evidence_ids": [
        "E1"
@@ -1359,10 +1773,13 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-12T04:26:33Z",
+     "last_seen": "2026-12-12T09:03:20Z",
      "resolved_at": "",
-     "occurrences": 7,
+     "occurrences": 8,
      "issue_number": null,
+     "why": "Visitors may see a broken or incomplete page.",
+     "manual": false,
+     "resolution": "",
      "diagnosis": {
       "status": "ok",
       "reason": "",
@@ -1371,6 +1788,7 @@
       "summary": "A broken image was found on the /errors.html page",
       "likely_cause": "The image file 'missing-photo.png' is either missing from the server, incorrectly referenced, or corrupted",
       "affected_functionality": "Display of images on the /errors.html page",
+      "user_impact": "",
       "severity": "serious",
       "confidence": 0.9,
       "repairs": [
@@ -1408,10 +1826,13 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-12T04:18:42Z",
-     "last_seen": "2026-12-12T04:26:33Z",
+     "last_seen": "2026-12-12T09:03:20Z",
      "resolved_at": "",
-     "occurrences": 2,
+     "occurrences": 3,
      "issue_number": null,
+     "why": "Search engines and link previews may present this page poorly.",
+     "manual": false,
+     "resolution": "",
      "diagnosis": {
       "status": "ok",
       "reason": "",
@@ -1420,6 +1841,7 @@
       "summary": "The page lacks a meta description tag, which is important for SEO and social sharing.",
       "likely_cause": "The HTML document for /errors.html does not contain a <meta name=\"description\"> tag, or the tag exists but has no content.",
       "affected_functionality": "SEO, Social Media Sharing, Search Engine Indexing",
+      "user_impact": "",
       "severity": "moderate",
       "confidence": 0.95,
       "repairs": [
@@ -1458,10 +1880,13 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-12T04:18:42Z",
-     "last_seen": "2026-12-12T04:26:33Z",
+     "last_seen": "2026-12-12T09:03:20Z",
      "resolved_at": "",
-     "occurrences": 2,
+     "occurrences": 3,
      "issue_number": null,
+     "why": "Search engines and link previews may present this page poorly.",
+     "manual": false,
+     "resolution": "",
      "diagnosis": null
     },
     {
@@ -1485,10 +1910,147 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-12T04:18:42Z",
-     "last_seen": "2026-12-12T04:26:33Z",
+     "last_seen": "2026-12-12T09:03:20Z",
      "resolved_at": "",
-     "occurrences": 2,
+     "occurrences": 3,
      "issue_number": null,
+     "why": "Search engines and link previews may present this page poorly.",
+     "manual": false,
+     "resolution": "",
+     "diagnosis": null
+    },
+    {
+     "id": "3ff97f2c34a6212c",
+     "category": "security",
+     "rule": "missing-csp",
+     "title": "No Content-Security-Policy",
+     "severity": "moderate",
+     "page": "/mobile.html",
+     "url": "demo://fixtures/mobile.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "header",
+       "detail": "No CSP response header or meta tag"
+      }
+     ],
+     "remediation": "Add a Content-Security-Policy that only allows the sources the site needs.",
+     "help_url": "",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-12T09:03:20Z",
+     "last_seen": "2026-12-12T09:03:20Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "why": "Weak protections make attacks on the site or its visitors easier.",
+     "manual": false,
+     "resolution": "",
+     "diagnosis": {
+      "status": "unavailable",
+      "reason": "AI service unavailable: HTTP 429 {\"error\":{\"code\":\"1305\",\"message\":\"The service may be temporarily overloaded, please try again later\"}}",
+      "model": "",
+      "generated_at": "2026-12-12T09:04:33Z",
+      "summary": "",
+      "likely_cause": "",
+      "affected_functionality": "",
+      "user_impact": "",
+      "severity": null,
+      "confidence": null,
+      "repairs": [],
+      "verification": [],
+      "evidence_ids": []
+     }
+    },
+    {
+     "id": "736beda1f1d1eae3",
+     "category": "security",
+     "rule": "missing-nosniff",
+     "title": "MIME type sniffing is not disabled",
+     "severity": "minor",
+     "page": "/mobile.html",
+     "url": "demo://fixtures/mobile.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "header",
+       "detail": "X-Content-Type-Options: nosniff is absent"
+      }
+     ],
+     "remediation": "Send X-Content-Type-Options: nosniff.",
+     "help_url": "",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-12T09:03:20Z",
+     "last_seen": "2026-12-12T09:03:20Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "why": "Weak protections make attacks on the site or its visitors easier.",
+     "manual": false,
+     "resolution": "",
+     "diagnosis": null
+    },
+    {
+     "id": "b1b3b15320428907",
+     "category": "security",
+     "rule": "missing-frame-protection",
+     "title": "Page can be framed by other sites",
+     "severity": "minor",
+     "page": "/mobile.html",
+     "url": "demo://fixtures/mobile.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "header",
+       "detail": "Neither CSP frame-ancestors nor X-Frame-Options is set"
+      }
+     ],
+     "remediation": "Send frame-ancestors 'self' in a CSP header. A meta tag cannot set it, and some static hosts, including GitHub Pages, do not allow custom headers.",
+     "help_url": "",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-12T09:03:20Z",
+     "last_seen": "2026-12-12T09:03:20Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "why": "Weak protections make attacks on the site or its visitors easier.",
+     "manual": false,
+     "resolution": "",
+     "diagnosis": null
+    },
+    {
+     "id": "91ecc7e8cd1b6d61",
+     "category": "security",
+     "rule": "missing-referrer-policy",
+     "title": "No Referrer-Policy header",
+     "severity": "minor",
+     "page": "/mobile.html",
+     "url": "demo://fixtures/mobile.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "header",
+       "detail": "Referrer-Policy header is absent"
+      }
+     ],
+     "remediation": "Send Referrer-Policy: strict-origin-when-cross-origin.",
+     "help_url": "",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-12T09:03:20Z",
+     "last_seen": "2026-12-12T09:03:20Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "why": "Weak protections make attacks on the site or its visitors easier.",
+     "manual": false,
+     "resolution": "",
      "diagnosis": null
     },
     {
@@ -1512,10 +2074,13 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-12T04:18:42Z",
-     "last_seen": "2026-12-12T04:26:33Z",
+     "last_seen": "2026-12-12T09:03:20Z",
      "resolved_at": "",
-     "occurrences": 2,
+     "occurrences": 3,
      "issue_number": null,
+     "why": "Search engines and link previews may present this page poorly.",
+     "manual": false,
+     "resolution": "",
      "diagnosis": {
       "status": "ok",
       "reason": "",
@@ -1524,6 +2089,7 @@
       "summary": "The page is missing a meta description tag, which is required for SEO.",
       "likely_cause": "The HTML does not contain a <meta name=\"description\"> tag, or the tag exists but is empty.",
       "affected_functionality": "SEO (Search Engine Optimization) and social media sharing previews.",
+      "user_impact": "",
       "severity": "moderate",
       "confidence": 0.9,
       "repairs": [
@@ -1562,10 +2128,13 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-12T04:18:42Z",
-     "last_seen": "2026-12-12T04:26:33Z",
+     "last_seen": "2026-12-12T09:03:20Z",
      "resolved_at": "",
-     "occurrences": 2,
+     "occurrences": 3,
      "issue_number": null,
+     "why": "Search engines and link previews may present this page poorly.",
+     "manual": false,
+     "resolution": "",
      "diagnosis": null
     },
     {
@@ -1589,10 +2158,13 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-12T04:18:42Z",
-     "last_seen": "2026-12-12T04:26:33Z",
+     "last_seen": "2026-12-12T09:03:20Z",
      "resolved_at": "",
-     "occurrences": 2,
+     "occurrences": 3,
      "issue_number": null,
+     "why": "Search engines and link previews may present this page poorly.",
+     "manual": false,
+     "resolution": "",
      "diagnosis": null
     },
     {
@@ -1616,10 +2188,13 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-12T04:26:33Z",
+     "last_seen": "2026-12-12T09:03:20Z",
      "resolved_at": "",
-     "occurrences": 7,
+     "occurrences": 8,
      "issue_number": null,
+     "why": "Visitors may see a broken or incomplete page.",
+     "manual": false,
+     "resolution": "",
      "diagnosis": {
       "status": "ok",
       "reason": "",
@@ -1628,6 +2203,7 @@
       "summary": "The mobile page lacks a viewport meta tag, which prevents the page from rendering correctly on mobile devices.",
       "likely_cause": "The HTML document at /mobile.html is missing the required <meta name=\"viewport\"> tag, which is essential for responsive design on mobile browsers.",
       "affected_functionality": "Mobile responsiveness and layout rendering on mobile devices.",
+      "user_impact": "",
       "severity": "serious",
       "confidence": 1.0,
       "repairs": [
@@ -1683,10 +2259,13 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-12T04:26:33Z",
+     "last_seen": "2026-12-12T09:03:20Z",
      "resolved_at": "",
-     "occurrences": 7,
+     "occurrences": 8,
      "issue_number": null,
+     "why": "Visitors may see a broken or incomplete page.",
+     "manual": false,
+     "resolution": "",
      "diagnosis": {
       "status": "ok",
       "reason": "",
@@ -1695,6 +2274,7 @@
       "summary": "The mobile page layout is wider than the viewport, causing horizontal scrolling.",
       "likely_cause": "The main container or body element has a fixed width (e.g., 1395px) that exceeds the phone screen width (390px), preventing the content from shrinking to fit the available space.",
       "affected_functionality": "Horizontal scrolling on mobile devices, which is generally undesirable and can indicate a failure of responsive design.",
+      "user_impact": "",
       "severity": "serious",
       "confidence": 0.9,
       "repairs": [
@@ -1715,11 +2295,56 @@
        "E5"
       ]
      }
+    },
+    {
+     "id": "35e15acd0fef7dbd",
+     "category": "trust",
+     "rule": "missing-privacy-policy",
+     "title": "No privacy policy link found on the home page",
+     "severity": "moderate",
+     "page": "/",
+     "url": "demo://fixtures/",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "dom",
+       "detail": "No link with 'privacy' in its text or address; the site has forms that collect information"
+      }
+     ],
+     "remediation": "Publish a privacy policy and link to it from every page footer. Ask a qualified adviser what your jurisdiction requires.",
+     "help_url": "",
+     "verified": false,
+     "status": "new",
+     "first_seen": "2026-12-12T09:03:20Z",
+     "last_seen": "2026-12-12T09:03:20Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "why": "Visitors cannot see what happens to the information they enter. Many jurisdictions expect a privacy notice. This is an observation, not legal advice.",
+     "manual": true,
+     "resolution": "",
+     "diagnosis": {
+      "status": "unavailable",
+      "reason": "AI service unavailable: HTTP 429 {\"error\":{\"code\":\"1305\",\"message\":\"The service may be temporarily overloaded, please try again later\"}}",
+      "model": "",
+      "generated_at": "2026-12-12T09:04:33Z",
+      "summary": "",
+      "likely_cause": "",
+      "affected_functionality": "",
+      "user_impact": "",
+      "severity": null,
+      "confidence": null,
+      "repairs": [],
+      "verification": [],
+      "evidence_ids": []
+     }
     }
    ],
    "resolved": [],
    "errors": [],
-   "suppressed": 0
+   "suppressed": 0,
+   "third_parties": []
   },
   {
    "id": "aura-dashboard",
@@ -1734,7 +2359,7 @@
      "path": "/",
      "url": "https://dikshant-exe.github.io/aura-site-sentinel/",
      "http_status": 200,
-     "load_ms": 896,
+     "load_ms": 813,
      "title": "AURA — Autonomous Web Quality & Repair Intelligence",
      "ok": true,
      "error": "",
@@ -1744,7 +2369,7 @@
      "path": "/privacy.html",
      "url": "https://dikshant-exe.github.io/aura-site-sentinel/privacy.html",
      "http_status": 200,
-     "load_ms": 602,
+     "load_ms": 547,
      "title": "Privacy · AURA",
      "ok": true,
      "error": "",
@@ -1754,7 +2379,7 @@
      "path": "/terms.html",
      "url": "https://dikshant-exe.github.io/aura-site-sentinel/terms.html",
      "http_status": 200,
-     "load_ms": 528,
+     "load_ms": 533,
      "title": "Terms of use · AURA",
      "ok": true,
      "error": "",
@@ -1764,7 +2389,7 @@
      "path": "/accessibility.html",
      "url": "https://dikshant-exe.github.io/aura-site-sentinel/accessibility.html",
      "http_status": 200,
-     "load_ms": 532,
+     "load_ms": 533,
      "title": "Accessibility statement · AURA",
      "ok": true,
      "error": "",
@@ -1782,11 +2407,11 @@
       "seo": 100
      },
      "metrics": {
-      "lcp_ms": 981.652,
+      "lcp_ms": 902.691,
       "cls": 0.008,
       "tbt_ms": 0.0,
-      "fcp_ms": 981.652,
-      "si_ms": 981.652
+      "fcp_ms": 902.691,
+      "si_ms": 902.691
      },
      "version": "13.8.0",
      "error": "",
@@ -1884,7 +2509,8 @@
     "days_remaining": 76,
     "error": ""
    },
-   "findings": [
+   "findings": [],
+   "resolved": [
     {
      "id": "5aee0e62d8e188ad",
      "category": "seo",
@@ -1904,12 +2530,15 @@
      "remediation": "Add Open Graph tags so shared links show a preview.",
      "help_url": "",
      "verified": true,
-     "status": "persistent",
+     "status": "resolved",
      "first_seen": "2026-12-12T04:19:20Z",
      "last_seen": "2026-12-12T04:27:14Z",
-     "resolved_at": "",
+     "resolved_at": "2026-12-12T09:03:58Z",
      "occurrences": 2,
      "issue_number": null,
+     "why": "",
+     "manual": false,
+     "resolution": "",
      "diagnosis": null
     },
     {
@@ -1931,12 +2560,15 @@
      "remediation": "Add Open Graph tags so shared links show a preview.",
      "help_url": "",
      "verified": true,
-     "status": "persistent",
+     "status": "resolved",
      "first_seen": "2026-12-12T04:19:20Z",
      "last_seen": "2026-12-12T04:27:14Z",
-     "resolved_at": "",
+     "resolved_at": "2026-12-12T09:03:58Z",
      "occurrences": 2,
      "issue_number": null,
+     "why": "",
+     "manual": false,
+     "resolution": "",
      "diagnosis": null
     },
     {
@@ -1958,26 +2590,31 @@
      "remediation": "Add Open Graph tags so shared links show a preview.",
      "help_url": "",
      "verified": true,
-     "status": "persistent",
+     "status": "resolved",
      "first_seen": "2026-12-12T04:19:20Z",
      "last_seen": "2026-12-12T04:27:14Z",
-     "resolved_at": "",
+     "resolved_at": "2026-12-12T09:03:58Z",
      "occurrences": 2,
      "issue_number": null,
+     "why": "",
+     "manual": false,
+     "resolution": "",
      "diagnosis": null
     }
    ],
-   "resolved": [],
    "errors": [],
-   "suppressed": 3
+   "suppressed": 12,
+   "third_parties": []
   }
  ],
  "ai": {
-  "status": "ok",
-  "model": "glm-4.5-flash",
-  "calls": 7,
-  "diagnosed": 3,
-  "cached": 19,
-  "reason": ""
+  "status": "unavailable",
+  "model": "glm-4.7-flash",
+  "calls": 6,
+  "diagnosed": 0,
+  "cached": 21,
+  "tokens_in": 0,
+  "tokens_out": 0,
+  "reason": "AI service unavailable: HTTP 429 {\"error\":{\"code\":\"1305\",\"message\":\"The service may be temporarily overloaded, please try again later\"}}"
  }
 }

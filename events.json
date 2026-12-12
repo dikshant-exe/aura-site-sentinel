@@ -2,6 +2,177 @@
  "schema_version": 1,
  "events": [
   {
+   "at": "2026-12-12T09:04:33Z",
+   "run_id": "20261212T090256109Z",
+   "target": "demo-lab",
+   "type": "visual-change",
+   "title": "Layout changed on /accessibility.html (mobile)",
+   "severity": null,
+   "finding_id": ""
+  },
+  {
+   "at": "2026-12-12T09:03:58Z",
+   "run_id": "20261212T090256109Z",
+   "target": "aura-dashboard",
+   "type": "resolved",
+   "title": "Social sharing tags are incomplete (/accessibility.html)",
+   "severity": "minor",
+   "finding_id": "a639f4241f83c2c5"
+  },
+  {
+   "at": "2026-12-12T09:03:58Z",
+   "run_id": "20261212T090256109Z",
+   "target": "aura-dashboard",
+   "type": "resolved",
+   "title": "Social sharing tags are incomplete (/terms.html)",
+   "severity": "minor",
+   "finding_id": "5b493b2e33db4962"
+  },
+  {
+   "at": "2026-12-12T09:03:58Z",
+   "run_id": "20261212T090256109Z",
+   "target": "aura-dashboard",
+   "type": "resolved",
+   "title": "Social sharing tags are incomplete (/privacy.html)",
+   "severity": "minor",
+   "finding_id": "5aee0e62d8e188ad"
+  },
+  {
+   "at": "2026-12-12T09:03:20Z",
+   "run_id": "20261212T090256109Z",
+   "target": "demo-lab",
+   "type": "new",
+   "title": "No privacy policy link found on the home page",
+   "severity": "moderate",
+   "finding_id": "35e15acd0fef7dbd"
+  },
+  {
+   "at": "2026-12-12T09:03:20Z",
+   "run_id": "20261212T090256109Z",
+   "target": "demo-lab",
+   "type": "new",
+   "title": "No Referrer-Policy header",
+   "severity": "minor",
+   "finding_id": "91ecc7e8cd1b6d61"
+  },
+  {
+   "at": "2026-12-12T09:03:20Z",
+   "run_id": "20261212T090256109Z",
+   "target": "demo-lab",
+   "type": "new",
+   "title": "Page can be framed by other sites",
+   "severity": "minor",
+   "finding_id": "b1b3b15320428907"
+  },
+  {
+   "at": "2026-12-12T09:03:20Z",
+   "run_id": "20261212T090256109Z",
+   "target": "demo-lab",
+   "type": "new",
+   "title": "MIME type sniffing is not disabled",
+   "severity": "minor",
+   "finding_id": "736beda1f1d1eae3"
+  },
+  {
+   "at": "2026-12-12T09:03:20Z",
+   "run_id": "20261212T090256109Z",
+   "target": "demo-lab",
+   "type": "new",
+   "title": "No Content-Security-Policy",
+   "severity": "moderate",
+   "finding_id": "3ff97f2c34a6212c"
+  },
+  {
+   "at": "2026-12-12T09:03:20Z",
+   "run_id": "20261212T090256109Z",
+   "target": "demo-lab",
+   "type": "new",
+   "title": "No Referrer-Policy header",
+   "severity": "minor",
+   "finding_id": "63c73d8f51aec8b9"
+  },
+  {
+   "at": "2026-12-12T09:03:20Z",
+   "run_id": "20261212T090256109Z",
+   "target": "demo-lab",
+   "type": "new",
+   "title": "Page can be framed by other sites",
+   "severity": "minor",
+   "finding_id": "ab26b6719ab34ff4"
+  },
+  {
+   "at": "2026-12-12T09:03:20Z",
+   "run_id": "20261212T090256109Z",
+   "target": "demo-lab",
+   "type": "new",
+   "title": "MIME type sniffing is not disabled",
+   "severity": "minor",
+   "finding_id": "16996cf05b81ec4b"
+  },
+  {
+   "at": "2026-12-12T09:03:20Z",
+   "run_id": "20261212T090256109Z",
+   "target": "demo-lab",
+   "type": "new",
+   "title": "No Content-Security-Policy",
+   "severity": "moderate",
+   "finding_id": "8073b14768e989e4"
+  },
+  {
+   "at": "2026-12-12T09:03:20Z",
+   "run_id": "20261212T090256109Z",
+   "target": "demo-lab",
+   "type": "new",
+   "title": "Links do not say where they go (/accessibility.html)",
+   "severity": "minor",
+   "finding_id": "a84b4333366a1d44"
+  },
+  {
+   "at": "2026-12-12T09:03:20Z",
+   "run_id": "20261212T090256109Z",
+   "target": "demo-lab",
+   "type": "new",
+   "title": "Images have unhelpful alt text (/accessibility.html)",
+   "severity": "minor",
+   "finding_id": "f7b6cdf485afc69c"
+  },
+  {
+   "at": "2026-12-12T09:03:20Z",
+   "run_id": "20261212T090256109Z",
+   "target": "demo-lab",
+   "type": "new",
+   "title": "No Referrer-Policy header",
+   "severity": "minor",
+   "finding_id": "5b036b95cd96299a"
+  },
+  {
+   "at": "2026-12-12T09:03:20Z",
+   "run_id": "20261212T090256109Z",
+   "target": "demo-lab",
+   "type": "new",
+   "title": "Page can be framed by other sites",
+   "severity": "minor",
+   "finding_id": "a4263e3a0cbc33b9"
+  },
+  {
+   "at": "2026-12-12T09:03:20Z",
+   "run_id": "20261212T090256109Z",
+   "target": "demo-lab",
+   "type": "new",
+   "title": "MIME type sniffing is not disabled",
+   "severity": "minor",
+   "finding_id": "a077c5672660525e"
+  },
+  {
+   "at": "2026-12-12T09:03:20Z",
+   "run_id": "20261212T090256109Z",
+   "target": "demo-lab",
+   "type": "new",
+   "title": "No Content-Security-Policy",
+   "severity": "moderate",
+   "finding_id": "fe9a37c5ccbe4925"
+  },
+  {
    "at": "2026-12-12T04:20:55Z",
    "run_id": "20261212T041818681Z",
    "target": "aura-dashboard",
