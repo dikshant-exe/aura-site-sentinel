@@ -60,5 +60,37 @@ export function toCsv(findings: Finding[]): string {
     .map((r) => r.map(cell).join(',')).join('\r\n');
 }
 
+export function parseRoute(hash: string): { name: string; params: URLSearchParams } {
+  const [name = '', query = ''] = hash.replace(/^#\/?/, '').split('?');
+  return { name: name || 'home', params: new URLSearchParams(query) };
+}
+
+export const STALE_HOURS = 36;
+export const hoursSince = (iso: string, now = Date.now()): number => {
+  const time = new Date(iso).getTime();
+  return Number.isNaN(time) ? 0 : (now - time) / 3_600_000;
+};
+
+export function buildTargetConfig(name: string, url: string, maxPages: number):
+  { ok: true; json: string } | { ok: false; error: string } {
+  let parsed: URL;
+  try {
+    parsed = new URL(url.trim());
+  } catch {
+    return { ok: false, error: 'Enter a full address such as https://example.com/' };
+  }
+  const host = parsed.hostname;
+  if (parsed.protocol !== 'https:') return { ok: false, error: 'Only https:// addresses are supported.' };
+  if (parsed.username || parsed.password) return { ok: false, error: 'Remove the username and password from the address.' };
+  if (!host.includes('.') || host.includes(':') || /^[\d.]+$/.test(host) || host.endsWith('.local') || host.endsWith('.internal'))
+    return { ok: false, error: 'Use a public website address, not localhost or an IP address.' };
+  const id = (name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'my-site');
+  const config = {
+    id, name: name.trim() || 'My website', url: `${parsed.origin}${parsed.pathname}`, authorized: true,
+    max_pages: Math.min(30, Math.max(1, Math.round(maxPages) || 6)),
+  };
+  return { ok: true, json: JSON.stringify(config, null, 2) };
+}
+
 export const imagePath = (path: string): string | undefined =>
   /^visual\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/.test(path) ? `./data/${path}` : undefined;

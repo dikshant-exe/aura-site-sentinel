@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Badge, Card, Empty } from './components';
-import { defaultTarget, formatTime, loadDataset, NoData } from './data';
+import { defaultTarget, formatTime, hoursSince, loadDataset, NoData, parseRoute, STALE_HOURS } from './data';
+import { applyTheme, getTheme, nextTheme } from './theme';
 import { Landing } from './Landing';
-import { Accessibility, Activity, Architecture, Diagnostics, Health, Overview, Performance, Reports, Visual } from './pages';
+import { Accessibility, Activity, AllFindings, Architecture, Diagnostics, Health, Overview, Performance, Reports, Visual } from './pages';
 import type { Dataset } from './types';
 
 const SECTIONS = [
   ['overview', 'Overview', Overview],
+  ['findings', 'All Findings', AllFindings],
   ['health', 'Website Health', Health],
   ['accessibility', 'Accessibility Intelligence', Accessibility],
   ['performance', 'Performance Analytics', Performance],
@@ -19,11 +21,14 @@ const SECTIONS = [
 
 type Load = { kind: 'loading' } | { kind: 'empty' } | { kind: 'error'; message: string } | { kind: 'ready'; data: Dataset };
 
-const route = () => window.location.hash.replace(/^#\/?/, '') || 'home';
+const route = () => parseRoute(window.location.hash);
 
 export function App() {
   const [state, setState] = useState<Load>({ kind: 'loading' });
-  const [section, setSection] = useState(route);
+  const [where, setWhere] = useState(route);
+  const [theme, setTheme] = useState(getTheme);
+  const section = where.name;
+  const focus = where.params.get('f') ?? undefined;
   const [targetId, setTargetId] = useState('');
 
   const load = useCallback(() => {
@@ -37,9 +42,17 @@ export function App() {
 
   useEffect(load, [load]);
   useEffect(() => {
-    const onHash = () => { setSection(route()); window.scrollTo(0, 0); };
+    const onHash = () => { setWhere(route()); if (!route().params.get('f')) window.scrollTo(0, 0); };
+    const onKey = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName ?? '';
+      if (e.key !== '/' || e.ctrlKey || e.metaKey || /INPUT|TEXTAREA|SELECT/.test(tag)) return;
+      e.preventDefault();
+      window.location.hash = '#/findings';
+      setTimeout(() => document.getElementById('finding-search')?.focus(), 80);
+    };
     window.addEventListener('hashchange', onHash);
-    return () => window.removeEventListener('hashchange', onHash);
+    window.addEventListener('keydown', onKey);
+    return () => { window.removeEventListener('hashchange', onHash); window.removeEventListener('keydown', onKey); };
   }, []);
 
   const found = SECTIONS.find(([key]) => key === section);
@@ -61,9 +74,9 @@ export function App() {
       <button type="button" className="primary" onClick={load}>Try again</button></div></Card>
   );
   else if (!data || !target) body = <Card><Empty title="No targets in the latest run" /></Card>;
-  else if (target.state === 'skipped' && id !== 'reports' && id !== 'activity')
+  else if (target.state === 'skipped' && id !== 'reports' && id !== 'activity' && id !== 'findings')
     body = <Card><Empty title="This target was not tested in the latest run">{target.note}</Empty></Card>;
-  else body = <Page data={data} target={target} />;
+  else body = <Page data={data} target={target} focus={focus} />;
 
   return (
     <div className="shell">
@@ -73,6 +86,8 @@ export function App() {
         <nav aria-label="Sections">
           {SECTIONS.map(([key, name]) => <a key={key} href={`#/${key}`} aria-current={key === id ? 'page' : undefined}>{name}</a>)}
         </nav>
+        <button type="button" className="theme" onClick={() => { const n = nextTheme(theme); applyTheme(n); setTheme(n); }}
+          aria-label={`Colour theme: ${theme}. Switch theme`}>Theme: {theme}</button>
         <p className="legal"><a href="./privacy.html">Privacy</a> <a href="./terms.html">Terms</a> <a href="./accessibility.html">Accessibility</a></p>
       </aside>
       <main id="main" tabIndex={-1}>
@@ -81,7 +96,7 @@ export function App() {
             <h1>{found ? title : 'Not found'}</h1>
             <p className="muted" data-aura-dynamic>{data ? `Last run ${formatTime(data.run.finished_at)}` : 'Autonomous website testing on GitHub Actions'}</p>
           </div>
-          {targets.length > 0 && id !== 'architecture' && (
+          {targets.length > 0 && id !== 'architecture' && id !== 'findings' && (
             <div className="targets" role="group" aria-label="Monitored target">
               {targets.map((t) => (
                 <button key={t.id} type="button" aria-pressed={t.id === target?.id} onClick={() => setTargetId(t.id)}>
@@ -93,6 +108,12 @@ export function App() {
         </header>
         {target?.kind === 'demo' && id !== 'architecture' && (
           <p className="notice">Demonstration target: real measurements of fixture pages that contain deliberate faults.</p>
+        )}
+        {data && hoursSince(data.run.finished_at) > STALE_HOURS && (
+          <p className="notice warn" role="status">
+            These results are {Math.round(hoursSince(data.run.finished_at))} hours old. The daily run may have failed:{' '}
+            <a href="https://github.com/dikshant-exe/aura-site-sentinel/actions/workflows/monitor.yml">check GitHub Actions</a>.
+          </p>
         )}
         <div key={`${id}-${target?.id}`} className="page">{body}</div>
       </main>

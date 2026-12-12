@@ -21,6 +21,8 @@ AURA tests websites in a real browser, remembers what it found, asks a Z.ai GLM 
 | Memory | New, persistent, recurring and resolved findings; run history; activity timeline |
 | GitHub | One issue per verified critical finding, no duplicates, comment when it stops reproducing |
 
+The dashboard has search and filters across all findings, shareable finding links, CSV and JSON export, light/dark themes and a generator for adding your own site.
+
 AURA never changes or merges code.
 
 ## Architecture

@@ -1,9 +1,117 @@
 import { LineChart, Ring } from './charts';
 import { Badge, Card, Empty, FindingItem, FindingList, Stat } from './components';
-import { bySeverity, formatTime, imagePath, safeExternal, SEVERITIES } from './data';
+import { useEffect, useMemo, useState } from 'react';
+import { buildTargetConfig, bySeverity, formatTime, imagePath, matches, safeExternal, SEVERITIES, toCsv } from './data';
 import type { Dataset, IndexEntry, TargetRun, TargetSummary } from './types';
 
-export interface PageProps { data: Dataset; target: TargetRun }
+export interface PageProps { data: Dataset; target: TargetRun; focus?: string }
+
+const GLOSSARY: Record<string, string> = {
+  critical: 'Breaks the site or a key feature for visitors. Fix first.',
+  serious: 'Blocks or badly hurts some visitors. Fix soon.',
+  moderate: 'Noticeable problem with a workaround.',
+  minor: 'Small issue or best-practice gap.',
+};
+
+export function AllFindings({ data, focus }: PageProps) {
+  const [query, setQuery] = useState('');
+  const [severity, setSeverity] = useState('all');
+  const [category, setCategory] = useState('all');
+  const [status, setStatus] = useState('all');
+  const all = useMemo(() => data.run.targets.flatMap((t) => bySeverity(t.findings).map((f) => ({ t, f }))), [data]);
+  const shown = all.filter(({ f }) =>
+    (severity === 'all' || f.severity === severity) && (category === 'all' || f.category === category) &&
+    (status === 'all' || f.status === status) && matches(f, query));
+  useEffect(() => {
+    if (focus) document.getElementById(`f-${focus}`)?.scrollIntoView({ block: 'center' });
+  }, [focus, all.length]);
+  const download = () => {
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([toCsv(shown.map((x) => x.f))], { type: 'text/csv' }));
+    link.download = 'aura-findings.csv';
+    link.click();
+    URL.revokeObjectURL(link.href);
+  };
+  const select = (label: string, value: string, set: (v: string) => void, options: string[]) => (
+    <label>{label}
+      <select value={value} onChange={(e) => set(e.target.value)}>
+        {['all', ...options].map((o) => <option key={o} value={o}>{o}</option>)}
+      </select>
+    </label>
+  );
+  return (
+    <>
+      <Card title="Search every finding">
+        <div className="tools">
+          <input id="finding-search" type="search" value={query} onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search by title, page or rule (press / anywhere)" aria-label="Search findings" />
+          <button type="button" onClick={download} disabled={!shown.length}>Download CSV</button>
+        </div>
+        <div className="tools selects">
+          {select('Severity', severity, setSeverity, [...SEVERITIES])}
+          {select('Category', category, setCategory, ['health', 'accessibility', 'performance', 'security'])}
+          {select('Status', status, setStatus, ['new', 'persistent', 'recurring'])}
+        </div>
+        <p className="muted" role="status">{shown.length} of {all.length} findings across all targets</p>
+        {shown.length ? shown.map(({ t, f }) => (
+          <div key={f.id}>
+            <small className="muted">{t.name}</small>
+            <FindingItem finding={f} open={f.id === focus} />
+          </div>
+        )) : <Empty title={all.length ? 'No findings match these filters' : 'No open findings'}>
+          {all.length ? 'Try clearing the search or filters.' : 'All checks that ran came back clean.'}</Empty>}
+      </Card>
+      <Card title="What the severities mean">
+        <dl className="facts">{SEVERITIES.map((s) => <div key={s} style={{ display: 'contents' }}><dt><Badge tone={s}>{s}</Badge></dt><dd>{GLOSSARY[s]}</dd></div>)}</dl>
+        <p className="muted">Severity comes from the testing tool or fixed rules. AI may suggest a different estimate, shown separately.</p>
+      </Card>
+    </>
+  );
+}
+
+function AddSite() {
+  const [name, setName] = useState('');
+  const [url, setUrl] = useState('');
+  const [pages, setPages] = useState(6);
+  const [allowed, setAllowed] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const result = url ? buildTargetConfig(name, url, pages) : null;
+  const copy = async () => {
+    if (!result?.ok) return;
+    try {
+      await navigator.clipboard.writeText(result.json);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      /* the text stays selectable on screen */
+    }
+  };
+  return (
+    <Card title="Add your website">
+      <p>Fill this in to get the configuration block. Nothing is sent anywhere; it is built in your browser.</p>
+      <div className="form">
+        <label>Site name<input value={name} onChange={(e) => setName(e.target.value)} placeholder="My shop" /></label>
+        <label>Address<input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://example.com/" inputMode="url" /></label>
+        <label>Pages to test<input type="number" min={1} max={30} value={pages} onChange={(e) => setPages(Number(e.target.value))} /></label>
+        <label className="check"><input type="checkbox" checked={allowed} onChange={(e) => setAllowed(e.target.checked)} />
+          I own this website or have permission to test it</label>
+      </div>
+      {result && !result.ok && <p role="alert" className="error">{result.error}</p>}
+      {result?.ok && allowed && (
+        <>
+          <pre tabIndex={0}>{result.json}</pre>
+          <button type="button" onClick={copy}>{copied ? 'Copied' : 'Copy'}</button>
+          <ol>
+            <li>Fork the repository on GitHub and open <code>config/aura.json</code>.</li>
+            <li>Paste this block into the <code>targets</code> list and save.</li>
+            <li>Enable GitHub Pages (Source: GitHub Actions) and run <b>Monitor and publish</b>.</li>
+          </ol>
+        </>
+      )}
+      {result?.ok && !allowed && <p className="muted">Confirm permission to see the configuration.</p>}
+    </Card>
+  );
+}
 
 const COLORS = ['#a99cff', '#4fd6c0', '#ff9f5a', '#8fb4ff'];
 const CATEGORIES = ['performance', 'accessibility', 'best-practices', 'seo'];
@@ -204,7 +312,7 @@ export function Reports({ data, target }: PageProps) {
   });
   if (!rows.length) return <Card><Empty title="No history for this target" /></Card>;
   return (
-    <Card title="Stored runs">
+    <Card title="Stored runs" aside={<a href="./data/latest.json" download="aura-latest-run.json">Download latest run (JSON)</a>}>
       <div className="scroll" tabIndex={0} role="region" aria-label="Stored runs">
         <table>
           <thead><tr><th>Run</th><th>Open</th><th>Critical</th><th>New</th><th>Resolved</th><th>Perf.</th><th>AI</th><th>Report</th></tr></thead>
@@ -262,16 +370,10 @@ export function Architecture() {
       <Card title="How a run works">
         <ol className="flow">{PIPELINE.map(([name, text]) => <li key={name}><strong>{name}</strong><span>{text}</span></li>)}</ol>
       </Card>
-      <Card title="Monitor your own website">
-        <p>Fork the repository, then add a target to <code>config/aura.json</code>. Only test sites you own or have permission to test.</p>
-        <pre tabIndex={0}>{`{
-  "id": "my-site",
-  "name": "My website",
-  "url": "https://example.com/",
-  "authorized": true,
-  "max_pages": 6
-}`}</pre>
-        <p><a href="https://github.com/dikshant-exe/aura-site-sentinel#readme">Full documentation on GitHub</a></p>
+      <AddSite />
+      <Card title="Documentation">
+        <p><a href="https://github.com/dikshant-exe/aura-site-sentinel#readme">Full documentation on GitHub</a> ·{' '}
+          <a href="https://github.com/dikshant-exe/aura-site-sentinel/blob/main/docs/LAUNCH_CHECKLIST.md">Launch checklist</a></p>
       </Card>
       <Card title="Principles and limits">
         <ul>

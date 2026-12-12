@@ -42,10 +42,25 @@ export function DiagnosisBlock({ finding }: { finding: Finding }) {
   );
 }
 
+export function CopyLink({ finding }: { finding: Finding }) {
+  const [done, setDone] = useState(false);
+  const copy = async () => {
+    const link = `${window.location.origin}${window.location.pathname}#/findings?f=${finding.id}`;
+    try {
+      await navigator.clipboard.writeText(link);
+      setDone(true);
+      setTimeout(() => setDone(false), 2000);
+    } catch {
+      window.prompt('Copy this link', link);
+    }
+  };
+  return <button type="button" onClick={copy}>{done ? 'Link copied' : 'Copy link'}</button>;
+}
+
 export function FindingItem({ finding, open = false }: { finding: Finding; open?: boolean }) {
   const help = safeExternal(finding.help_url);
   return (
-    <details className="finding" open={open}>
+    <details className="finding" id={`f-${finding.id}`} open={open}>
       <summary>
         <Badge tone={finding.severity}>{finding.severity}</Badge>
         <span className="grow">{finding.title}<small>{finding.page} · {finding.category}</small></span>
@@ -63,6 +78,7 @@ export function FindingItem({ finding, open = false }: { finding: Finding; open?
           {finding.issue_number ? ` · GitHub issue #${finding.issue_number}` : ''}
         </p>
         <DiagnosisBlock finding={finding} />
+        <p><CopyLink finding={finding} /></p>
       </div>
     </details>
   );

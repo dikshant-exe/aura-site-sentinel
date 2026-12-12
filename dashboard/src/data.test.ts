@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bySeverity, checkVersion, defaultTarget, formatTime, imagePath, matches, safeExternal, toCsv } from './data';
+import { bySeverity, checkVersion, defaultTarget, formatTime, buildTargetConfig, hoursSince, imagePath, matches, parseRoute, safeExternal, toCsv } from './data';
 import type { Finding, TargetRun } from './types';
 
 describe('dashboard data helpers', () => {
@@ -29,6 +29,21 @@ describe('dashboard data helpers', () => {
     expect(matches(f, 'LABEL')).toBe(true);
     expect(matches(f, 'zzz')).toBe(false);
     expect(toCsv([{ ...f, severity: 'minor', status: 'new', remediation: 'r' }])).toContain(`"'=HYPERLINK(""x"")"`);
+  });
+  it('parses routes with parameters', () => {
+    expect(parseRoute('').name).toBe('home');
+    const r = parseRoute('#/findings?f=abc');
+    expect([r.name, r.params.get('f')]).toEqual(['findings', 'abc']);
+  });
+  it('measures data age', () => {
+    expect(hoursSince('2026-01-01T00:00:00Z', Date.parse('2026-01-02T12:00:00Z'))).toBe(36);
+    expect(hoursSince('bad')).toBe(0);
+  });
+  it('builds a safe target config', () => {
+    const ok = buildTargetConfig('My Shop!', 'https://shop.example.com/a?x=1', 99);
+    expect(ok.ok && JSON.parse(ok.json)).toMatchObject({ id: 'my-shop', url: 'https://shop.example.com/a', max_pages: 30, authorized: true });
+    for (const bad of ['http://a.com', 'https://localhost/', 'https://10.0.0.1/', 'https://u:p@a.com/', 'nope'])
+      expect(buildTargetConfig('x', bad, 3).ok).toBe(false);
   });
   it('shows Nepal time', () => {
     expect(formatTime('2026-01-01T00:00:00Z')).toContain('05:45 NPT');
