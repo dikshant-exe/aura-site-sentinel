@@ -1,6 +1,6 @@
-# AURA report 20261212T140329876Z
+# AURA report 20261212T160036643Z
 
-Trigger: `push` · Finished: 2026-12-12T14:05:57Z · AI diagnosis: **ok**
+Trigger: `schedule` · Finished: 2026-12-12T16:01:35Z · AI diagnosis: **ok**
 
 ## Demo lab (deliberately faulty fixtures) (demonstration)
 
