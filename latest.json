@@ -1,11 +1,11 @@
 {
  "schema_version": 1,
- "run_id": "20261212T040154394Z",
- "started_at": "2026-12-12T04:01:54Z",
- "finished_at": "2026-12-12T04:06:13Z",
+ "run_id": "20261212T041818681Z",
+ "started_at": "2026-12-12T04:18:18Z",
+ "finished_at": "2026-12-12T04:20:55Z",
  "trigger": "push",
- "commit": "8ce8c03a3ea0",
- "run_url": "https://github.com/dikshant-exe/aura-site-sentinel/actions/runs/48928212773",
+ "commit": "9247e7111028",
+ "run_url": "https://github.com/dikshant-exe/aura-site-sentinel/actions/runs/48929736065",
  "targets": [
   {
    "id": "demo-lab",
@@ -20,7 +20,7 @@
      "path": "/",
      "url": "demo://fixtures/",
      "http_status": 200,
-     "load_ms": 528,
+     "load_ms": 524,
      "title": "AURA demo lab",
      "ok": true,
      "error": "",
@@ -30,7 +30,7 @@
      "path": "/accessibility.html",
      "url": "demo://fixtures/accessibility.html",
      "http_status": 200,
-     "load_ms": 520,
+     "load_ms": 513,
      "title": "Demo: accessibility faults",
      "ok": true,
      "error": "",
@@ -40,7 +40,7 @@
      "path": "/errors.html",
      "url": "demo://fixtures/errors.html",
      "http_status": 200,
-     "load_ms": 516,
+     "load_ms": 512,
      "title": "Demo: runtime faults",
      "ok": true,
      "error": "",
@@ -50,7 +50,7 @@
      "path": "/mobile.html",
      "url": "demo://fixtures/mobile.html",
      "http_status": 200,
-     "load_ms": 515,
+     "load_ms": 512,
      "title": "Demo: mobile layout fault",
      "ok": true,
      "error": "",
@@ -68,11 +68,11 @@
       "seo": 100
      },
      "metrics": {
-      "lcp_ms": 750.819,
+      "lcp_ms": 750.796,
       "cls": 0.0,
       "tbt_ms": 0.0,
-      "fcp_ms": 750.819,
-      "si_ms": 750.819
+      "fcp_ms": 750.796,
+      "si_ms": 750.796
      },
      "version": "13.8.0",
      "error": "",
@@ -88,11 +88,11 @@
       "seo": 82
      },
      "metrics": {
-      "lcp_ms": 752.212,
+      "lcp_ms": 751.026,
       "cls": 0.0,
       "tbt_ms": 0.0,
-      "fcp_ms": 752.212,
-      "si_ms": 752.212
+      "fcp_ms": 751.026,
+      "si_ms": 751.026
      },
      "version": "13.8.0",
      "error": "",
@@ -212,15 +212,15 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:55:52Z",
-     "last_seen": "2026-12-12T04:02:17Z",
+     "last_seen": "2026-12-12T04:18:42Z",
      "resolved_at": "",
-     "occurrences": 3,
+     "occurrences": 4,
      "issue_number": null,
      "diagnosis": {
       "status": "unavailable",
-      "reason": "per-run AI call limit reached; will retry on a later run",
+      "reason": "response failed validation (1 errors)",
       "model": "",
-      "generated_at": "2026-12-12T04:06:13Z",
+      "generated_at": "2026-12-12T04:20:29Z",
       "summary": "",
       "likely_cause": "",
       "affected_functionality": "",
@@ -252,9 +252,9 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:55:52Z",
-     "last_seen": "2026-12-12T04:02:17Z",
+     "last_seen": "2026-12-12T04:18:42Z",
      "resolved_at": "",
-     "occurrences": 3,
+     "occurrences": 4,
      "issue_number": null,
      "diagnosis": null
     },
@@ -279,9 +279,9 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:55:52Z",
-     "last_seen": "2026-12-12T04:02:17Z",
+     "last_seen": "2026-12-12T04:18:42Z",
      "resolved_at": "",
-     "occurrences": 3,
+     "occurrences": 4,
      "issue_number": null,
      "diagnosis": null
     },
@@ -306,9 +306,9 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:55:52Z",
-     "last_seen": "2026-12-12T04:02:17Z",
+     "last_seen": "2026-12-12T04:18:42Z",
      "resolved_at": "",
-     "occurrences": 3,
+     "occurrences": 4,
      "issue_number": null,
      "diagnosis": null
     },
@@ -338,9 +338,9 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-12T04:02:17Z",
+     "last_seen": "2026-12-12T04:18:42Z",
      "resolved_at": "",
-     "occurrences": 5,
+     "occurrences": 6,
      "issue_number": null,
      "diagnosis": {
       "status": "ok",
@@ -368,6 +368,114 @@
      }
     },
     {
+     "id": "f7f96f4eee6401ad",
+     "category": "seo",
+     "rule": "missing-canonical",
+     "title": "No canonical link (/)",
+     "severity": "minor",
+     "page": "/",
+     "url": "demo://fixtures/",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "dom",
+       "detail": "link[rel=\"canonical\"] is absent"
+      }
+     ],
+     "remediation": "Add a canonical link to the preferred absolute URL.",
+     "help_url": "",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-12T04:18:42Z",
+     "last_seen": "2026-12-12T04:18:42Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "diagnosis": null
+    },
+    {
+     "id": "10e0d641671577a7",
+     "category": "seo",
+     "rule": "missing-open-graph",
+     "title": "Social sharing tags are incomplete (/)",
+     "severity": "minor",
+     "page": "/",
+     "url": "demo://fixtures/",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "dom",
+       "detail": "Missing: og:title, og:description, og:image"
+      }
+     ],
+     "remediation": "Add Open Graph tags so shared links show a preview.",
+     "help_url": "",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-12T04:18:42Z",
+     "last_seen": "2026-12-12T04:18:42Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "diagnosis": null
+    },
+    {
+     "id": "adc4758722b2dc96",
+     "category": "seo",
+     "rule": "missing-robots-txt",
+     "title": "robots.txt is missing",
+     "severity": "minor",
+     "page": "/",
+     "url": "demo://fixtures/robots.txt",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "http",
+       "detail": "demo://fixtures/robots.txt returned HTTP 404"
+      }
+     ],
+     "remediation": "Publish a robots.txt so search engines can find the site.",
+     "help_url": "",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-12T04:18:42Z",
+     "last_seen": "2026-12-12T04:18:42Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "diagnosis": null
+    },
+    {
+     "id": "f70700072a83012c",
+     "category": "seo",
+     "rule": "missing-sitemap",
+     "title": "sitemap.xml is missing",
+     "severity": "minor",
+     "page": "/",
+     "url": "demo://fixtures/sitemap.xml",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "http",
+       "detail": "demo://fixtures/sitemap.xml returned HTTP 404"
+      }
+     ],
+     "remediation": "Publish a sitemap.xml so search engines can find the site.",
+     "help_url": "",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-12T04:18:42Z",
+     "last_seen": "2026-12-12T04:18:42Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "diagnosis": null
+    },
+    {
      "id": "09321125165ab146",
      "category": "accessibility",
      "rule": "aria-roles",
@@ -393,9 +501,9 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-12T04:02:17Z",
+     "last_seen": "2026-12-12T04:18:42Z",
      "resolved_at": "",
-     "occurrences": 5,
+     "occurrences": 6,
      "issue_number": null,
      "diagnosis": {
       "status": "ok",
@@ -449,9 +557,9 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-12T04:02:17Z",
+     "last_seen": "2026-12-12T04:18:42Z",
      "resolved_at": "",
-     "occurrences": 5,
+     "occurrences": 6,
      "issue_number": null,
      "diagnosis": {
       "status": "ok",
@@ -504,9 +612,9 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-12T04:02:17Z",
+     "last_seen": "2026-12-12T04:18:42Z",
      "resolved_at": "",
-     "occurrences": 5,
+     "occurrences": 6,
      "issue_number": null,
      "diagnosis": {
       "status": "ok",
@@ -562,9 +670,9 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-12T04:02:17Z",
+     "last_seen": "2026-12-12T04:18:42Z",
      "resolved_at": "",
-     "occurrences": 5,
+     "occurrences": 6,
      "issue_number": null,
      "diagnosis": {
       "status": "ok",
@@ -618,23 +726,34 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-12T04:02:17Z",
+     "last_seen": "2026-12-12T04:18:42Z",
      "resolved_at": "",
-     "occurrences": 5,
+     "occurrences": 6,
      "issue_number": null,
      "diagnosis": {
-      "status": "unavailable",
-      "reason": "per-run AI call limit reached; will retry on a later run",
-      "model": "",
-      "generated_at": "2026-12-12T04:06:13Z",
-      "summary": "",
-      "likely_cause": "",
-      "affected_functionality": "",
-      "severity": null,
-      "confidence": null,
-      "repairs": [],
-      "verification": [],
-      "evidence_ids": []
+      "status": "ok",
+      "reason": "",
+      "model": "glm-4.7-flash",
+      "generated_at": "2026-12-12T04:20:55Z",
+      "summary": "A heading element (h4) is used without a preceding h3 element, causing a jump of two heading levels.",
+      "likely_cause": "The HTML structure contains an h4 element that is not preceded by an h3 element. This violates the sequential hierarchy rule where heading levels should increase by one (e.g., h1 -> h2 -> h3).",
+      "affected_functionality": "Screen reader navigation and keyboard navigation for users relying on heading landmarks.",
+      "severity": "moderate",
+      "confidence": 1.0,
+      "repairs": [
+       "Ensure the h4 element is preceded by an h3 element in the DOM order.",
+       "If the content is not semantically a sub-section of the previous heading, consider using a different element (e.g., p, div) or adjusting the heading level.",
+       "Review the heading hierarchy to ensure it follows a logical, single-level progression."
+      ],
+      "verification": [
+       "Check the HTML source code to confirm the presence of an h3 immediately before the h4.",
+       "Run the accessibility test again to confirm the 'heading-order' rule passes.",
+       "Verify that the heading hierarchy remains logical and readable."
+      ],
+      "evidence_ids": [
+       "E1",
+       "E2"
+      ]
      }
     },
     {
@@ -663,9 +782,9 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-12T04:02:17Z",
+     "last_seen": "2026-12-12T04:18:42Z",
      "resolved_at": "",
-     "occurrences": 5,
+     "occurrences": 6,
      "issue_number": null,
      "diagnosis": {
       "status": "ok",
@@ -717,9 +836,9 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-12T04:02:17Z",
+     "last_seen": "2026-12-12T04:18:42Z",
      "resolved_at": "",
-     "occurrences": 5,
+     "occurrences": 6,
      "issue_number": null,
      "diagnosis": {
       "status": "ok",
@@ -775,9 +894,9 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-12T04:02:17Z",
+     "last_seen": "2026-12-12T04:18:42Z",
      "resolved_at": "",
-     "occurrences": 5,
+     "occurrences": 6,
      "issue_number": null,
      "diagnosis": {
       "status": "ok",
@@ -824,9 +943,9 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-12T04:02:17Z",
+     "last_seen": "2026-12-12T04:18:42Z",
      "resolved_at": "",
-     "occurrences": 5,
+     "occurrences": 6,
      "issue_number": null,
      "diagnosis": {
       "status": "ok",
@@ -873,15 +992,15 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-12T04:02:17Z",
+     "last_seen": "2026-12-12T04:18:42Z",
      "resolved_at": "",
-     "occurrences": 5,
+     "occurrences": 6,
      "issue_number": null,
      "diagnosis": {
       "status": "unavailable",
       "reason": "per-run AI call limit reached; will retry on a later run",
       "model": "",
-      "generated_at": "2026-12-12T04:06:13Z",
+      "generated_at": "2026-12-12T04:20:55Z",
       "summary": "",
       "likely_cause": "",
       "affected_functionality": "",
@@ -891,6 +1010,110 @@
       "verification": [],
       "evidence_ids": []
      }
+    },
+    {
+     "id": "f0a52cd0fb98d58e",
+     "category": "seo",
+     "rule": "missing-meta-description",
+     "title": "No meta description (/accessibility.html)",
+     "severity": "moderate",
+     "page": "/accessibility.html",
+     "url": "demo://fixtures/accessibility.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "dom",
+       "detail": "meta[name=\"description\"] is absent or empty"
+      }
+     ],
+     "remediation": "Add a 50 to 160 character description that summarises the page.",
+     "help_url": "",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-12T04:18:42Z",
+     "last_seen": "2026-12-12T04:18:42Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "diagnosis": {
+      "status": "ok",
+      "reason": "",
+      "model": "glm-4.7-flash",
+      "generated_at": "2026-12-12T04:19:25Z",
+      "summary": "The page is missing a meta description tag, which is required for SEO.",
+      "likely_cause": "The HTML code for the page does not include a <meta name=\"description\"> tag.",
+      "affected_functionality": "SEO and search engine result page (SERP) display",
+      "severity": "moderate",
+      "confidence": 0.9,
+      "repairs": [
+       "Add a <meta name=\"description\" content=\"[appropriate description of the page content]\"> tag within the <head> section of the HTML.",
+       "Ensure the description is concise, relevant, and includes primary keywords.",
+       "Verify the description is not empty."
+      ],
+      "verification": [
+       "Inspect the page source code to confirm the presence of the meta description tag.",
+       "Use a search engine to verify the description appears in search results.",
+       "Run the automated test again to confirm the rule passes."
+      ],
+      "evidence_ids": [
+       "E1"
+      ]
+     }
+    },
+    {
+     "id": "7178133f8c3f2e2f",
+     "category": "seo",
+     "rule": "missing-canonical",
+     "title": "No canonical link (/accessibility.html)",
+     "severity": "minor",
+     "page": "/accessibility.html",
+     "url": "demo://fixtures/accessibility.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "dom",
+       "detail": "link[rel=\"canonical\"] is absent"
+      }
+     ],
+     "remediation": "Add a canonical link to the preferred absolute URL.",
+     "help_url": "",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-12T04:18:42Z",
+     "last_seen": "2026-12-12T04:18:42Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "diagnosis": null
+    },
+    {
+     "id": "c64266ef1ceef453",
+     "category": "seo",
+     "rule": "missing-open-graph",
+     "title": "Social sharing tags are incomplete (/accessibility.html)",
+     "severity": "minor",
+     "page": "/accessibility.html",
+     "url": "demo://fixtures/accessibility.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "dom",
+       "detail": "Missing: og:title, og:description, og:image"
+      }
+     ],
+     "remediation": "Add Open Graph tags so shared links show a preview.",
+     "help_url": "",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-12T04:18:42Z",
+     "last_seen": "2026-12-12T04:18:42Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "diagnosis": null
     },
     {
      "id": "028512db2b2f40d8",
@@ -913,9 +1136,9 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-12T04:02:17Z",
+     "last_seen": "2026-12-12T04:18:42Z",
      "resolved_at": "",
-     "occurrences": 5,
+     "occurrences": 6,
      "issue_number": null,
      "diagnosis": {
       "status": "ok",
@@ -963,15 +1186,15 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-12T04:02:17Z",
+     "last_seen": "2026-12-12T04:18:42Z",
      "resolved_at": "",
-     "occurrences": 5,
+     "occurrences": 6,
      "issue_number": null,
      "diagnosis": {
       "status": "unavailable",
       "reason": "per-run AI call limit reached; will retry on a later run",
       "model": "",
-      "generated_at": "2026-12-12T04:06:13Z",
+      "generated_at": "2026-12-12T04:20:55Z",
       "summary": "",
       "likely_cause": "",
       "affected_functionality": "",
@@ -980,6 +1203,56 @@
       "repairs": [],
       "verification": [],
       "evidence_ids": []
+     }
+    },
+    {
+     "id": "661a2794c3c3416c",
+     "category": "health",
+     "rule": "failed-resource",
+     "title": "Resource failed to load: missing-photo.png",
+     "severity": "serious",
+     "page": "/errors.html",
+     "url": "demo://fixtures/errors.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "network",
+       "detail": "demo://fixtures/missing-photo.png -> HTTP 404"
+      }
+     ],
+     "remediation": "Restore the file, correct its URL, or remove the reference.",
+     "help_url": "",
+     "verified": true,
+     "status": "persistent",
+     "first_seen": "2026-12-11T12:00:13Z",
+     "last_seen": "2026-12-12T04:18:42Z",
+     "resolved_at": "",
+     "occurrences": 6,
+     "issue_number": null,
+     "diagnosis": {
+      "status": "ok",
+      "reason": "",
+      "model": "glm-4.7-flash",
+      "generated_at": "2026-12-12T04:05:35Z",
+      "summary": "A required image resource (missing-photo.png) failed to load with a 404 status code on the /errors.html page.",
+      "likely_cause": "The image file 'missing-photo.png' does not exist in the expected location (demo://fixtures/), resulting in a 404 Not Found error.",
+      "affected_functionality": "Image display and visual rendering on the /errors.html page.",
+      "severity": "serious",
+      "confidence": 1.0,
+      "repairs": [
+       "Create the missing image file 'missing-photo.png' in the fixtures directory.",
+       "Or update the HTML source code to reference an existing image file.",
+       "Or remove the broken image tag from the HTML if the image is not required."
+      ],
+      "verification": [
+       "Check that the file 'missing-photo.png' exists in the fixtures directory.",
+       "Reload the /errors.html page and verify the image loads successfully.",
+       "Confirm the network request returns a 200 OK status instead of 404."
+      ],
+      "evidence_ids": [
+       "E1"
+      ]
      }
     },
     {
@@ -1003,9 +1276,9 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-12T04:02:17Z",
+     "last_seen": "2026-12-12T04:18:42Z",
      "resolved_at": "",
-     "occurrences": 5,
+     "occurrences": 6,
      "issue_number": null,
      "diagnosis": {
       "status": "ok",
@@ -1035,56 +1308,6 @@
      }
     },
     {
-     "id": "661a2794c3c3416c",
-     "category": "health",
-     "rule": "failed-resource",
-     "title": "Resource failed to load: missing-photo.png",
-     "severity": "serious",
-     "page": "/errors.html",
-     "url": "demo://fixtures/errors.html",
-     "selector": "",
-     "evidence": [
-      {
-       "id": "E1",
-       "kind": "network",
-       "detail": "demo://fixtures/missing-photo.png -> HTTP 404"
-      }
-     ],
-     "remediation": "Restore the file, correct its URL, or remove the reference.",
-     "help_url": "",
-     "verified": true,
-     "status": "persistent",
-     "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-12T04:02:17Z",
-     "resolved_at": "",
-     "occurrences": 5,
-     "issue_number": null,
-     "diagnosis": {
-      "status": "ok",
-      "reason": "",
-      "model": "glm-4.7-flash",
-      "generated_at": "2026-12-12T04:05:35Z",
-      "summary": "A required image resource (missing-photo.png) failed to load with a 404 status code on the /errors.html page.",
-      "likely_cause": "The image file 'missing-photo.png' does not exist in the expected location (demo://fixtures/), resulting in a 404 Not Found error.",
-      "affected_functionality": "Image display and visual rendering on the /errors.html page.",
-      "severity": "serious",
-      "confidence": 1.0,
-      "repairs": [
-       "Create the missing image file 'missing-photo.png' in the fixtures directory.",
-       "Or update the HTML source code to reference an existing image file.",
-       "Or remove the broken image tag from the HTML if the image is not required."
-      ],
-      "verification": [
-       "Check that the file 'missing-photo.png' exists in the fixtures directory.",
-       "Reload the /errors.html page and verify the image loads successfully.",
-       "Confirm the network request returns a 200 OK status instead of 404."
-      ],
-      "evidence_ids": [
-       "E1"
-      ]
-     }
-    },
-    {
      "id": "86c59e6693db54c1",
      "category": "health",
      "rule": "broken-image",
@@ -1105,9 +1328,9 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-12T04:02:17Z",
+     "last_seen": "2026-12-12T04:18:42Z",
      "resolved_at": "",
-     "occurrences": 5,
+     "occurrences": 6,
      "issue_number": null,
      "diagnosis": {
       "status": "ok",
@@ -1134,6 +1357,214 @@
      }
     },
     {
+     "id": "7ef6ad0cb4649e1d",
+     "category": "seo",
+     "rule": "missing-meta-description",
+     "title": "No meta description (/errors.html)",
+     "severity": "moderate",
+     "page": "/errors.html",
+     "url": "demo://fixtures/errors.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "dom",
+       "detail": "meta[name=\"description\"] is absent or empty"
+      }
+     ],
+     "remediation": "Add a 50 to 160 character description that summarises the page.",
+     "help_url": "",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-12T04:18:42Z",
+     "last_seen": "2026-12-12T04:18:42Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "diagnosis": {
+      "status": "ok",
+      "reason": "",
+      "model": "glm-4.7-flash",
+      "generated_at": "2026-12-12T04:19:37Z",
+      "summary": "The page lacks a meta description tag, which is important for SEO and social sharing.",
+      "likely_cause": "The HTML document for /errors.html does not contain a <meta name=\"description\"> tag, or the tag exists but has no content.",
+      "affected_functionality": "SEO, Social Media Sharing, Search Engine Indexing",
+      "severity": "moderate",
+      "confidence": 0.95,
+      "repairs": [
+       "Add a <meta name=\"description\" content=\"...\"> tag to the <head> section of the HTML document.",
+       "Ensure the content attribute provides a concise and relevant summary of the page's purpose.",
+       "Verify the tag is placed before the closing </head> tag."
+      ],
+      "verification": [
+       "Inspect the HTML source code of /errors.html to confirm the presence of the meta description tag.",
+       "Use a browser developer tool or SEO checker to validate that the meta description is now populated.",
+       "Check that the meta description is not empty and contains meaningful text."
+      ],
+      "evidence_ids": [
+       "E1"
+      ]
+     }
+    },
+    {
+     "id": "5276deaad5a1d221",
+     "category": "seo",
+     "rule": "missing-canonical",
+     "title": "No canonical link (/errors.html)",
+     "severity": "minor",
+     "page": "/errors.html",
+     "url": "demo://fixtures/errors.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "dom",
+       "detail": "link[rel=\"canonical\"] is absent"
+      }
+     ],
+     "remediation": "Add a canonical link to the preferred absolute URL.",
+     "help_url": "",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-12T04:18:42Z",
+     "last_seen": "2026-12-12T04:18:42Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "diagnosis": null
+    },
+    {
+     "id": "fde98cb3a0fe64f7",
+     "category": "seo",
+     "rule": "missing-open-graph",
+     "title": "Social sharing tags are incomplete (/errors.html)",
+     "severity": "minor",
+     "page": "/errors.html",
+     "url": "demo://fixtures/errors.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "dom",
+       "detail": "Missing: og:title, og:description, og:image"
+      }
+     ],
+     "remediation": "Add Open Graph tags so shared links show a preview.",
+     "help_url": "",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-12T04:18:42Z",
+     "last_seen": "2026-12-12T04:18:42Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "diagnosis": null
+    },
+    {
+     "id": "907a2c0d0217f660",
+     "category": "seo",
+     "rule": "missing-meta-description",
+     "title": "No meta description (/mobile.html)",
+     "severity": "moderate",
+     "page": "/mobile.html",
+     "url": "demo://fixtures/mobile.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "dom",
+       "detail": "meta[name=\"description\"] is absent or empty"
+      }
+     ],
+     "remediation": "Add a 50 to 160 character description that summarises the page.",
+     "help_url": "",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-12T04:18:42Z",
+     "last_seen": "2026-12-12T04:18:42Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "diagnosis": {
+      "status": "ok",
+      "reason": "",
+      "model": "glm-4.7-flash",
+      "generated_at": "2026-12-12T04:19:45Z",
+      "summary": "The page is missing a meta description tag, which is required for SEO.",
+      "likely_cause": "The HTML does not contain a <meta name=\"description\"> tag, or the tag exists but is empty.",
+      "affected_functionality": "SEO (Search Engine Optimization) and social media sharing previews.",
+      "severity": "moderate",
+      "confidence": 0.9,
+      "repairs": [
+       "Add a <meta name=\"description\" content=\"...\"> tag to the <head> section of the HTML.",
+       "Ensure the content attribute contains a concise, relevant summary of the page's content.",
+       "Verify the tag is not empty (e.g., ensure content=\"\" is not used)."
+      ],
+      "verification": [
+       "Inspect the page source to confirm the presence of the meta description tag.",
+       "Check that the tag is located within the <head> section.",
+       "Validate that the content attribute contains text and is not empty."
+      ],
+      "evidence_ids": [
+       "E1"
+      ]
+     }
+    },
+    {
+     "id": "73d15b2e2f04155b",
+     "category": "seo",
+     "rule": "missing-canonical",
+     "title": "No canonical link (/mobile.html)",
+     "severity": "minor",
+     "page": "/mobile.html",
+     "url": "demo://fixtures/mobile.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "dom",
+       "detail": "link[rel=\"canonical\"] is absent"
+      }
+     ],
+     "remediation": "Add a canonical link to the preferred absolute URL.",
+     "help_url": "",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-12T04:18:42Z",
+     "last_seen": "2026-12-12T04:18:42Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "diagnosis": null
+    },
+    {
+     "id": "793e9e9e23333c6c",
+     "category": "seo",
+     "rule": "missing-open-graph",
+     "title": "Social sharing tags are incomplete (/mobile.html)",
+     "severity": "minor",
+     "page": "/mobile.html",
+     "url": "demo://fixtures/mobile.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "dom",
+       "detail": "Missing: og:title, og:description, og:image"
+      }
+     ],
+     "remediation": "Add Open Graph tags so shared links show a preview.",
+     "help_url": "",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-12T04:18:42Z",
+     "last_seen": "2026-12-12T04:18:42Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "diagnosis": null
+    },
+    {
      "id": "9339f30728d17a65",
      "category": "health",
      "rule": "missing-viewport",
@@ -1154,23 +1585,30 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-12T04:02:17Z",
+     "last_seen": "2026-12-12T04:18:42Z",
      "resolved_at": "",
-     "occurrences": 5,
+     "occurrences": 6,
      "issue_number": null,
      "diagnosis": {
-      "status": "unavailable",
-      "reason": "per-run AI call limit reached; will retry on a later run",
-      "model": "",
-      "generated_at": "2026-12-12T04:06:13Z",
-      "summary": "",
-      "likely_cause": "",
-      "affected_functionality": "",
-      "severity": null,
-      "confidence": null,
-      "repairs": [],
-      "verification": [],
-      "evidence_ids": []
+      "status": "ok",
+      "reason": "",
+      "model": "glm-4.7-flash",
+      "generated_at": "2026-12-12T04:19:50Z",
+      "summary": "The mobile page lacks a viewport meta tag, which prevents the page from rendering correctly on mobile devices.",
+      "likely_cause": "The HTML document at /mobile.html is missing the required <meta name=\"viewport\"> tag, which is essential for responsive design on mobile browsers.",
+      "affected_functionality": "Mobile responsiveness and layout rendering on mobile devices.",
+      "severity": "serious",
+      "confidence": 1.0,
+      "repairs": [
+       "Add a viewport meta tag to the <head> section of /mobile.html, e.g., <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">."
+      ],
+      "verification": [
+       "Inspect the HTML source of /mobile.html to confirm the presence of the viewport meta tag.",
+       "Test the page on a mobile device or mobile emulator to verify the layout renders correctly."
+      ],
+      "evidence_ids": [
+       "E1"
+      ]
      }
     },
     {
@@ -1214,28 +1652,43 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-12T04:02:17Z",
+     "last_seen": "2026-12-12T04:18:42Z",
      "resolved_at": "",
-     "occurrences": 5,
+     "occurrences": 6,
      "issue_number": null,
      "diagnosis": {
-      "status": "unavailable",
-      "reason": "per-run AI call limit reached; will retry on a later run",
-      "model": "",
-      "generated_at": "2026-12-12T04:06:13Z",
-      "summary": "",
-      "likely_cause": "",
-      "affected_functionality": "",
-      "severity": null,
-      "confidence": null,
-      "repairs": [],
-      "verification": [],
-      "evidence_ids": []
+      "status": "ok",
+      "reason": "",
+      "model": "glm-4.7-flash",
+      "generated_at": "2026-12-12T04:19:57Z",
+      "summary": "The mobile page layout is wider than the viewport, causing horizontal scrolling.",
+      "likely_cause": "The main container or body element has a fixed width (e.g., 1395px) that exceeds the phone screen width (390px), preventing the content from shrinking to fit the available space.",
+      "affected_functionality": "Horizontal scrolling on mobile devices, which is generally undesirable and can indicate a failure of responsive design.",
+      "severity": "serious",
+      "confidence": 0.9,
+      "repairs": [
+       "Remove fixed width properties (e.g., width: 1395px) from the body or main container.",
+       "Ensure the main container uses percentage-based widths (e.g., width: 100%) or flexbox/grid properties that allow shrinking.",
+       "Check for `min-width` properties that might be preventing the container from shrinking below the viewport width."
+      ],
+      "verification": [
+       "Measure the width of the main container after applying the fix to ensure it is less than or equal to the viewport width.",
+       "Test the page on a 390px wide device to confirm horizontal scrolling is eliminated.",
+       "Verify that text and elements remain readable and properly aligned within the new width."
+      ],
+      "evidence_ids": [
+       "E1",
+       "E2",
+       "E3",
+       "E4",
+       "E5"
+      ]
      }
     }
    ],
    "resolved": [],
-   "errors": []
+   "errors": [],
+   "suppressed": 0
   },
   {
    "id": "aura-dashboard",
@@ -1250,7 +1703,7 @@
      "path": "/",
      "url": "https://dikshant-exe.github.io/aura-site-sentinel/",
      "http_status": 200,
-     "load_ms": 1130,
+     "load_ms": 874,
      "title": "AURA — Autonomous Web Quality & Repair Intelligence",
      "ok": true,
      "error": "",
@@ -1260,7 +1713,7 @@
      "path": "/privacy.html",
      "url": "https://dikshant-exe.github.io/aura-site-sentinel/privacy.html",
      "http_status": 200,
-     "load_ms": 566,
+     "load_ms": 676,
      "title": "Privacy · AURA",
      "ok": true,
      "error": "",
@@ -1270,7 +1723,7 @@
      "path": "/terms.html",
      "url": "https://dikshant-exe.github.io/aura-site-sentinel/terms.html",
      "http_status": 200,
-     "load_ms": 523,
+     "load_ms": 596,
      "title": "Terms of use · AURA",
      "ok": true,
      "error": "",
@@ -1280,7 +1733,7 @@
      "path": "/accessibility.html",
      "url": "https://dikshant-exe.github.io/aura-site-sentinel/accessibility.html",
      "http_status": 200,
-     "load_ms": 524,
+     "load_ms": 601,
      "title": "Accessibility statement · AURA",
      "ok": true,
      "error": "",
@@ -1298,11 +1751,11 @@
       "seo": 100
      },
      "metrics": {
-      "lcp_ms": 900.735,
+      "lcp_ms": 904.457,
       "cls": 0.008,
       "tbt_ms": 0.0,
-      "fcp_ms": 900.735,
-      "si_ms": 900.735
+      "fcp_ms": 904.457,
+      "si_ms": 904.457
      },
      "version": "13.8.0",
      "error": "",
@@ -1314,7 +1767,7 @@
      "page": "/",
      "viewport": "desktop",
      "status": "changed",
-     "diff_ratio": 0.17848,
+     "diff_ratio": 0.99895,
      "current": "visual/aura-dashboard/8a5edab282632443-desktop.webp",
      "previous": "visual/aura-dashboard/8a5edab282632443-desktop-previous.webp",
      "diff": "visual/aura-dashboard/8a5edab282632443-desktop-diff.webp",
@@ -1324,7 +1777,7 @@
      "page": "/",
      "viewport": "mobile",
      "status": "changed",
-     "diff_ratio": 0.16939,
+     "diff_ratio": 0.998,
      "current": "visual/aura-dashboard/8a5edab282632443-mobile.webp",
      "previous": "visual/aura-dashboard/8a5edab282632443-mobile-previous.webp",
      "diff": "visual/aura-dashboard/8a5edab282632443-mobile-diff.webp",
@@ -1333,8 +1786,8 @@
     {
      "page": "/privacy.html",
      "viewport": "desktop",
-     "status": "baseline",
-     "diff_ratio": null,
+     "status": "unchanged",
+     "diff_ratio": 0.0,
      "current": "visual/aura-dashboard/4e6462aac3987692-desktop.webp",
      "previous": "",
      "diff": "",
@@ -1343,8 +1796,8 @@
     {
      "page": "/privacy.html",
      "viewport": "mobile",
-     "status": "baseline",
-     "diff_ratio": null,
+     "status": "unchanged",
+     "diff_ratio": 0.0,
      "current": "visual/aura-dashboard/4e6462aac3987692-mobile.webp",
      "previous": "",
      "diff": "",
@@ -1353,8 +1806,8 @@
     {
      "page": "/terms.html",
      "viewport": "desktop",
-     "status": "baseline",
-     "diff_ratio": null,
+     "status": "unchanged",
+     "diff_ratio": 0.0,
      "current": "visual/aura-dashboard/47f0e8934fe6baef-desktop.webp",
      "previous": "",
      "diff": "",
@@ -1363,8 +1816,8 @@
     {
      "page": "/terms.html",
      "viewport": "mobile",
-     "status": "baseline",
-     "diff_ratio": null,
+     "status": "unchanged",
+     "diff_ratio": 0.0,
      "current": "visual/aura-dashboard/47f0e8934fe6baef-mobile.webp",
      "previous": "",
      "diff": "",
@@ -1373,8 +1826,8 @@
     {
      "page": "/accessibility.html",
      "viewport": "desktop",
-     "status": "baseline",
-     "diff_ratio": null,
+     "status": "unchanged",
+     "diff_ratio": 0.0,
      "current": "visual/aura-dashboard/296214107bafac6a-desktop.webp",
      "previous": "",
      "diff": "",
@@ -1383,8 +1836,8 @@
     {
      "page": "/accessibility.html",
      "viewport": "mobile",
-     "status": "baseline",
-     "diff_ratio": null,
+     "status": "unchanged",
+     "diff_ratio": 0.0,
      "current": "visual/aura-dashboard/296214107bafac6a-mobile.webp",
      "previous": "",
      "diff": "",
@@ -1401,6 +1854,89 @@
     "error": ""
    },
    "findings": [
+    {
+     "id": "5aee0e62d8e188ad",
+     "category": "seo",
+     "rule": "missing-open-graph",
+     "title": "Social sharing tags are incomplete (/privacy.html)",
+     "severity": "minor",
+     "page": "/privacy.html",
+     "url": "https://dikshant-exe.github.io/aura-site-sentinel/privacy.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "dom",
+       "detail": "Missing: og:title, og:description, og:image"
+      }
+     ],
+     "remediation": "Add Open Graph tags so shared links show a preview.",
+     "help_url": "",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-12T04:19:20Z",
+     "last_seen": "2026-12-12T04:19:20Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "diagnosis": null
+    },
+    {
+     "id": "5b493b2e33db4962",
+     "category": "seo",
+     "rule": "missing-open-graph",
+     "title": "Social sharing tags are incomplete (/terms.html)",
+     "severity": "minor",
+     "page": "/terms.html",
+     "url": "https://dikshant-exe.github.io/aura-site-sentinel/terms.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "dom",
+       "detail": "Missing: og:title, og:description, og:image"
+      }
+     ],
+     "remediation": "Add Open Graph tags so shared links show a preview.",
+     "help_url": "",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-12T04:19:20Z",
+     "last_seen": "2026-12-12T04:19:20Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "diagnosis": null
+    },
+    {
+     "id": "a639f4241f83c2c5",
+     "category": "seo",
+     "rule": "missing-open-graph",
+     "title": "Social sharing tags are incomplete (/accessibility.html)",
+     "severity": "minor",
+     "page": "/accessibility.html",
+     "url": "https://dikshant-exe.github.io/aura-site-sentinel/accessibility.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "dom",
+       "detail": "Missing: og:title, og:description, og:image"
+      }
+     ],
+     "remediation": "Add Open Graph tags so shared links show a preview.",
+     "help_url": "",
+     "verified": true,
+     "status": "new",
+     "first_seen": "2026-12-12T04:19:20Z",
+     "last_seen": "2026-12-12T04:19:20Z",
+     "resolved_at": "",
+     "occurrences": 1,
+     "issue_number": null,
+     "diagnosis": null
+    }
+   ],
+   "resolved": [
     {
      "id": "c10c0d7af5855d59",
      "category": "security",
@@ -1420,10 +1956,10 @@
      "remediation": "Send X-Content-Type-Options: nosniff.",
      "help_url": "",
      "verified": true,
-     "status": "persistent",
+     "status": "resolved",
      "first_seen": "2026-12-11T12:56:20Z",
      "last_seen": "2026-12-12T04:02:55Z",
-     "resolved_at": "",
+     "resolved_at": "2026-12-12T04:19:20Z",
      "occurrences": 3,
      "issue_number": null,
      "diagnosis": null
@@ -1447,10 +1983,10 @@
      "remediation": "Send frame-ancestors 'self' in a CSP header. A meta tag cannot set it, and some static hosts, including GitHub Pages, do not allow custom headers.",
      "help_url": "",
      "verified": true,
-     "status": "persistent",
+     "status": "resolved",
      "first_seen": "2026-12-11T12:56:20Z",
      "last_seen": "2026-12-12T04:02:55Z",
-     "resolved_at": "",
+     "resolved_at": "2026-12-12T04:19:20Z",
      "occurrences": 3,
      "issue_number": null,
      "diagnosis": null
@@ -1474,25 +2010,25 @@
      "remediation": "Send Referrer-Policy: strict-origin-when-cross-origin.",
      "help_url": "",
      "verified": true,
-     "status": "persistent",
+     "status": "resolved",
      "first_seen": "2026-12-11T12:56:20Z",
      "last_seen": "2026-12-12T04:02:55Z",
-     "resolved_at": "",
+     "resolved_at": "2026-12-12T04:19:20Z",
      "occurrences": 3,
      "issue_number": null,
      "diagnosis": null
     }
    ],
-   "resolved": [],
-   "errors": []
+   "errors": [],
+   "suppressed": 3
   }
  ],
  "ai": {
   "status": "partial",
-  "model": "glm-4.5-flash",
-  "calls": 13,
-  "diagnosed": 5,
-  "cached": 8,
-  "reason": "per-run AI call limit reached"
+  "model": "glm-4.7-flash",
+  "calls": 12,
+  "diagnosed": 6,
+  "cached": 13,
+  "reason": "response failed validation (1 errors)"
  }
 }

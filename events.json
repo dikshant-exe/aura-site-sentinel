@@ -2,6 +2,195 @@
  "schema_version": 1,
  "events": [
   {
+   "at": "2026-12-12T04:20:55Z",
+   "run_id": "20261212T041818681Z",
+   "target": "aura-dashboard",
+   "type": "visual-change",
+   "title": "Layout changed on / (mobile)",
+   "severity": null,
+   "finding_id": ""
+  },
+  {
+   "at": "2026-12-12T04:20:55Z",
+   "run_id": "20261212T041818681Z",
+   "target": "aura-dashboard",
+   "type": "visual-change",
+   "title": "Layout changed on / (desktop)",
+   "severity": null,
+   "finding_id": ""
+  },
+  {
+   "at": "2026-12-12T04:19:20Z",
+   "run_id": "20261212T041818681Z",
+   "target": "aura-dashboard",
+   "type": "resolved",
+   "title": "No Referrer-Policy header",
+   "severity": "minor",
+   "finding_id": "192c87b731da2dbf"
+  },
+  {
+   "at": "2026-12-12T04:19:20Z",
+   "run_id": "20261212T041818681Z",
+   "target": "aura-dashboard",
+   "type": "resolved",
+   "title": "Page can be framed by other sites",
+   "severity": "minor",
+   "finding_id": "9767da41676cad77"
+  },
+  {
+   "at": "2026-12-12T04:19:20Z",
+   "run_id": "20261212T041818681Z",
+   "target": "aura-dashboard",
+   "type": "resolved",
+   "title": "MIME type sniffing is not disabled",
+   "severity": "minor",
+   "finding_id": "c10c0d7af5855d59"
+  },
+  {
+   "at": "2026-12-12T04:19:20Z",
+   "run_id": "20261212T041818681Z",
+   "target": "aura-dashboard",
+   "type": "new",
+   "title": "Social sharing tags are incomplete (/accessibility.html)",
+   "severity": "minor",
+   "finding_id": "a639f4241f83c2c5"
+  },
+  {
+   "at": "2026-12-12T04:19:20Z",
+   "run_id": "20261212T041818681Z",
+   "target": "aura-dashboard",
+   "type": "new",
+   "title": "Social sharing tags are incomplete (/terms.html)",
+   "severity": "minor",
+   "finding_id": "5b493b2e33db4962"
+  },
+  {
+   "at": "2026-12-12T04:19:20Z",
+   "run_id": "20261212T041818681Z",
+   "target": "aura-dashboard",
+   "type": "new",
+   "title": "Social sharing tags are incomplete (/privacy.html)",
+   "severity": "minor",
+   "finding_id": "5aee0e62d8e188ad"
+  },
+  {
+   "at": "2026-12-12T04:18:42Z",
+   "run_id": "20261212T041818681Z",
+   "target": "demo-lab",
+   "type": "new",
+   "title": "Social sharing tags are incomplete (/mobile.html)",
+   "severity": "minor",
+   "finding_id": "793e9e9e23333c6c"
+  },
+  {
+   "at": "2026-12-12T04:18:42Z",
+   "run_id": "20261212T041818681Z",
+   "target": "demo-lab",
+   "type": "new",
+   "title": "No canonical link (/mobile.html)",
+   "severity": "minor",
+   "finding_id": "73d15b2e2f04155b"
+  },
+  {
+   "at": "2026-12-12T04:18:42Z",
+   "run_id": "20261212T041818681Z",
+   "target": "demo-lab",
+   "type": "new",
+   "title": "No meta description (/mobile.html)",
+   "severity": "moderate",
+   "finding_id": "907a2c0d0217f660"
+  },
+  {
+   "at": "2026-12-12T04:18:42Z",
+   "run_id": "20261212T041818681Z",
+   "target": "demo-lab",
+   "type": "new",
+   "title": "Social sharing tags are incomplete (/errors.html)",
+   "severity": "minor",
+   "finding_id": "fde98cb3a0fe64f7"
+  },
+  {
+   "at": "2026-12-12T04:18:42Z",
+   "run_id": "20261212T041818681Z",
+   "target": "demo-lab",
+   "type": "new",
+   "title": "No canonical link (/errors.html)",
+   "severity": "minor",
+   "finding_id": "5276deaad5a1d221"
+  },
+  {
+   "at": "2026-12-12T04:18:42Z",
+   "run_id": "20261212T041818681Z",
+   "target": "demo-lab",
+   "type": "new",
+   "title": "No meta description (/errors.html)",
+   "severity": "moderate",
+   "finding_id": "7ef6ad0cb4649e1d"
+  },
+  {
+   "at": "2026-12-12T04:18:42Z",
+   "run_id": "20261212T041818681Z",
+   "target": "demo-lab",
+   "type": "new",
+   "title": "Social sharing tags are incomplete (/accessibility.html)",
+   "severity": "minor",
+   "finding_id": "c64266ef1ceef453"
+  },
+  {
+   "at": "2026-12-12T04:18:42Z",
+   "run_id": "20261212T041818681Z",
+   "target": "demo-lab",
+   "type": "new",
+   "title": "No canonical link (/accessibility.html)",
+   "severity": "minor",
+   "finding_id": "7178133f8c3f2e2f"
+  },
+  {
+   "at": "2026-12-12T04:18:42Z",
+   "run_id": "20261212T041818681Z",
+   "target": "demo-lab",
+   "type": "new",
+   "title": "No meta description (/accessibility.html)",
+   "severity": "moderate",
+   "finding_id": "f0a52cd0fb98d58e"
+  },
+  {
+   "at": "2026-12-12T04:18:42Z",
+   "run_id": "20261212T041818681Z",
+   "target": "demo-lab",
+   "type": "new",
+   "title": "sitemap.xml is missing",
+   "severity": "minor",
+   "finding_id": "f70700072a83012c"
+  },
+  {
+   "at": "2026-12-12T04:18:42Z",
+   "run_id": "20261212T041818681Z",
+   "target": "demo-lab",
+   "type": "new",
+   "title": "robots.txt is missing",
+   "severity": "minor",
+   "finding_id": "adc4758722b2dc96"
+  },
+  {
+   "at": "2026-12-12T04:18:42Z",
+   "run_id": "20261212T041818681Z",
+   "target": "demo-lab",
+   "type": "new",
+   "title": "Social sharing tags are incomplete (/)",
+   "severity": "minor",
+   "finding_id": "10e0d641671577a7"
+  },
+  {
+   "at": "2026-12-12T04:18:42Z",
+   "run_id": "20261212T041818681Z",
+   "target": "demo-lab",
+   "type": "new",
+   "title": "No canonical link (/)",
+   "severity": "minor",
+   "finding_id": "f7f96f4eee6401ad"
+  },
+  {
    "at": "2026-12-12T04:06:13Z",
    "run_id": "20261212T040154394Z",
    "target": "aura-dashboard",
