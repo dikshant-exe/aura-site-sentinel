@@ -49,7 +49,7 @@ export function AllFindings({ data, focus }: PageProps) {
         </div>
         <div className="tools selects">
           {select('Severity', severity, setSeverity, [...SEVERITIES])}
-          {select('Category', category, setCategory, ['health', 'accessibility', 'performance', 'security'])}
+          {select('Category', category, setCategory, ['health', 'accessibility', 'performance', 'security', 'seo'])}
           {select('Status', status, setStatus, ['new', 'persistent', 'recurring'])}
         </div>
         <p className="muted" role="status">{shown.length} of {all.length} findings across all targets</p>
@@ -152,6 +152,7 @@ export function Overview({ data, target }: PageProps) {
             <dt>Commit</dt><dd>{data.run.commit || '—'}</dd>
             <dt>AI diagnosis</dt><dd>{data.run.ai.status}{data.run.ai.reason ? ` — ${data.run.ai.reason}` : ''}</dd>
             <dt>Target</dt><dd>{target.base_url}</dd>
+            {(target.suppressed ?? 0) > 0 && <><dt>Accepted</dt><dd>{target.suppressed} known limit(s) ignored by configuration</dd></>}
           </dl>
           {safeExternal(data.run.run_url) && <a href={data.run.run_url}>View workflow run</a>}
         </Card>
@@ -249,9 +250,9 @@ export function Performance({ data, target }: PageProps) {
           series={CATEGORIES.map((c, i) => ({ name: c, color: COLORS[i] ?? '#a99cff', values: h.pick((t) => t.scores[c] ?? null) }))} />
         <p className="muted">Lab measurements on a CI runner vary between runs. A regression needs a drop of 10 or more points against the recent median.</p>
       </Card>
-      <Card title="Performance findings">
-        <FindingList findings={target.findings.filter((f) => f.category === 'performance')}
-          empty="No metric crossed its threshold and no score regression was detected." />
+      <Card title="Performance and SEO findings">
+        <FindingList findings={target.findings.filter((f) => f.category === 'performance' || f.category === 'seo')}
+          empty="No metric crossed its threshold, no regression was detected and the SEO checks passed." />
       </Card>
     </>
   );

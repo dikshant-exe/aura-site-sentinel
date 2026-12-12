@@ -34,15 +34,15 @@ def test_pipeline_detects_remembers_and_resolves(tmp_path: Path, monkeypatch: py
     assert {f.rule for f in first.findings} >= EXPECTED
     assert not [
         f for f in first.findings
-        if f.page == "/" and f.category != "security" and f.rule != "broken-link"
+        if f.page == "/" and f.category not in ("security", "seo") and f.rule != "broken-link"
     ]
-    assert "missing-csp" in {f.rule for f in first.findings}
+    assert {"missing-csp", "missing-meta-description"} <= {f.rule for f in first.findings}
     assert all(f.status == "new" and f.evidence for f in first.findings)
     assert [p.path for p in first.pages].count("/") == 1 and len(first.pages) == 4
     assert {v.status for v in first.visual} == {"baseline"}
 
     (site / "mobile.html").write_text(
-        '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Fixed</title>'
+        '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Fixed layout page</title>'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
         '<link rel="icon" href="icon.svg">'
         '</head><body style="background:#123;color:#fff"><main><h1>Fixed</h1></main></body></html>',

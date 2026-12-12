@@ -11,5 +11,6 @@ sed -i "s|__SITE__|${SITE_URL:-http://localhost:8000/}|g" dist/*.html dist/sitem
 if [ -f "$data/latest.json" ]; then
   mkdir -p dist/data
   cp -r "$data/latest.json" "$data/index.json" "$data/events.json" "$data/runs" dist/data/
+  if [ -f "$data/badge.json" ]; then cp "$data/badge.json" dist/data/; fi
   if [ -d "$data/visual" ]; then cp -r "$data/visual" dist/data/; fi
 fi

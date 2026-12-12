@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.3.0 - 2026-12-12
+- SEO checks, accepted-findings list with reasons and expiry, webhook alerts, status badge
+
 ## 1.2.0 - 2026-12-12
 - All Findings page: search, severity/category/status filters, CSV export, shareable links to a single finding
 - Light, dark and system themes; print-friendly layout; `/` shortcut to search

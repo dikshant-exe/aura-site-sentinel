@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 from pydantic import BaseModel
@@ -133,7 +134,7 @@ class History:
     @staticmethod
     def summarise(target: TargetRun) -> TargetSummary:
         counts = {s: 0 for s in ("critical", "serious", "moderate", "minor")}
-        categories = {c: 0 for c in ("health", "accessibility", "performance", "security")}
+        categories = {c: 0 for c in ("health", "accessibility", "performance", "security", "seo")}
         for finding in target.findings:
             counts[finding.severity] += 1
             categories[finding.category] += 1
@@ -175,6 +176,13 @@ class History:
         run_json = run.model_dump_json(indent=1)
         atomic_write(self.dir / "runs" / f"{run.run_id}.json", run_json)
         atomic_write(self.dir / "latest.json", run_json)
+        live = next((t for t in run.targets if t.kind == "live" and t.state == "scanned"), None)
+        if live:
+            critical = sum(f.severity == "critical" for f in live.findings)
+            color = "red" if critical else "yellow" if live.findings else "brightgreen"
+            badge = {"schemaVersion": 1, "label": "AURA", "color": color,
+                     "message": f"{len(live.findings)} open, {critical} critical"}
+            atomic_write(self.dir / "badge.json", json.dumps(badge))
         self.flush()
         keep = {e.run_id for e in self.index.runs}
         for path in (self.dir / "runs").glob("*.json"):

@@ -56,6 +56,44 @@
       "title": "AIConfig",
       "type": "object"
     },
+    "IgnoreRule": {
+      "additionalProperties": false,
+      "properties": {
+        "page": {
+          "default": "*",
+          "title": "Page",
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 3,
+          "title": "Reason",
+          "type": "string"
+        },
+        "rule": {
+          "title": "Rule",
+          "type": "string"
+        },
+        "until": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Until"
+        }
+      },
+      "required": [
+        "rule",
+        "reason"
+      ],
+      "title": "IgnoreRule",
+      "type": "object"
+    },
     "Target": {
       "additionalProperties": false,
       "properties": {
@@ -85,6 +123,13 @@
           "pattern": "^[a-z0-9][a-z0-9-]{0,40}$",
           "title": "Id",
           "type": "string"
+        },
+        "ignore": {
+          "items": {
+            "$ref": "#/$defs/IgnoreRule"
+          },
+          "title": "Ignore",
+          "type": "array"
         },
         "kind": {
           "default": "live",

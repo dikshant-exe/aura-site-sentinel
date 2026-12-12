@@ -1,6 +1,6 @@
 /** Mirrors engine/aura/models.py (see /schemas for the authoritative JSON Schemas). */
 export type Severity = 'critical' | 'serious' | 'moderate' | 'minor';
-export type Category = 'health' | 'accessibility' | 'performance' | 'security';
+export type Category = 'health' | 'accessibility' | 'performance' | 'security' | 'seo';
 
 export interface Diagnosis {
   status: 'ok' | 'unavailable'; reason: string; model: string; generated_at: string; summary: string;
@@ -25,7 +25,7 @@ export interface TargetRun {
     previous: string; diff: string; note: string }[];
   tls: { applicable: boolean; host: string; valid: boolean | null; issuer: string; expires_at: string;
     days_remaining: number | null; error: string };
-  findings: Finding[]; resolved: Finding[]; errors: string[];
+  findings: Finding[]; resolved: Finding[]; errors: string[]; suppressed?: number;
 }
 export interface Run {
   schema_version: number; run_id: string; started_at: string; finished_at: string; trigger: string;

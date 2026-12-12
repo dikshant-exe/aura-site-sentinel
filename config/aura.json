@@ -18,6 +18,11 @@
       "authorized": true,
       "wait_until_deployed": true,
       "max_pages": 5,
+      "ignore": [
+        {"rule": "missing-nosniff", "page": "/", "reason": "GitHub Pages does not allow custom response headers"},
+        {"rule": "missing-frame-protection", "page": "/", "reason": "GitHub Pages does not allow custom response headers"},
+        {"rule": "missing-referrer-policy", "page": "/", "reason": "GitHub Pages does not allow custom response headers"}
+      ],
       "exclude_paths": ["demo-site/", "data/"],
       "mask_selectors": ["[data-aura-dynamic]"]
     }

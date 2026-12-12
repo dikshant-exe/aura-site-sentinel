@@ -7,6 +7,7 @@ import time
 from collections import deque
 from collections.abc import Callable
 from dataclasses import dataclass, field
+from functools import partial
 from typing import Any
 from urllib.parse import urljoin, urlsplit
 
@@ -29,6 +30,7 @@ from ..security import UnsafeURLError, strip_query, validate_url
 from ..util import make_finding, stable
 from .accessibility import axe_findings, keyboard_findings, run_axe
 from .headers import header_findings
+from .seo import SEO_JS, seo_findings, site_findings
 
 NAV_TIMEOUT = 30_000
 Shown = Callable[[str], str]
@@ -120,6 +122,13 @@ def guard(context: BrowserContext) -> None:
             route.abort("blockedbyclient")
 
     context.route("http*://**/*", handle)
+
+
+def status_of(request: APIRequestContext, url: str, *, public_only: bool) -> int:
+    try:
+        return fetch(request, url, public_only)
+    except (PlaywrightError, UnsafeURLError):
+        return 0
 
 
 def fetch(request: APIRequestContext, url: str, public_only: bool) -> int:
@@ -227,6 +236,14 @@ def crawl(
                 result.completed.add(f"accessibility:{path}")
             except PlaywrightError as exc:
                 result.errors.append(f"accessibility check failed on {path}: {str(exc).splitlines()[0]}")
+            try:
+                result.findings += seo_findings(target.id, path, shown(url), page.evaluate(SEO_JS))
+                if url == base:
+                    lookup = partial(status_of, context.request, public_only=target.kind == "live")
+                    result.findings += site_findings(target.id, base, shown, lookup)
+                result.completed.add(f"seo:{path}")
+            except PlaywrightError as exc:
+                result.errors.append(f"seo check failed on {path}: {str(exc).splitlines()[0]}")
             page.close()
             try:
                 result.findings += mobile_check(browser, target, path, url, shown)

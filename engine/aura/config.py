@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+from datetime import date
 from pathlib import Path
 from typing import Literal
 
@@ -14,6 +15,13 @@ from .security import validate_url
 
 class Strict(BaseModel):
     model_config = ConfigDict(extra="forbid")
+
+
+class IgnoreRule(Strict):
+    rule: str
+    page: str = "*"
+    reason: str = Field(min_length=3)
+    until: date | None = None
 
 
 class Target(Strict):
@@ -31,6 +39,7 @@ class Target(Strict):
     lighthouse_pages: int = Field(default=1, ge=0, le=5)
     lighthouse_runs: int = Field(default=3, ge=1, le=5)
     create_issues: bool = True
+    ignore: list[IgnoreRule] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def check(self) -> Target:

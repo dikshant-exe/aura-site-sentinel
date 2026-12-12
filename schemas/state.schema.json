@@ -134,7 +134,8 @@
             "health",
             "accessibility",
             "performance",
-            "security"
+            "security",
+            "seo"
           ],
           "title": "Category",
           "type": "string"

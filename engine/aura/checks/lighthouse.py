@@ -11,7 +11,7 @@ from typing import Any
 
 from ..config import Thresholds
 from ..models import Finding, LighthouseResult, Severity
-from ..security import redact
+from ..security import SECRET_ENV, redact
 from ..util import make_finding
 
 CATEGORIES = ("performance", "accessibility", "best-practices", "seo")
@@ -43,7 +43,7 @@ def run_lighthouse(root: Path, chrome: str, url: str, page: str, timeout: int = 
     if not binary.exists():
         return LighthouseResult(page=page, error="lighthouse is not installed; run `npm ci`")
     # Lighthouse runs a third-party page in Chrome: give it no secrets.
-    env = {k: v for k, v in os.environ.items() if k not in ("ZAI_API_KEY", "GITHUB_TOKEN", "GH_TOKEN")}
+    env = {k: v for k, v in os.environ.items() if k not in SECRET_ENV}
     env["CHROME_PATH"] = chrome
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp) / "report.json"

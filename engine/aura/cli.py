@@ -15,6 +15,7 @@ from .github import github_api, sync_issues
 from .history import History
 from .log import log
 from .models import Events, Index, Run, State
+from .notify import notify as notify_run
 from .pipeline import run_pipeline
 from .util import atomic_write
 
@@ -34,6 +35,8 @@ def main(argv: list[str] | None = None) -> int:
     issues = sub.add_parser("issues", help="open GitHub issues for verified critical findings")
     issues.add_argument("--config", type=Path, default=Path("config/aura.json"))
     issues.add_argument("--data", type=Path, default=Path("data"))
+    notify = sub.add_parser("notify", help="send a webhook alert for new critical problems")
+    notify.add_argument("--data", type=Path, default=Path("data"))
     schema = sub.add_parser("schema", help="write JSON Schemas")
     schema.add_argument("--out", type=Path, default=Path("schemas"))
     validate = sub.add_parser("validate", help="validate stored history against the schemas")
@@ -57,6 +60,15 @@ def main(argv: list[str] | None = None) -> int:
         for path, kind in files:
             kind.model_validate_json(path.read_text(encoding="utf-8"))
         print(f"{len(files)} history files are valid")
+        return 0
+
+    if args.command == "notify":
+        url = os.environ.get("AURA_WEBHOOK_URL", "")
+        if not url:
+            log("notify.skipped", reason="AURA_WEBHOOK_URL is not set")
+            return 0
+        latest = Run.model_validate_json((root / args.data / "latest.json").read_text(encoding="utf-8"))
+        notify_run(latest, url)
         return 0
 
     config = load_config(root / args.config)

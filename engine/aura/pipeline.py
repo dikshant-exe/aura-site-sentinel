@@ -26,6 +26,7 @@ from .models import Run, TargetRun
 from .report import markdown
 from .security import redact
 from .server import serve
+from .suppress import apply_ignores
 from .util import atomic_write, now
 
 DEMO_ORIGIN = "demo://fixtures/"
@@ -91,6 +92,8 @@ def scan_target(
             browser, data_dir, target.id, path, url, target.mask_selectors,
             config.thresholds.visual_change_ratio, target.kind == "live",
         )
+    today = datetime.now(UTC).date()
+    result.findings, result.suppressed = apply_ignores(result.findings, target.ignore, today)
     result.errors = [redact(shown(e)) for e in result.errors]
     return result, completed
 

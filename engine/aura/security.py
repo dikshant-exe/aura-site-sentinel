@@ -8,7 +8,7 @@ import re
 import socket
 from urllib.parse import urlsplit, urlunsplit
 
-SECRET_ENV = ("ZAI_API_KEY", "GITHUB_TOKEN", "GH_TOKEN")
+SECRET_ENV = ("ZAI_API_KEY", "GITHUB_TOKEN", "GH_TOKEN", "AURA_WEBHOOK_URL")
 _PATTERNS = [
     re.compile(r"(?i)\bbearer\s+[A-Za-z0-9._\-]{8,}"),
     re.compile(r"\bgh[pousr]_[A-Za-z0-9]{20,}"),

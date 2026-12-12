@@ -177,7 +177,8 @@
             "health",
             "accessibility",
             "performance",
-            "security"
+            "security",
+            "seo"
           ],
           "title": "Category",
           "type": "string"
@@ -567,6 +568,11 @@
           ],
           "title": "State",
           "type": "string"
+        },
+        "suppressed": {
+          "default": 0,
+          "title": "Suppressed",
+          "type": "integer"
         },
         "tls": {
           "$ref": "#/$defs/TLSResult"

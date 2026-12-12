@@ -92,6 +92,11 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: aura issues
+      - name: Send alert for new critical problems
+        continue-on-error: true
+        env:
+          AURA_WEBHOOK_URL: ${{ secrets.AURA_WEBHOOK_URL }}
+        run: aura notify
       - name: Persist history to the aura-data branch
         run: |
           if git ls-remote --exit-code --heads origin aura-data >/dev/null; then

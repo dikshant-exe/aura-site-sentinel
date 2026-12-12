@@ -9,7 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field
 SCHEMA_VERSION = 1
 
 Severity = Literal["critical", "serious", "moderate", "minor"]
-Category = Literal["health", "accessibility", "performance", "security"]
+Category = Literal["health", "accessibility", "performance", "security", "seo"]
 Status = Literal["new", "persistent", "recurring", "resolved"]
 
 SEVERITY_ORDER: dict[str, int] = {"critical": 0, "serious": 1, "moderate": 2, "minor": 3}
@@ -121,6 +121,7 @@ class TargetRun(Strict):
     findings: list[Finding] = Field(default_factory=list)
     resolved: list[Finding] = Field(default_factory=list)
     errors: list[str] = Field(default_factory=list)
+    suppressed: int = 0
 
 
 class AISummary(Strict):

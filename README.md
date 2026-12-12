@@ -14,6 +14,7 @@ AURA tests websites in a real browser, remembers what it found, asks a Z.ai GLM 
 |---|---|
 | Website health | HTTP status and load failures (confirmed by retry), internal broken links, JavaScript errors, failed resources, broken images, blank pages, mobile overflow, viewport tag, TLS validity and expiry |
 | Security (passive) | CSP, HSTS, nosniff, framing, referrer policy, cookie attributes, mixed content |
+| SEO | Title, description, h1, canonical, noindex, Open Graph tags, robots.txt and sitemap.xml |
 | Accessibility | All default axe-core rules, plus keyboard reachability, focus visibility and focus traps |
 | Performance | Lighthouse performance, accessibility, best practices and SEO; LCP, CLS, TBT, FCP; score regressions against the recent median |
 | Visual regression | Desktop and mobile screenshots compared with the previous run; unstable (dynamic) pages are labelled separately |
@@ -70,6 +71,22 @@ Only test sites you own or have written permission to test. Add to `targets` in 
 ```
 
 Other options: `exclude_paths`, `mask_selectors` (hide dynamic content from visual comparison), `lighthouse_pages`, `create_issues`. Private and loopback addresses are rejected. Results are published publicly, so do not monitor anything confidential from a public repository.
+
+### Accepted findings
+
+A known limit (for example, GitHub Pages cannot set response headers) can be listed on a target so it stops appearing. Every entry needs a reason and may expire:
+
+```json
+"ignore": [{ "rule": "missing-nosniff", "page": "/", "reason": "Host does not allow headers", "until": "2027-06-01" }]
+```
+
+Ignored findings are removed from results and counted as "accepted" on the Overview. They show once as resolved in the history.
+
+### Alerts and badge
+
+Add a repository secret `AURA_WEBHOOK_URL` (a Slack or Discord incoming webhook) to get a message when a verified critical problem is new or recurs on a live target. Nothing is sent otherwise.
+
+Status badge: `![AURA](https://img.shields.io/endpoint?url=https://dikshant-exe.github.io/aura-site-sentinel/data/badge.json)`
 
 ## GitHub Actions
 
