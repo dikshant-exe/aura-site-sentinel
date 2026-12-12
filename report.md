@@ -1,6 +1,6 @@
-# AURA report 20261212T091320148Z
+# AURA report 20261212T140329876Z
 
-Trigger: `push` · Finished: 2026-12-12T09:15:12Z · AI diagnosis: **partial** (AI service unavailable: HTTP 429 {"error":{"code":"1305","message":"The service may be temporarily overloaded, please try again later"}})
+Trigger: `push` · Finished: 2026-12-12T14:05:57Z · AI diagnosis: **ok**
 
 ## Demo lab (deliberately faulty fixtures) (demonstration)
 
