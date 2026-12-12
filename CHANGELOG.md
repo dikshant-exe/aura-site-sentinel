@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.4.1 - 2026-12-12
+- "Copy fix prompt" button on every finding; How to use page; plain-language AI errors
+
 ## 1.4.0 - 2026-12-12
 - Security headers and redirect chains are checked on every crawled page
 - DNS-rebinding detection: a live target that makes the browser connect to a private address is reported

@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { bySeverity, friendlyAiReason, formatTime, matches, safeExternal, SEVERITIES, toCsv } from './data';
+import { buildFixPrompt, bySeverity, friendlyAiReason, formatTime, matches, safeExternal, SEVERITIES, toCsv } from './data';
 import type { Finding } from './types';
 
 export const Card = ({ title, aside, children }: { title?: string; aside?: ReactNode; children: ReactNode }) => (
@@ -43,6 +43,21 @@ export function DiagnosisBlock({ finding }: { finding: Finding }) {
   );
 }
 
+export function CopyFixPrompt({ finding }: { finding: Finding }) {
+  const [done, setDone] = useState(false);
+  const copy = async () => {
+    const text = buildFixPrompt(finding);
+    try {
+      await navigator.clipboard.writeText(text);
+      setDone(true);
+      setTimeout(() => setDone(false), 2000);
+    } catch {
+      window.prompt('Copy this prompt', text);
+    }
+  };
+  return <button type="button" onClick={copy}>{done ? 'Prompt copied' : 'Copy fix prompt'}</button>;
+}
+
 export function CopyLink({ finding }: { finding: Finding }) {
   const [done, setDone] = useState(false);
   const copy = async () => {
@@ -82,7 +97,7 @@ export function FindingItem({ finding, open = false }: { finding: Finding; open?
           {finding.issue_number ? ` · GitHub issue #${finding.issue_number}` : ''}
         </p>
         <DiagnosisBlock finding={finding} />
-        <p><CopyLink finding={finding} /></p>
+        <p><CopyLink finding={finding} /> <CopyFixPrompt finding={finding} /></p>
       </div>
     </details>
   );
