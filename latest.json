@@ -1,11 +1,11 @@
 {
  "schema_version": 1,
- "run_id": "20261211T165401503Z",
- "started_at": "2026-12-11T16:54:01Z",
- "finished_at": "2026-12-11T16:57:54Z",
+ "run_id": "20261212T040154394Z",
+ "started_at": "2026-12-12T04:01:54Z",
+ "finished_at": "2026-12-12T04:06:13Z",
  "trigger": "push",
- "commit": "9f4ce745732d",
- "run_url": "https://github.com/dikshant-exe/aura-site-sentinel/actions/runs/48829660087",
+ "commit": "8ce8c03a3ea0",
+ "run_url": "https://github.com/dikshant-exe/aura-site-sentinel/actions/runs/48928212773",
  "targets": [
   {
    "id": "demo-lab",
@@ -20,7 +20,7 @@
      "path": "/",
      "url": "demo://fixtures/",
      "http_status": 200,
-     "load_ms": 521,
+     "load_ms": 528,
      "title": "AURA demo lab",
      "ok": true,
      "error": "",
@@ -30,7 +30,7 @@
      "path": "/accessibility.html",
      "url": "demo://fixtures/accessibility.html",
      "http_status": 200,
-     "load_ms": 525,
+     "load_ms": 520,
      "title": "Demo: accessibility faults",
      "ok": true,
      "error": "",
@@ -40,7 +40,7 @@
      "path": "/errors.html",
      "url": "demo://fixtures/errors.html",
      "http_status": 200,
-     "load_ms": 513,
+     "load_ms": 516,
      "title": "Demo: runtime faults",
      "ok": true,
      "error": "",
@@ -50,7 +50,7 @@
      "path": "/mobile.html",
      "url": "demo://fixtures/mobile.html",
      "http_status": 200,
-     "load_ms": 513,
+     "load_ms": 515,
      "title": "Demo: mobile layout fault",
      "ok": true,
      "error": "",
@@ -68,11 +68,11 @@
       "seo": 100
      },
      "metrics": {
-      "lcp_ms": 751.052,
+      "lcp_ms": 750.819,
       "cls": 0.0,
       "tbt_ms": 0.0,
-      "fcp_ms": 751.052,
-      "si_ms": 751.052
+      "fcp_ms": 750.819,
+      "si_ms": 750.819
      },
      "version": "13.8.0",
      "error": "",
@@ -88,11 +88,11 @@
       "seo": 82
      },
      "metrics": {
-      "lcp_ms": 750.812,
+      "lcp_ms": 752.212,
       "cls": 0.0,
       "tbt_ms": 0.0,
-      "fcp_ms": 750.812,
-      "si_ms": 750.812
+      "fcp_ms": 752.212,
+      "si_ms": 752.212
      },
      "version": "13.8.0",
      "error": "",
@@ -212,15 +212,15 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:55:52Z",
-     "last_seen": "2026-12-11T16:54:24Z",
+     "last_seen": "2026-12-12T04:02:17Z",
      "resolved_at": "",
-     "occurrences": 2,
+     "occurrences": 3,
      "issue_number": null,
      "diagnosis": {
       "status": "unavailable",
       "reason": "per-run AI call limit reached; will retry on a later run",
       "model": "",
-      "generated_at": "2026-12-11T16:57:54Z",
+      "generated_at": "2026-12-12T04:06:13Z",
       "summary": "",
       "likely_cause": "",
       "affected_functionality": "",
@@ -252,9 +252,9 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:55:52Z",
-     "last_seen": "2026-12-11T16:54:24Z",
+     "last_seen": "2026-12-12T04:02:17Z",
      "resolved_at": "",
-     "occurrences": 2,
+     "occurrences": 3,
      "issue_number": null,
      "diagnosis": null
     },
@@ -279,9 +279,9 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:55:52Z",
-     "last_seen": "2026-12-11T16:54:24Z",
+     "last_seen": "2026-12-12T04:02:17Z",
      "resolved_at": "",
-     "occurrences": 2,
+     "occurrences": 3,
      "issue_number": null,
      "diagnosis": null
     },
@@ -306,9 +306,9 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:55:52Z",
-     "last_seen": "2026-12-11T16:54:24Z",
+     "last_seen": "2026-12-12T04:02:17Z",
      "resolved_at": "",
-     "occurrences": 2,
+     "occurrences": 3,
      "issue_number": null,
      "diagnosis": null
     },
@@ -338,9 +338,9 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-11T16:54:24Z",
+     "last_seen": "2026-12-12T04:02:17Z",
      "resolved_at": "",
-     "occurrences": 4,
+     "occurrences": 5,
      "issue_number": null,
      "diagnosis": {
       "status": "ok",
@@ -393,9 +393,9 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-11T16:54:24Z",
+     "last_seen": "2026-12-12T04:02:17Z",
      "resolved_at": "",
-     "occurrences": 4,
+     "occurrences": 5,
      "issue_number": null,
      "diagnosis": {
       "status": "ok",
@@ -449,9 +449,9 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-11T16:54:24Z",
+     "last_seen": "2026-12-12T04:02:17Z",
      "resolved_at": "",
-     "occurrences": 4,
+     "occurrences": 5,
      "issue_number": null,
      "diagnosis": {
       "status": "ok",
@@ -504,9 +504,9 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-11T16:54:24Z",
+     "last_seen": "2026-12-12T04:02:17Z",
      "resolved_at": "",
-     "occurrences": 4,
+     "occurrences": 5,
      "issue_number": null,
      "diagnosis": {
       "status": "ok",
@@ -562,9 +562,9 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-11T16:54:24Z",
+     "last_seen": "2026-12-12T04:02:17Z",
      "resolved_at": "",
-     "occurrences": 4,
+     "occurrences": 5,
      "issue_number": null,
      "diagnosis": {
       "status": "ok",
@@ -618,15 +618,15 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-11T16:54:24Z",
+     "last_seen": "2026-12-12T04:02:17Z",
      "resolved_at": "",
-     "occurrences": 4,
+     "occurrences": 5,
      "issue_number": null,
      "diagnosis": {
       "status": "unavailable",
       "reason": "per-run AI call limit reached; will retry on a later run",
       "model": "",
-      "generated_at": "2026-12-11T16:57:54Z",
+      "generated_at": "2026-12-12T04:06:13Z",
       "summary": "",
       "likely_cause": "",
       "affected_functionality": "",
@@ -663,9 +663,9 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-11T16:54:24Z",
+     "last_seen": "2026-12-12T04:02:17Z",
      "resolved_at": "",
-     "occurrences": 4,
+     "occurrences": 5,
      "issue_number": null,
      "diagnosis": {
       "status": "ok",
@@ -717,9 +717,9 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-11T16:54:24Z",
+     "last_seen": "2026-12-12T04:02:17Z",
      "resolved_at": "",
-     "occurrences": 4,
+     "occurrences": 5,
      "issue_number": null,
      "diagnosis": {
       "status": "ok",
@@ -775,9 +775,9 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-11T16:54:24Z",
+     "last_seen": "2026-12-12T04:02:17Z",
      "resolved_at": "",
-     "occurrences": 4,
+     "occurrences": 5,
      "issue_number": null,
      "diagnosis": {
       "status": "ok",
@@ -824,23 +824,32 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-11T16:54:24Z",
+     "last_seen": "2026-12-12T04:02:17Z",
      "resolved_at": "",
-     "occurrences": 4,
+     "occurrences": 5,
      "issue_number": null,
      "diagnosis": {
-      "status": "unavailable",
-      "reason": "per-run AI call limit reached; will retry on a later run",
-      "model": "",
-      "generated_at": "2026-12-11T16:57:54Z",
-      "summary": "",
-      "likely_cause": "",
-      "affected_functionality": "",
-      "severity": null,
-      "confidence": null,
-      "repairs": [],
-      "verification": [],
-      "evidence_ids": []
+      "status": "ok",
+      "reason": "",
+      "model": "glm-4.7-flash",
+      "generated_at": "2026-12-12T04:03:08Z",
+      "summary": "A button element with an onclick handler is not focusable via keyboard navigation.",
+      "likely_cause": "The element lacks a tabindex attribute or is hidden via CSS, preventing it from receiving keyboard focus.",
+      "affected_functionality": "Keyboard navigation and accessibility for the save action.",
+      "severity": "serious",
+      "confidence": 0.9,
+      "repairs": [
+       "Add a tabindex=\"0\" attribute to the #save element to make it focusable.",
+       "Ensure the element is visible and not obscured by CSS (e.g., check for display:none or visibility:hidden)."
+      ],
+      "verification": [
+       "Navigate to the page using only the keyboard (Tab key).",
+       "Verify that the #save element receives focus when selected.",
+       "Verify that the onclick handler executes when the element is activated via Enter or Space."
+      ],
+      "evidence_ids": [
+       "E1"
+      ]
      }
     },
     {
@@ -864,15 +873,15 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-11T16:54:24Z",
+     "last_seen": "2026-12-12T04:02:17Z",
      "resolved_at": "",
-     "occurrences": 4,
+     "occurrences": 5,
      "issue_number": null,
      "diagnosis": {
       "status": "unavailable",
       "reason": "per-run AI call limit reached; will retry on a later run",
       "model": "",
-      "generated_at": "2026-12-11T16:57:54Z",
+      "generated_at": "2026-12-12T04:06:13Z",
       "summary": "",
       "likely_cause": "",
       "affected_functionality": "",
@@ -904,23 +913,33 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-11T16:54:24Z",
+     "last_seen": "2026-12-12T04:02:17Z",
      "resolved_at": "",
-     "occurrences": 4,
+     "occurrences": 5,
      "issue_number": null,
      "diagnosis": {
-      "status": "unavailable",
-      "reason": "per-run AI call limit reached; will retry on a later run",
-      "model": "",
-      "generated_at": "2026-12-11T16:57:54Z",
-      "summary": "",
-      "likely_cause": "",
-      "affected_functionality": "",
-      "severity": null,
-      "confidence": null,
-      "repairs": [],
-      "verification": [],
-      "evidence_ids": []
+      "status": "ok",
+      "reason": "",
+      "model": "glm-4.7-flash",
+      "generated_at": "2026-12-12T04:03:51Z",
+      "summary": "A JavaScript exception occurred on the errors page, preventing the execution of code that attempts to read a 'total' property from an undefined object.",
+      "likely_cause": "The code attempting to access the 'total' property is failing because the object it is trying to read from is undefined. This typically happens when a variable is not initialized, is null, or is not returned by a function call that is expected to provide data.",
+      "affected_functionality": "Error handling page rendering and data display logic",
+      "severity": "serious",
+      "confidence": 0.8,
+      "repairs": [
+       "Add a null check or optional chaining (?.) before accessing the 'total' property.",
+       "Ensure the data source for the 'total' property is initialized correctly.",
+       "Add a fallback value for the 'total' property if the source is undefined."
+      ],
+      "verification": [
+       "Re-run the automated test suite to confirm the exception is resolved.",
+       "Manually navigate to /errors.html and verify the page loads without errors.",
+       "Check the console for any remaining JavaScript errors."
+      ],
+      "evidence_ids": [
+       "E1"
+      ]
      }
     },
     {
@@ -944,55 +963,15 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-11T16:54:24Z",
+     "last_seen": "2026-12-12T04:02:17Z",
      "resolved_at": "",
-     "occurrences": 4,
+     "occurrences": 5,
      "issue_number": null,
      "diagnosis": {
       "status": "unavailable",
       "reason": "per-run AI call limit reached; will retry on a later run",
       "model": "",
-      "generated_at": "2026-12-11T16:57:54Z",
-      "summary": "",
-      "likely_cause": "",
-      "affected_functionality": "",
-      "severity": null,
-      "confidence": null,
-      "repairs": [],
-      "verification": [],
-      "evidence_ids": []
-     }
-    },
-    {
-     "id": "661a2794c3c3416c",
-     "category": "health",
-     "rule": "failed-resource",
-     "title": "Resource failed to load: missing-photo.png",
-     "severity": "serious",
-     "page": "/errors.html",
-     "url": "demo://fixtures/errors.html",
-     "selector": "",
-     "evidence": [
-      {
-       "id": "E1",
-       "kind": "network",
-       "detail": "demo://fixtures/missing-photo.png -> HTTP 404"
-      }
-     ],
-     "remediation": "Restore the file, correct its URL, or remove the reference.",
-     "help_url": "",
-     "verified": true,
-     "status": "persistent",
-     "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-11T16:54:24Z",
-     "resolved_at": "",
-     "occurrences": 4,
-     "issue_number": null,
-     "diagnosis": {
-      "status": "unavailable",
-      "reason": "per-run AI call limit reached; will retry on a later run",
-      "model": "",
-      "generated_at": "2026-12-11T16:57:54Z",
+      "generated_at": "2026-12-12T04:06:13Z",
       "summary": "",
       "likely_cause": "",
       "affected_functionality": "",
@@ -1024,23 +1003,85 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-11T16:54:24Z",
+     "last_seen": "2026-12-12T04:02:17Z",
      "resolved_at": "",
-     "occurrences": 4,
+     "occurrences": 5,
      "issue_number": null,
      "diagnosis": {
-      "status": "unavailable",
-      "reason": "per-run AI call limit reached; will retry on a later run",
-      "model": "",
-      "generated_at": "2026-12-11T16:57:54Z",
-      "summary": "",
-      "likely_cause": "",
-      "affected_functionality": "",
-      "severity": null,
-      "confidence": null,
-      "repairs": [],
-      "verification": [],
-      "evidence_ids": []
+      "status": "ok",
+      "reason": "",
+      "model": "glm-4.7-flash",
+      "generated_at": "2026-12-12T04:04:45Z",
+      "summary": "A critical CSS resource required for the application's theme is missing, resulting in a 404 error.",
+      "likely_cause": "The file 'missing-theme.css' is referenced in the application's code but does not exist in the deployment or build output. This could be due to a missing file, a typo in the import path, or an incomplete build process.",
+      "affected_functionality": "Application styling and visual presentation (theme).",
+      "severity": "serious",
+      "confidence": 0.9,
+      "repairs": [
+       "Verify the existence of 'missing-theme.css' in the project directory.",
+       "Check the import statement in the source code for typos or incorrect paths.",
+       "Ensure the build process includes this file in the final output.",
+       "Create the missing CSS file or remove the reference if it is not needed."
+      ],
+      "verification": [
+       "Confirm the file is present at the expected location.",
+       "Check that the import path matches the actual file location.",
+       "Verify the file is included in the build output.",
+       "Test the page to ensure the theme loads correctly."
+      ],
+      "evidence_ids": [
+       "E1"
+      ]
+     }
+    },
+    {
+     "id": "661a2794c3c3416c",
+     "category": "health",
+     "rule": "failed-resource",
+     "title": "Resource failed to load: missing-photo.png",
+     "severity": "serious",
+     "page": "/errors.html",
+     "url": "demo://fixtures/errors.html",
+     "selector": "",
+     "evidence": [
+      {
+       "id": "E1",
+       "kind": "network",
+       "detail": "demo://fixtures/missing-photo.png -> HTTP 404"
+      }
+     ],
+     "remediation": "Restore the file, correct its URL, or remove the reference.",
+     "help_url": "",
+     "verified": true,
+     "status": "persistent",
+     "first_seen": "2026-12-11T12:00:13Z",
+     "last_seen": "2026-12-12T04:02:17Z",
+     "resolved_at": "",
+     "occurrences": 5,
+     "issue_number": null,
+     "diagnosis": {
+      "status": "ok",
+      "reason": "",
+      "model": "glm-4.7-flash",
+      "generated_at": "2026-12-12T04:05:35Z",
+      "summary": "A required image resource (missing-photo.png) failed to load with a 404 status code on the /errors.html page.",
+      "likely_cause": "The image file 'missing-photo.png' does not exist in the expected location (demo://fixtures/), resulting in a 404 Not Found error.",
+      "affected_functionality": "Image display and visual rendering on the /errors.html page.",
+      "severity": "serious",
+      "confidence": 1.0,
+      "repairs": [
+       "Create the missing image file 'missing-photo.png' in the fixtures directory.",
+       "Or update the HTML source code to reference an existing image file.",
+       "Or remove the broken image tag from the HTML if the image is not required."
+      ],
+      "verification": [
+       "Check that the file 'missing-photo.png' exists in the fixtures directory.",
+       "Reload the /errors.html page and verify the image loads successfully.",
+       "Confirm the network request returns a 200 OK status instead of 404."
+      ],
+      "evidence_ids": [
+       "E1"
+      ]
      }
     },
     {
@@ -1064,23 +1105,32 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-11T16:54:24Z",
+     "last_seen": "2026-12-12T04:02:17Z",
      "resolved_at": "",
-     "occurrences": 4,
+     "occurrences": 5,
      "issue_number": null,
      "diagnosis": {
-      "status": "unavailable",
-      "reason": "per-run AI call limit reached; will retry on a later run",
-      "model": "",
-      "generated_at": "2026-12-11T16:57:54Z",
-      "summary": "",
-      "likely_cause": "",
-      "affected_functionality": "",
-      "severity": null,
-      "confidence": null,
-      "repairs": [],
-      "verification": [],
-      "evidence_ids": []
+      "status": "ok",
+      "reason": "",
+      "model": "glm-4.5-flash",
+      "generated_at": "2026-12-12T04:06:13Z",
+      "summary": "A broken image was found on the /errors.html page",
+      "likely_cause": "The image file 'missing-photo.png' is either missing from the server, incorrectly referenced, or corrupted",
+      "affected_functionality": "Display of images on the /errors.html page",
+      "severity": "serious",
+      "confidence": 0.9,
+      "repairs": [
+       "Verify the existence and accessibility of 'missing-photo.png' on the server",
+       "Check if the image path is correctly referenced in the HTML",
+       "Replace the missing image with a valid one or remove the broken image tag if not needed"
+      ],
+      "verification": [
+       "After fixing, verify that the image loads correctly on the /errors.html page",
+       "Test the page in different browsers to ensure the image displays properly"
+      ],
+      "evidence_ids": [
+       "E1"
+      ]
      }
     },
     {
@@ -1104,15 +1154,15 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-11T16:54:24Z",
+     "last_seen": "2026-12-12T04:02:17Z",
      "resolved_at": "",
-     "occurrences": 4,
+     "occurrences": 5,
      "issue_number": null,
      "diagnosis": {
       "status": "unavailable",
       "reason": "per-run AI call limit reached; will retry on a later run",
       "model": "",
-      "generated_at": "2026-12-11T16:57:54Z",
+      "generated_at": "2026-12-12T04:06:13Z",
       "summary": "",
       "likely_cause": "",
       "affected_functionality": "",
@@ -1164,15 +1214,15 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:00:13Z",
-     "last_seen": "2026-12-11T16:54:24Z",
+     "last_seen": "2026-12-12T04:02:17Z",
      "resolved_at": "",
-     "occurrences": 4,
+     "occurrences": 5,
      "issue_number": null,
      "diagnosis": {
       "status": "unavailable",
       "reason": "per-run AI call limit reached; will retry on a later run",
       "model": "",
-      "generated_at": "2026-12-11T16:57:54Z",
+      "generated_at": "2026-12-12T04:06:13Z",
       "summary": "",
       "likely_cause": "",
       "affected_functionality": "",
@@ -1200,11 +1250,41 @@
      "path": "/",
      "url": "https://dikshant-exe.github.io/aura-site-sentinel/",
      "http_status": 200,
-     "load_ms": 723,
+     "load_ms": 1130,
      "title": "AURA — Autonomous Web Quality & Repair Intelligence",
      "ok": true,
      "error": "",
-     "links_checked": 1
+     "links_checked": 4
+    },
+    {
+     "path": "/privacy.html",
+     "url": "https://dikshant-exe.github.io/aura-site-sentinel/privacy.html",
+     "http_status": 200,
+     "load_ms": 566,
+     "title": "Privacy · AURA",
+     "ok": true,
+     "error": "",
+     "links_checked": 4
+    },
+    {
+     "path": "/terms.html",
+     "url": "https://dikshant-exe.github.io/aura-site-sentinel/terms.html",
+     "http_status": 200,
+     "load_ms": 523,
+     "title": "Terms of use · AURA",
+     "ok": true,
+     "error": "",
+     "links_checked": 4
+    },
+    {
+     "path": "/accessibility.html",
+     "url": "https://dikshant-exe.github.io/aura-site-sentinel/accessibility.html",
+     "http_status": 200,
+     "load_ms": 524,
+     "title": "Accessibility statement · AURA",
+     "ok": true,
+     "error": "",
+     "links_checked": 4
     }
    ],
    "lighthouse": [
@@ -1218,11 +1298,11 @@
       "seo": 100
      },
      "metrics": {
-      "lcp_ms": 902.463,
-      "cls": 0.0,
+      "lcp_ms": 900.735,
+      "cls": 0.008,
       "tbt_ms": 0.0,
-      "fcp_ms": 902.463,
-      "si_ms": 902.463
+      "fcp_ms": 900.735,
+      "si_ms": 900.735
      },
      "version": "13.8.0",
      "error": "",
@@ -1234,7 +1314,7 @@
      "page": "/",
      "viewport": "desktop",
      "status": "changed",
-     "diff_ratio": 0.17695,
+     "diff_ratio": 0.17848,
      "current": "visual/aura-dashboard/8a5edab282632443-desktop.webp",
      "previous": "visual/aura-dashboard/8a5edab282632443-desktop-previous.webp",
      "diff": "visual/aura-dashboard/8a5edab282632443-desktop-diff.webp",
@@ -1244,10 +1324,70 @@
      "page": "/",
      "viewport": "mobile",
      "status": "changed",
-     "diff_ratio": 0.21572,
+     "diff_ratio": 0.16939,
      "current": "visual/aura-dashboard/8a5edab282632443-mobile.webp",
      "previous": "visual/aura-dashboard/8a5edab282632443-mobile-previous.webp",
      "diff": "visual/aura-dashboard/8a5edab282632443-mobile-diff.webp",
+     "note": ""
+    },
+    {
+     "page": "/privacy.html",
+     "viewport": "desktop",
+     "status": "baseline",
+     "diff_ratio": null,
+     "current": "visual/aura-dashboard/4e6462aac3987692-desktop.webp",
+     "previous": "",
+     "diff": "",
+     "note": ""
+    },
+    {
+     "page": "/privacy.html",
+     "viewport": "mobile",
+     "status": "baseline",
+     "diff_ratio": null,
+     "current": "visual/aura-dashboard/4e6462aac3987692-mobile.webp",
+     "previous": "",
+     "diff": "",
+     "note": ""
+    },
+    {
+     "page": "/terms.html",
+     "viewport": "desktop",
+     "status": "baseline",
+     "diff_ratio": null,
+     "current": "visual/aura-dashboard/47f0e8934fe6baef-desktop.webp",
+     "previous": "",
+     "diff": "",
+     "note": ""
+    },
+    {
+     "page": "/terms.html",
+     "viewport": "mobile",
+     "status": "baseline",
+     "diff_ratio": null,
+     "current": "visual/aura-dashboard/47f0e8934fe6baef-mobile.webp",
+     "previous": "",
+     "diff": "",
+     "note": ""
+    },
+    {
+     "page": "/accessibility.html",
+     "viewport": "desktop",
+     "status": "baseline",
+     "diff_ratio": null,
+     "current": "visual/aura-dashboard/296214107bafac6a-desktop.webp",
+     "previous": "",
+     "diff": "",
+     "note": ""
+    },
+    {
+     "page": "/accessibility.html",
+     "viewport": "mobile",
+     "status": "baseline",
+     "diff_ratio": null,
+     "current": "visual/aura-dashboard/296214107bafac6a-mobile.webp",
+     "previous": "",
+     "diff": "",
      "note": ""
     }
    ],
@@ -1257,7 +1397,7 @@
     "valid": true,
     "issuer": "Let's Encrypt",
     "expires_at": "2027-02-26T23:45:44+00:00",
-    "days_remaining": 77,
+    "days_remaining": 76,
     "error": ""
    },
    "findings": [
@@ -1282,9 +1422,9 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:56:20Z",
-     "last_seen": "2026-12-11T16:54:49Z",
+     "last_seen": "2026-12-12T04:02:55Z",
      "resolved_at": "",
-     "occurrences": 2,
+     "occurrences": 3,
      "issue_number": null,
      "diagnosis": null
     },
@@ -1309,9 +1449,9 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:56:20Z",
-     "last_seen": "2026-12-11T16:54:49Z",
+     "last_seen": "2026-12-12T04:02:55Z",
      "resolved_at": "",
-     "occurrences": 2,
+     "occurrences": 3,
      "issue_number": null,
      "diagnosis": null
     },
@@ -1336,9 +1476,9 @@
      "verified": true,
      "status": "persistent",
      "first_seen": "2026-12-11T12:56:20Z",
-     "last_seen": "2026-12-11T16:54:49Z",
+     "last_seen": "2026-12-12T04:02:55Z",
      "resolved_at": "",
-     "occurrences": 2,
+     "occurrences": 3,
      "issue_number": null,
      "diagnosis": null
     }
@@ -1350,9 +1490,9 @@
  "ai": {
   "status": "partial",
   "model": "glm-4.5-flash",
-  "calls": 12,
-  "diagnosed": 8,
-  "cached": 0,
+  "calls": 13,
+  "diagnosed": 5,
+  "cached": 8,
   "reason": "per-run AI call limit reached"
  }
 }

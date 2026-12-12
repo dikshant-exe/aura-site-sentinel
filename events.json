@@ -2,6 +2,24 @@
  "schema_version": 1,
  "events": [
   {
+   "at": "2026-12-12T04:06:13Z",
+   "run_id": "20261212T040154394Z",
+   "target": "aura-dashboard",
+   "type": "visual-change",
+   "title": "Layout changed on / (mobile)",
+   "severity": null,
+   "finding_id": ""
+  },
+  {
+   "at": "2026-12-12T04:06:13Z",
+   "run_id": "20261212T040154394Z",
+   "target": "aura-dashboard",
+   "type": "visual-change",
+   "title": "Layout changed on / (desktop)",
+   "severity": null,
+   "finding_id": ""
+  },
+  {
    "at": "2026-12-11T16:57:54Z",
    "run_id": "20261211T165401503Z",
    "target": "aura-dashboard",
