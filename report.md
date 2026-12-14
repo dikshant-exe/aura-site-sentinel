@@ -1,6 +1,6 @@
-# AURA report 20261213T145600581Z
+# AURA report 20261214T161529151Z
 
-Trigger: `schedule` · Finished: 2026-12-13T14:57:03Z · AI diagnosis: **ok**
+Trigger: `schedule` · Finished: 2026-12-14T16:16:28Z · AI diagnosis: **ok**
 
 ## Demo lab (deliberately faulty fixtures) (demonstration)
 
@@ -21,8 +21,8 @@ Trigger: `schedule` · Finished: 2026-12-13T14:57:03Z · AI diagnosis: **ok**
 | serious | persistent | /accessibility.html | Elements should not have tabindex greater than zero |
 | serious | persistent | /accessibility.html | Clickable elements cannot be reached by keyboard |
 | serious | persistent | /errors.html | Uncaught JavaScript exception on /errors.html |
-| serious | persistent | /errors.html | Resource failed to load: missing-theme.css |
 | serious | persistent | /errors.html | Resource failed to load: missing-photo.png |
+| serious | persistent | /errors.html | Resource failed to load: missing-theme.css |
 | serious | persistent | /errors.html | Broken images on /errors.html |
 | serious | persistent | /mobile.html | No mobile viewport meta tag on /mobile.html |
 | serious | persistent | /mobile.html | Page /mobile.html overflows on a phone screen |
