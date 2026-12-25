@@ -165,7 +165,7 @@ jobs:
           python -m http.server 8123 --bind 127.0.0.1 --directory ../stage >/dev/null 2>&1 &
           sleep 2
           python scripts/smoke.py "http://127.0.0.1:8123/${name}/"
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: dist
       - id: deployment
